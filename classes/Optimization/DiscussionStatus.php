@@ -13,12 +13,19 @@ defined( 'ABSPATH' ) || die();
  * Without support, the edit screen, Quick Edit and WooCommerce's "Enable reviews" don't show the
  * checkboxes, and WordPress saves a missing checkbox as "closed" (_wp_translate_postdata() and
  * wp_ajax_inline_save()). Every post edited while the option is on would then stay closed after
- * the option is turned off again. Only admin saves are covered; REST and WP-CLI updates that set
- * a status on purpose still go through.
+ * the option is turned off again. Only those two form saves are covered; REST, WP-CLI and other
+ * admin-ajax updates (such as WooCommerce's product importer) that set a status on purpose still
+ * go through.
  *
  * @package WPBE\Optimization
  */
 class DiscussionStatus {
+	/**
+	 * Form saves that drop the checkboxes: the edit screen (post.php, also the block editor's
+	 * meta box submit and Media > Edit) and Quick Edit (admin-ajax.php).
+	 */
+	private const FORM_ACTIONS = [ 'editpost', 'inline-save' ];
+
 	/**
 	 * Fields to keep, per post type.
 	 *
@@ -36,6 +43,8 @@ class DiscussionStatus {
 	public static function keep( string $post_type, string $field ): void {
 		if ( [] === self::$kept ) {
 			add_filter( 'wp_insert_post_data', [ self::class, 'restore_stored_status' ], 20, 2 );
+			// Attachments are saved through their own filter instead of wp_insert_post_data.
+			add_filter( 'wp_insert_attachment_data', [ self::class, 'restore_stored_status' ], 20, 2 );
 		}
 
 		self::$kept[ $post_type ][ $field ] = true;
@@ -53,7 +62,8 @@ class DiscussionStatus {
 	}
 
 	/**
-	 * Put the stored comment/ping status back into an admin update of an existing post.
+	 * Put the stored comment/ping status back into an edit screen or Quick Edit save of an
+	 * existing post.
 	 *
 	 * @param array $data    Sanitized post data about to be saved.
 	 * @param array $postarr Post data passed to wp_insert_post().
@@ -62,7 +72,11 @@ class DiscussionStatus {
 	public static function restore_stored_status( array $data, array $postarr ): array {
 		$post_type = (string) ( $data['post_type'] ?? '' );
 
-		if ( ! is_admin() || empty( $postarr['ID'] ) || empty( self::$kept[ $post_type ] ) ) {
+		// Core has already checked the nonce of these requests; this only reads which form was sent.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$action = isset( $_POST['action'] ) && is_string( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '';
+
+		if ( ! is_admin() || ! in_array( $action, self::FORM_ACTIONS, true ) || empty( $postarr['ID'] ) || empty( self::$kept[ $post_type ] ) ) {
 			return $data;
 		}
 

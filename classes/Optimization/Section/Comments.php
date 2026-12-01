@@ -93,6 +93,8 @@ class Comments {
 			add_filter( 'woocommerce_product_get_rating_html', [ $this, 'hide_rating_html' ] );
 			add_filter( 'woocommerce_structured_data_product', [ $this, 'remove_structured_data_reviews' ] );
 			add_filter( 'woocommerce_catalog_orderby', [ $this, 'remove_rating_sorting' ] );
+			add_filter( 'woocommerce_default_catalog_orderby', [ $this, 'replace_rating_default_sorting' ] );
+			add_filter( 'woocommerce_get_catalog_ordering_args', [ $this, 'replace_rating_sorting_args' ], 10, 2 );
 			add_action( 'woocommerce_admin_process_product_object', [ $this, 'keep_reviews_allowed' ] );
 
 			// Classic Recent Comments widget and WooCommerce's Recent Product Reviews and Filter
@@ -384,6 +386,44 @@ class Comments {
 		}
 
 		return $options;
+	}
+
+	/**
+	 * Use the default sorting on the front end when the shop's default is "average rating".
+	 *
+	 * Only the value used while rendering is changed; the setting itself is read with
+	 * get_option() wherever it is edited, so it is never saved.
+	 *
+	 * @param mixed $orderby Default sorting.
+	 * @return mixed
+	 */
+	public function replace_rating_default_sorting( mixed $orderby ): mixed {
+		return 'rating' === $orderby && self::is_front_end_request() ? 'menu_order' : $orderby;
+	}
+
+	/**
+	 * Sort by the shop's default instead of by rating on the front end (?orderby=rating, or
+	 * [products orderby="rating"]), so the products match the sorting dropdown.
+	 *
+	 * @param mixed $args    Ordering query args.
+	 * @param mixed $orderby Requested sorting.
+	 * @return mixed
+	 */
+	public function replace_rating_sorting_args( mixed $args, mixed $orderby = '' ): mixed {
+		if ( 'rating' !== $orderby || ! self::is_front_end_request() || ! function_exists( 'WC' ) || ! WC()->query instanceof \WC_Query ) {
+			return $args;
+		}
+
+		// WooCommerce added the rating ORDER BY clause before this filter runs.
+		remove_filter( 'posts_clauses', [ WC()->query, 'order_by_rating_post_clauses' ] );
+
+		$default = explode( '-', (string) apply_filters( 'woocommerce_default_catalog_orderby', get_option( 'woocommerce_default_catalog_orderby', 'menu_order' ) ) );
+
+		if ( 'rating' === $default[0] || '' === $default[0] ) {
+			$default = [ 'menu_order' ];
+		}
+
+		return WC()->query->get_catalog_ordering_args( $default[0], $default[1] ?? '' );
 	}
 
 	/**
