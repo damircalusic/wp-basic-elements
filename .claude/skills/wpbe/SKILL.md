@@ -14,6 +14,8 @@ One namespace with its own autoloader (no Composer autoload at runtime):
 
 Bootstrap flow: `wp-basic-elements.php` defines constants and registers the autoloader → `WPBE::instance()` (singleton in `classes/WPBE.php`) → on `init` priority 0 it calls `load_plugin_textdomain()`, runs one-time upgrades (`WPBE::upgrade()`), then instantiates `Settings\Settings` and `Optimization\Optimization`. `Optimization` instantiates every section class.
 
+`init` runs after every plugin, `plugins_loaded` and the theme (`after_setup_theme`), so this is later than the old `plugins_loaded` start. Keep priority 0: Comments hooks `widgets_init`, which core fires at `init` priority 1, and hooks added during `init` at a higher priority (the 999 callbacks) still run in the same pass. Do not split it into "plugin on `plugins_loaded`, translations on `init`": constructors call translated option lists, which triggers the WP 6.7 early-translation notice.
+
 Everything loads on `init` (not `plugins_loaded`) because the static option methods call `esc_html__()`, and WP 6.7+ warns about translations loaded before `init`. Consequences: work that must cover all post types runs on `init` priority 999; admin-only core hooks (e.g. emoji in `wp-admin/includes/admin-filters.php`) are added after `init`, so remove them on `admin_init`; never call `remove_menu_page()` outside `admin_menu` (`$menu` is null on admin-ajax/admin-post).
 
 Every PHP file starts with `defined( 'ABSPATH' ) || die();` (`uninstall.php` checks `WP_UNINSTALL_PLUGIN` instead).
@@ -33,7 +35,7 @@ Defined in `wp-basic-elements.php`:
 Each feature lives in `classes/Optimization/Section/`: `AdminBar`, `AdminDashboard`, `AdminFooter`, `AdminUserProfile`, `Comments`, `Gutenberg`, `MetaTags`, `REST`.
 
 1. The constructor reads `(array) get_option( 'wpbe_{name}', [] )` and adds hooks **only** for options that are enabled. Everything is opt-in; nothing changes until the user saves a setting.
-2. A `public static` method returns the available options — the single source of truth used by both the section and `Settings` to render the UI and sanitize. Names vary by section: `get_options()` (AdminFooter, Comments, MetaTags, REST), `get_removable_items()`, `get_removable_widgets()`, `get_removable_profile_fields()`, `get_removable_contact_methods()`, `get_disableable_features()`, `get_option_keys()`. REST also has `get_default_whitelist()` and `parse_whitelist()`.
+2. A `public static` method returns the available options — the single source of truth used by both the section and `Settings` to render the UI and sanitize. Names vary by section: `get_options()` (AdminFooter, Comments, MetaTags, REST), `get_removable_items()`, `get_removable_widgets()`, `get_removable_profile_fields()`, `get_removable_contact_methods()`, `get_disableable_features()` (Gutenberg, and AdminUserProfile for "Disable Application Passwords"), `get_option_keys()`. Options that can lock people out or hide settings get `data-wpbe-no-toggle-all` on their checkbox so "Toggle All" skips them. REST also has `get_default_whitelist()` and `parse_whitelist()`.
 3. Instance methods perform the actual WordPress modifications.
 
 Options arrays are keyed by option key with `label` (already escaped via `esc_html__()`) and, where needed, `type`:
@@ -42,7 +44,7 @@ Options arrays are keyed by option key with `label` (already escaped via `esc_ht
 public static function get_options(): array {
     return [
         'hide_version' => [
-            'label' => esc_html__( 'Hide WordPress Version', 'wpbe' ),
+            'label' => esc_html__( 'Hide WordPress Version', 'wp-basic-elements' ),
             'type'  => 'checkbox',
         ],
     ];
@@ -83,7 +85,9 @@ Webpack extends `@wordpress/scripts` (`webpack.config.js`):
 
 ## Translations
 
-Text domain `wpbe`, files in `languages/` (`wpbe.pot` plus `.po/.mo/.l10n.php` for da_DK, de_DE, es_ES, fr_FR, hr, it_IT, nb_NO, pl_PL, sr_RS, sv_SE).
+Text domain `wp-basic-elements` (must equal the wordpress.org slug, or translate.wordpress.org language packs don't load; it was `wpbe` before 6.1.0). Files in `languages/`: `wp-basic-elements.pot` plus `wp-basic-elements-{locale}.po/.mo/.l10n.php` for da_DK, de_DE, es_ES, fr_FR, hr, it_IT, nb_NO, pl_PL, sr_RS, sv_SE. WordPress checks `wp-content/languages/plugins/` first and falls back to the bundled files via `load_plugin_textdomain()`.
+
+The `wpbe_` prefix stays for options, hooks, CSS classes and handles; only the text domain changed.
 
 - `npm run i18n` — regenerates the POT, updates every `.po`, then compiles `.mo`, `.l10n.php` and `.json`
 - After running it, fill empty `msgstr ""` entries in the `.po` files you were asked to translate, then run `npm run i18n` again to compile
@@ -117,4 +121,6 @@ Text domain `wpbe`, files in `languages/` (`wpbe.pot` plus `.po/.mo/.l10n.php` f
 
 ### Releasing a version
 
-Every committed fix or change bumps the version (patch for bug fixes) in the plugin header, `WPBE_VERSION`, `readme.txt` (Stable tag + a new changelog entry), `package.json` and the `languages/wpbe.pot` header, in the same commit. See `docs/memory/owner/feedback_version_bump_and_changelog.md`. Release packages must exclude `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `.codex/`, `.github/`, `vendor/`, `node_modules/` and source-only files.
+Every committed fix or change bumps the version (patch for bug fixes) in the plugin header, `WPBE_VERSION`, `readme.txt` (Stable tag + a new changelog entry), `package.json` and the `languages/wp-basic-elements.pot` header, in the same commit. See `docs/memory/owner/feedback_version_bump_and_changelog.md`.
+
+What ships is everything except the paths in `.distignore` (`build/` and `assets/` do ship). Deployment to wordpress.org is `.github/workflows/deploy.yml` (10up WordPress Plugin Deploy): it builds the assets and runs only when the owner publishes a GitHub Release; the tag (`v6.1.0` → `6.1.0`) must match `Stable tag` and the plugin `Version`. Agents never publish releases or touch SVN.

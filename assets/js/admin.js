@@ -113,8 +113,9 @@ domReady( function () {
 				return;
 			}
 
+			// Disruptive options (e.g. disabling Application Passwords) are skipped.
 			const checkboxes = card.querySelectorAll(
-				'input[type="checkbox"]'
+				'input[type="checkbox"]:not([data-wpbe-no-toggle-all])'
 			);
 			if ( ! checkboxes.length ) {
 				return;

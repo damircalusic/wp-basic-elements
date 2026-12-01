@@ -28,15 +28,15 @@ class AdminBar {
 	 */
 	public static function get_removable_items(): array {
 		return [
-			'wp-logo'     => esc_html__( 'WordPress Logo', 'wpbe' ),
-			'new-content' => esc_html__( 'New Content (+New)', 'wpbe' ),
-			'customize'   => esc_html__( 'Customize', 'wpbe' ),
-			'updates'     => esc_html__( 'Updates', 'wpbe' ),
-			'comments'    => esc_html__( 'Comments', 'wpbe' ),
-			'edit'        => esc_html__( 'Edit', 'wpbe' ),
-			'site-editor' => esc_html__( 'Site Editor', 'wpbe' ),
-			'search'      => esc_html__( 'Search', 'wpbe' ),
-			'wpseo-menu'  => esc_html__( 'Yoast SEO', 'wpbe' ),
+			'wp-logo'     => esc_html__( 'WordPress Logo', 'wp-basic-elements' ),
+			'new-content' => esc_html__( 'New Content (+New)', 'wp-basic-elements' ),
+			'customize'   => esc_html__( 'Customize', 'wp-basic-elements' ),
+			'updates'     => esc_html__( 'Updates', 'wp-basic-elements' ),
+			'comments'    => esc_html__( 'Comments', 'wp-basic-elements' ),
+			'edit'        => esc_html__( 'Edit', 'wp-basic-elements' ),
+			'site-editor' => esc_html__( 'Site Editor', 'wp-basic-elements' ),
+			'search'      => esc_html__( 'Search', 'wp-basic-elements' ),
+			'wpseo-menu'  => esc_html__( 'Yoast SEO', 'wp-basic-elements' ),
 		];
 	}
 

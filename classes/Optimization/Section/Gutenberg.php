@@ -27,11 +27,11 @@ class Gutenberg {
 	 */
 	public static function get_disableable_features(): array {
 		return [
-			'welcomeGuide'    => esc_html__( 'Welcome Guide', 'wpbe' ),
-			'fullscreenMode'  => esc_html__( 'Fullscreen Mode', 'wpbe' ),
-			'focusMode'       => esc_html__( 'Focus Mode (Spotlight)', 'wpbe' ),
-			'distractionFree' => esc_html__( 'Distraction Free Mode', 'wpbe' ),
-			'fixedToolbar'    => esc_html__( 'Top Toolbar', 'wpbe' ),
+			'welcomeGuide'    => esc_html__( 'Welcome Guide', 'wp-basic-elements' ),
+			'fullscreenMode'  => esc_html__( 'Fullscreen Mode', 'wp-basic-elements' ),
+			'focusMode'       => esc_html__( 'Focus Mode (Spotlight)', 'wp-basic-elements' ),
+			'distractionFree' => esc_html__( 'Distraction Free Mode', 'wp-basic-elements' ),
+			'fixedToolbar'    => esc_html__( 'Top Toolbar', 'wp-basic-elements' ),
 		];
 	}
 

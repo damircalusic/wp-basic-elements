@@ -1,0 +1,59 @@
+# Deploys the plugin to the wordpress.org SVN repository.
+#
+# Runs ONLY when a GitHub Release is published (Releases > Draft a new release > Publish).
+# Pushing a branch or a tag does not deploy. The release tag sets the version: v6.1.0 -> 6.1.0
+# (the leading "v" is stripped), and it must match "Stable tag" in readme.txt.
+#
+# Requires repository secrets SVN_USERNAME and SVN_PASSWORD (wordpress.org account with commit
+# access). Files listed in .distignore are not uploaded.
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # package-lock.json is not tracked, so install from package.json.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      # build/ is gitignored; compile it so it ships in the release.
+      - name: Build assets
+        run: npm run build
+
+      - name: Check version matches readme.txt
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          stable="$(grep -m1 '^Stable tag:' readme.txt | sed 's/^Stable tag:[[:space:]]*//' | tr -d '\r')"
+          header="$(grep -m1 '^ \* Version:' wp-basic-elements.php | sed 's/^ \* Version:[[:space:]]*//' | tr -d '\r')"
+          echo "tag=$tag stable=$stable header=$header"
+          if [ "$tag" != "$stable" ] || [ "$tag" != "$header" ]; then
+            echo "::error::Release tag ($tag), readme Stable tag ($stable) and plugin Version ($header) must match."
+            exit 1
+          fi
+
+      - name: Deploy to WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: wp-basic-elements

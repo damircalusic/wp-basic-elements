@@ -28,7 +28,7 @@ class REST {
 	 */
 	public static function get_options(): array {
 		return [
-			'restrict' => esc_html__( 'Restrict REST API to logged-in users', 'wpbe' ),
+			'restrict' => esc_html__( 'Restrict REST API to logged-in users', 'wp-basic-elements' ),
 		];
 	}
 
@@ -60,7 +60,7 @@ class REST {
 		}
 
 		// Block access for non-logged-in users
-		$message = esc_html__( 'REST API restricted to authenticated users.', 'wpbe' );
+		$message = esc_html__( 'REST API restricted to authenticated users.', 'wp-basic-elements' );
 		$message = apply_filters_deprecated( 'disable_wp_rest_api_error', [ $message ], '6.1.0', 'wpbe_rest_api_error' );
 
 		/**
@@ -85,23 +85,23 @@ class REST {
 	public static function get_default_whitelist(): array {
 		return [
 			// WooCommerce Core
-			'/wp-json/wc/'               => esc_html__( 'WooCommerce REST API (cart, checkout, products)', 'wpbe' ),
-			'/wp-json/wc-analytics/'     => esc_html__( 'WooCommerce Analytics', 'wpbe' ),
-			'/wp-json/wc-admin/'         => esc_html__( 'WooCommerce Admin', 'wpbe' ),
-			'/wp-json/wc/store/'         => esc_html__( 'WooCommerce Blocks (cart, checkout blocks)', 'wpbe' ),
-			'/wp-json/wc/v3/'            => esc_html__( 'WooCommerce REST API v3', 'wpbe' ),
-			'/wp-json/wc-blocks/'        => esc_html__( 'WooCommerce Blocks API', 'wpbe' ),
+			'/wp-json/wc/'               => esc_html__( 'WooCommerce REST API (cart, checkout, products)', 'wp-basic-elements' ),
+			'/wp-json/wc-analytics/'     => esc_html__( 'WooCommerce Analytics', 'wp-basic-elements' ),
+			'/wp-json/wc-admin/'         => esc_html__( 'WooCommerce Admin', 'wp-basic-elements' ),
+			'/wp-json/wc/store/'         => esc_html__( 'WooCommerce Blocks (cart, checkout blocks)', 'wp-basic-elements' ),
+			'/wp-json/wc/v3/'            => esc_html__( 'WooCommerce REST API v3', 'wp-basic-elements' ),
+			'/wp-json/wc-blocks/'        => esc_html__( 'WooCommerce Blocks API', 'wp-basic-elements' ),
 
 			// PayPal (Payment Plugins for PayPal WooCommerce)
-			'/wp-json/wc-ppcp/'          => esc_html__( 'PayPal checkout (cart, order, webhooks)', 'wpbe' ),
-			'/wp-json/paypal/'           => esc_html__( 'PayPal endpoints', 'wpbe' ),
+			'/wp-json/wc-ppcp/'          => esc_html__( 'PayPal checkout (cart, order, webhooks)', 'wp-basic-elements' ),
+			'/wp-json/paypal/'           => esc_html__( 'PayPal endpoints', 'wp-basic-elements' ),
 
 			// WordPress Core
-			'/wp-json/wp/v2/media'       => esc_html__( 'WordPress Media uploads', 'wpbe' ),
-			'/wp-json/wp/v2/search'      => esc_html__( 'WordPress Search', 'wpbe' ),
-			'/wp-json/wp/v2/types'       => esc_html__( 'WordPress Post types', 'wpbe' ),
-			'/wp-json/wp/v2/taxonomies'  => esc_html__( 'WordPress Taxonomies', 'wpbe' ),
-			'/wp-json/oembed/'           => esc_html__( 'oEmbed (embedded content)', 'wpbe' ),
+			'/wp-json/wp/v2/media'       => esc_html__( 'WordPress Media uploads', 'wp-basic-elements' ),
+			'/wp-json/wp/v2/search'      => esc_html__( 'WordPress Search', 'wp-basic-elements' ),
+			'/wp-json/wp/v2/types'       => esc_html__( 'WordPress Post types', 'wp-basic-elements' ),
+			'/wp-json/wp/v2/taxonomies'  => esc_html__( 'WordPress Taxonomies', 'wp-basic-elements' ),
+			'/wp-json/oembed/'           => esc_html__( 'oEmbed (embedded content)', 'wp-basic-elements' ),
 		];
 	}
 

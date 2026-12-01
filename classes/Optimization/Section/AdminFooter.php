@@ -34,15 +34,15 @@ class AdminFooter {
 	public static function get_options(): array {
 		return [
 			'custom_footer_text'  => [
-				'label' => esc_html__( 'Left Footer Text', 'wpbe' ),
+				'label' => esc_html__( 'Left Footer Text', 'wp-basic-elements' ),
 				'type'  => 'text',
 			],
 			'custom_version_text' => [
-				'label' => esc_html__( 'Right Footer Text', 'wpbe' ),
+				'label' => esc_html__( 'Right Footer Text', 'wp-basic-elements' ),
 				'type'  => 'text',
 			],
 			'hide_version'        => [
-				'label' => esc_html__( 'Hide Right Footer Text Entirely', 'wpbe' ),
+				'label' => esc_html__( 'Hide Right Footer Text Entirely', 'wp-basic-elements' ),
 				'type'  => 'checkbox',
 			],
 		];

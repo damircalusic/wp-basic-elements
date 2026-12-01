@@ -1,0 +1,559 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Basic Elements 6.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-basic-elements\n"
+"Last-Translator: Damir Calusic\n"
+"Language-Team: Danish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-03-22T19:54:17+00:00\n"
+"PO-Revision-Date: 2026-03-22 20:00+0000\n"
+"Language: da_DK\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wp-basic-elements\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: wp-basic-elements.php
+#: classes/Settings/Settings.php:978
+msgid "WP Basic Elements"
+msgstr "WP Basic Elements"
+
+#. Plugin URI of the plugin
+#: wp-basic-elements.php
+msgid "https://wordpress.org/plugins/wp-basic-elements/"
+msgstr "https://wordpress.org/plugins/wp-basic-elements/"
+
+#. Description of the plugin
+#: wp-basic-elements.php
+msgid "Disable unnecessary features and speed up your site. Make the WP Admin simple and clean."
+msgstr "Deaktiver unødvendige funktioner og gør dit websted hurtigere. Gør WP Admin enkel og ren."
+
+#. Author of the plugin
+#: wp-basic-elements.php
+msgid "Damir Calusic"
+msgstr "Damir Calusic"
+
+#. Author URI of the plugin
+#: wp-basic-elements.php
+msgid "https://www.damircalusic.com/"
+msgstr "https://www.damircalusic.com/"
+
+#: classes/Optimization/Section/AdminBar.php:31
+msgid "WordPress Logo"
+msgstr "WordPress-logo"
+
+#: classes/Optimization/Section/AdminBar.php:32
+msgid "New Content (+New)"
+msgstr "Nyt indhold (+Nyt)"
+
+#: classes/Optimization/Section/AdminBar.php:33
+msgid "Customize"
+msgstr "Tilpas"
+
+#: classes/Optimization/Section/AdminBar.php:34
+msgid "Updates"
+msgstr "Opdateringer"
+
+#: classes/Optimization/Section/AdminBar.php:35
+#: classes/Settings/Settings.php:244
+msgid "Comments"
+msgstr "Kommentarer"
+
+#: classes/Optimization/Section/AdminBar.php:36
+msgid "Edit"
+msgstr "Rediger"
+
+#: classes/Optimization/Section/AdminBar.php:37
+msgid "Site Editor"
+msgstr "Webstedsredigering"
+
+#: classes/Optimization/Section/AdminBar.php:38
+msgid "Search"
+msgstr "Søg"
+
+#: classes/Optimization/Section/AdminBar.php:39
+msgid "Yoast SEO"
+msgstr "Yoast SEO"
+
+#: classes/Optimization/Section/AdminDashboard.php:33
+msgid "Welcome Panel"
+msgstr "Velkomstpanel"
+
+#: classes/Optimization/Section/AdminDashboard.php:37
+msgid "At a Glance"
+msgstr "Overblik"
+
+#: classes/Optimization/Section/AdminDashboard.php:41
+msgid "Activity"
+msgstr "Aktivitet"
+
+#: classes/Optimization/Section/AdminDashboard.php:45
+msgid "Site Health Status"
+msgstr "Webstedssundhed"
+
+#: classes/Optimization/Section/AdminDashboard.php:49
+msgid "Quick Draft"
+msgstr "Hurtig kladde"
+
+#: classes/Optimization/Section/AdminDashboard.php:53
+msgid "WordPress Events and News"
+msgstr "WordPress-begivenheder og nyheder"
+
+#: classes/Optimization/Section/AdminDashboard.php:58
+msgid "WooCommerce Setup"
+msgstr "WooCommerce-opsætning"
+
+#: classes/Optimization/Section/AdminDashboard.php:62
+msgid "WooCommerce Recent Reviews"
+msgstr "WooCommerce seneste anmeldelser"
+
+#: classes/Optimization/Section/AdminDashboard.php:66
+msgid "WooCommerce Status"
+msgstr "WooCommerce-status"
+
+#: classes/Optimization/Section/AdminDashboard.php:70
+msgid "WooCommerce Sales"
+msgstr "WooCommerce-salg"
+
+#: classes/Optimization/Section/AdminDashboard.php:74
+msgid "WooCommerce Recent Orders"
+msgstr "WooCommerce seneste ordrer"
+
+#: classes/Optimization/Section/AdminDashboard.php:79
+msgid "Yoast SEO Overview"
+msgstr "Yoast SEO-oversigt"
+
+#: classes/Optimization/Section/AdminDashboard.php:84
+msgid "Easy WP SMTP Reports"
+msgstr "Easy WP SMTP-rapporter"
+
+#: classes/Optimization/Section/AdminUserProfile.php:72
+msgid "Rich Editing"
+msgstr "Visuel redigering"
+
+#: classes/Optimization/Section/AdminUserProfile.php:76
+msgid "Syntax Highlighting"
+msgstr "Syntaksfremhævning"
+
+#: classes/Optimization/Section/AdminUserProfile.php:80
+msgid "Comment Shortcuts"
+msgstr "Kommentargenveje"
+
+#: classes/Optimization/Section/AdminUserProfile.php:84
+msgid "Admin Color Scheme"
+msgstr "Admin farveskema"
+
+#: classes/Optimization/Section/AdminUserProfile.php:88
+msgid "Show Admin Bar on Front"
+msgstr "Vis adminbar på forsiden"
+
+#: classes/Optimization/Section/AdminUserProfile.php:92
+msgid "Application Passwords"
+msgstr "Applikationsadgangskoder"
+
+#: classes/Optimization/Section/AdminUserProfile.php:96
+msgid "Yoast SEO Settings"
+msgstr "Yoast SEO-indstillinger"
+
+#: classes/Optimization/Section/AdminUserProfile.php:109
+msgid "Facebook"
+msgstr "Facebook"
+
+#: classes/Optimization/Section/AdminUserProfile.php:110
+msgid "Instagram"
+msgstr "Instagram"
+
+#: classes/Optimization/Section/AdminUserProfile.php:111
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#: classes/Optimization/Section/AdminUserProfile.php:112
+msgid "MySpace"
+msgstr "MySpace"
+
+#: classes/Optimization/Section/AdminUserProfile.php:113
+msgid "Pinterest"
+msgstr "Pinterest"
+
+#: classes/Optimization/Section/AdminUserProfile.php:114
+msgid "SoundCloud"
+msgstr "SoundCloud"
+
+#: classes/Optimization/Section/AdminUserProfile.php:115
+msgid "Tumblr"
+msgstr "Tumblr"
+
+#: classes/Optimization/Section/AdminUserProfile.php:116
+msgid "Twitter / X"
+msgstr "Twitter / X"
+
+#: classes/Optimization/Section/AdminUserProfile.php:117
+msgid "YouTube"
+msgstr "YouTube"
+
+#: classes/Optimization/Section/AdminUserProfile.php:118
+msgid "Wikipedia"
+msgstr "Wikipedia"
+
+#: classes/Optimization/Section/AdminUserProfile.php:119
+msgid "AIM"
+msgstr "AIM"
+
+#: classes/Optimization/Section/AdminUserProfile.php:120
+msgid "Yahoo IM"
+msgstr "Yahoo IM"
+
+#: classes/Optimization/Section/AdminUserProfile.php:121
+msgid "Jabber / Google Talk"
+msgstr "Jabber / Google Talk"
+
+#: classes/Optimization/Section/Comments.php:46
+msgid "Disable Comments Entirely"
+msgstr "Deaktiver kommentarer helt"
+
+#: classes/Optimization/Section/Gutenberg.php:30
+msgid "Welcome Guide"
+msgstr "Velkomstguide"
+
+#: classes/Optimization/Section/Gutenberg.php:31
+msgid "Fullscreen Mode"
+msgstr "Fuldskærmstilstand"
+
+#: classes/Optimization/Section/Gutenberg.php:32
+msgid "Focus Mode (Spotlight)"
+msgstr "Fokustilstand (Spotlight)"
+
+#: classes/Optimization/Section/Gutenberg.php:33
+msgid "Distraction Free Mode"
+msgstr "Distraktionsfri tilstand"
+
+#: classes/Optimization/Section/Gutenberg.php:34
+msgid "Top Toolbar"
+msgstr "Øverste værktøjslinje"
+
+#: classes/Optimization/Section/MetaTags.php:71
+msgid "Head Cleanup"
+msgstr "Head-oprydning"
+
+#: classes/Optimization/Section/MetaTags.php:73
+msgid "WordPress Generator Tag"
+msgstr "WordPress Generator-tag"
+
+#: classes/Optimization/Section/MetaTags.php:74
+msgid "oEmbed Discovery Links"
+msgstr "oEmbed-opdagelseslinks"
+
+#: classes/Optimization/Section/MetaTags.php:75
+msgid "Shortlink Tag"
+msgstr "Kortlinks-tag"
+
+#: classes/Optimization/Section/MetaTags.php:76
+msgid "Adjacent Posts (prev/next) Links"
+msgstr "Tilstødende indlæg (forrige/næste) links"
+
+#: classes/Optimization/Section/MetaTags.php:80
+msgid "REST API"
+msgstr "REST API"
+
+#: classes/Optimization/Section/MetaTags.php:82
+msgid "REST API Links (head, header, RSD)"
+msgstr "REST API-links (head, header, RSD)"
+
+#: classes/Optimization/Section/MetaTags.php:86
+msgid "Feeds"
+msgstr "Feeds"
+
+#: classes/Optimization/Section/MetaTags.php:88
+msgid "RSD (Really Simple Discovery) Link"
+msgstr "RSD-link (Really Simple Discovery)"
+
+#: classes/Optimization/Section/MetaTags.php:89
+msgid "RSS Feed Links"
+msgstr "RSS-feedlinks"
+
+#: classes/Optimization/Section/MetaTags.php:93
+msgid "Emojis"
+msgstr "Emojis"
+
+#: classes/Optimization/Section/MetaTags.php:95
+msgid "Emoji Scripts, Styles and TinyMCE Plugin"
+msgstr "Emoji-scripts, stilarter og TinyMCE-plugin"
+
+#: classes/Optimization/Section/MetaTags.php:99
+msgid "Pingbacks & Trackbacks"
+msgstr "Pingbacks og Trackbacks"
+
+#: classes/Optimization/Section/MetaTags.php:101
+msgid "Disable Pingbacks, Trackbacks and X-Pingback Header"
+msgstr "Deaktiver Pingbacks, Trackbacks og X-Pingback-header"
+
+#: classes/Optimization/Section/REST.php:63
+msgid "REST API restricted to authenticated users."
+msgstr "REST API begrænset til autentificerede brugere."
+
+#: classes/Optimization/Section/REST.php:88
+msgid "WooCommerce REST API (cart, checkout, products)"
+msgstr "WooCommerce REST API (indkøbskurv, kasse, produkter)"
+
+#: classes/Optimization/Section/REST.php:89
+msgid "WooCommerce Analytics"
+msgstr "WooCommerce-analyse"
+
+#: classes/Optimization/Section/REST.php:90
+msgid "WooCommerce Admin"
+msgstr "WooCommerce Admin"
+
+#: classes/Optimization/Section/REST.php:91
+msgid "WooCommerce Blocks (cart, checkout blocks)"
+msgstr "WooCommerce-blokke (indkøbskurv, kasseblokke)"
+
+#: classes/Optimization/Section/REST.php:92
+msgid "WooCommerce REST API v3"
+msgstr "WooCommerce REST API v3"
+
+#: classes/Optimization/Section/REST.php:93
+msgid "WooCommerce Blocks API"
+msgstr "WooCommerce Blocks API"
+
+#: classes/Optimization/Section/REST.php:100
+msgid "WordPress Media uploads"
+msgstr "WordPress medieoverførsler"
+
+#: classes/Optimization/Section/REST.php:101
+msgid "WordPress Search"
+msgstr "WordPress-søgning"
+
+#: classes/Optimization/Section/REST.php:102
+msgid "WordPress Post types"
+msgstr "WordPress indlægstyper"
+
+#: classes/Optimization/Section/REST.php:103
+msgid "WordPress Taxonomies"
+msgstr "WordPress taksonomier"
+
+#: classes/Optimization/Section/REST.php:104
+msgid "oEmbed (embedded content)"
+msgstr "oEmbed (indlejret indhold)"
+
+#: classes/Settings/Settings.php:59
+msgid "Settings"
+msgstr "Indstillinger"
+
+#: classes/Settings/Settings.php:60
+msgid "Donate (PayPal)"
+msgstr "Doner (PayPal)"
+
+#: classes/Settings/Settings.php:74
+msgid "WPBE Settings"
+msgstr "WPBE-indstillinger"
+
+#: classes/Settings/Settings.php:75
+msgid "WPBE Elements"
+msgstr "WPBE Elements"
+
+#: classes/Settings/Settings.php:116
+msgid "Admin Bar"
+msgstr "Adminbar"
+
+#: classes/Settings/Settings.php:123
+msgid "Remove Admin Bar Items"
+msgstr "Fjern elementer i adminbaren"
+
+#: classes/Settings/Settings.php:148
+msgid "Admin Dashboard"
+msgstr "Adminpanel"
+
+#: classes/Settings/Settings.php:155
+msgid "Remove Dashboard Widgets"
+msgstr "Fjern panelwidgets"
+
+#: classes/Settings/Settings.php:180
+msgid "Admin Footer"
+msgstr "Admin sidefod"
+
+#: classes/Settings/Settings.php:187
+msgid "Footer Options"
+msgstr "Sidefodsindstillinger"
+
+#: classes/Settings/Settings.php:212
+msgid "Admin User Profile"
+msgstr "Admin brugerprofil"
+
+#: classes/Settings/Settings.php:219
+msgid "Profile Options"
+msgstr "Profilindstillinger"
+
+#: classes/Settings/Settings.php:251
+msgid "Comment Options"
+msgstr "Kommentarindstillinger"
+
+#: classes/Settings/Settings.php:276
+msgid "Gutenberg Editor"
+msgstr "Gutenberg-redigering"
+
+#: classes/Settings/Settings.php:283
+msgid "Disable Editor Features"
+msgstr "Deaktiver redigeringsfunktioner"
+
+#: classes/Settings/Settings.php:308
+msgid "Meta Tags & Head Cleanup"
+msgstr "Metatags og head-oprydning"
+
+#: classes/Settings/Settings.php:315
+msgid "Cleanup Options"
+msgstr "Oprydningsmuligheder"
+
+#: classes/Settings/Settings.php:350
+#: classes/Settings/Settings.php:357
+msgid "REST API Settings"
+msgstr "REST API-indstillinger"
+
+#: classes/Settings/Settings.php:365
+msgid "Custom REST API Whitelist"
+msgstr "Brugerdefineret REST API-hvidliste"
+
+#: classes/Settings/Settings.php:399
+msgid "Select which items to remove from the WordPress admin bar."
+msgstr "Vælg hvilke elementer der skal fjernes fra WordPress adminbaren."
+
+#: classes/Settings/Settings.php:450
+msgid "Remove unnecessary tags and scripts from the site head."
+msgstr "Fjern unødvendige tags og scripts fra webstedets head."
+
+#: classes/Settings/Settings.php:509
+msgid "Customize the WordPress admin footer area."
+msgstr "Tilpas WordPress admin sidefodsområde."
+
+#: classes/Optimization/Section/AdminFooter.php:37
+msgid "Left Footer Text"
+msgstr "Venstre sidefodstekst"
+
+#: classes/Settings/Settings.php:530
+msgid "&copy; 2026 My Company. All rights reserved."
+msgstr "&copy; 2026 Mit firma. Alle rettigheder forbeholdes."
+
+#: classes/Settings/Settings.php:532
+msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
+msgstr "Erstatter standardteksten \"Tak fordi du skaber med WordPress\". HTML tilladt."
+
+#: classes/Optimization/Section/AdminFooter.php:41
+msgid "Right Footer Text"
+msgstr "Højre sidefodstekst"
+
+#: classes/Settings/Settings.php:543
+msgid "v1.0.0"
+msgstr "v1.0.0"
+
+#: classes/Settings/Settings.php:545
+msgid "Replaces the WordPress version text on the right side. HTML allowed."
+msgstr "Erstatter WordPress versionsteksten i højre side. HTML tilladt."
+
+#: classes/Optimization/Section/AdminFooter.php:45
+msgid "Hide Right Footer Text Entirely"
+msgstr "Skjul højre sidefodstekst helt"
+
+#: classes/Settings/Settings.php:590
+msgid "Hide unnecessary fields from the user profile page."
+msgstr "Skjul unødvendige felter fra brugerprofilen."
+
+#: classes/Settings/Settings.php:602
+msgid "Hide Profile Fields"
+msgstr "Skjul profilfelter"
+
+#: classes/Settings/Settings.php:613
+msgid "Remove Contact Methods"
+msgstr "Fjern kontaktmetoder"
+
+#: classes/Settings/Settings.php:666
+msgid "Configure WordPress comment functionality."
+msgstr "Konfigurer WordPress kommentarfunktionalitet."
+
+#: classes/Settings/Settings.php:678
+msgid "Removes the comments menu, closes comments on all posts, hides existing comments, and removes comment support from all post types."
+msgstr "Fjerner kommentarmenuen, lukker kommentarer på alle indlæg, skjuler eksisterende kommentarer og fjerner kommentarunderstøttelse fra alle indlægstyper."
+
+#: classes/Settings/Settings.php:729
+msgid "Disable default Gutenberg editor features for all users."
+msgstr "Deaktiver standard Gutenberg-redigeringsfunktioner for alle brugere."
+
+#: classes/Settings/Settings.php:751
+msgid "Checked features will be turned off when the editor loads."
+msgstr "Markerede funktioner slås fra når redigeringsværktøjet indlæses."
+
+#: classes/Settings/Settings.php:781
+msgid "Select which widgets to remove from the WordPress dashboard."
+msgstr "Vælg hvilke widgets der skal fjernes fra WordPress adminpanelet."
+
+#: classes/Settings/Settings.php:870
+msgid "Configure REST API access restrictions for non-logged-in users."
+msgstr "Konfigurer REST API-adgangsbegrænsninger for ikke-loggede brugere."
+
+#: classes/Settings/Settings.php:895
+msgid "Example:"
+msgstr "Eksempel:"
+
+#: classes/Settings/Settings.php:901
+msgid "View Default Whitelisted Endpoints"
+msgstr "Vis standard hvidlistede endepunkter"
+
+#: classes/Settings/Settings.php:904
+msgid "These endpoints are whitelisted by default and do not need to be added manually:"
+msgstr "Disse endepunkter er hvidlistet som standard og behøver ikke tilføjes manuelt."
+
+#: classes/Settings/Settings.php:1013
+msgid "Toggle all"
+msgstr "Skift alle"
+
+#: classes/Settings/Settings.php:1014
+msgid "Toggle All"
+msgstr "Skift alle"
+
+#: classes/Settings/Settings.php:1034
+msgid "Save Settings"
+msgstr "Gem indstillinger"
+
+#: classes/Settings/Settings.php:1035
+msgid "Buy me a coffee"
+msgstr "Giv mig en kop kaffe"
+
+#: classes/Optimization/Section/REST.php:96
+msgid "PayPal checkout (cart, order, webhooks)"
+msgstr "PayPal-kasse (indkøbskurv, ordre, webhooks)"
+
+#: classes/Optimization/Section/REST.php:97
+msgid "PayPal endpoints"
+msgstr "PayPal-endepunkter"
+
+#: classes/Optimization/Section/REST.php:31
+msgid "Restrict REST API to logged-in users"
+msgstr "Begræns REST API til indloggede brugere"
+
+#: classes/Settings/Settings.php:861
+msgid "Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below."
+msgstr "Blokerer REST API-forespørgsler fra besøgende, der ikke er logget ind, undtagen de hvidlistede endepunkter nedenfor."
+
+#: classes/Settings/Settings.php:891
+msgid "Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users."
+msgstr "Tilføj brugerdefinerede REST API-endepunkter til hvidlisten (kommasepareret eller ét per linje). Disse vil være tilgængelige for ikke-loggede brugere."
+
+#: classes/Optimization/Section/AdminUserProfile.php:58
+msgid "Disable Application Passwords"
+msgstr "Deaktiver applikationsadgangskoder"
+
+#: classes/Optimization/Section/AdminUserProfile.php:59
+msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
+msgstr "Slår applikationsadgangskoder helt fra. Apps og tjenester, der logger ind med en applikationsadgangskode (mobilapps, integrationer, REST API-klienter), holder op med at virke."
+
+#: classes/Optimization/Section/Comments.php:47
+msgid "Also hide Settings > Discussion"
+msgstr "Skjul også Indstillinger > Diskussion"
+
+#: classes/Settings/Settings.php:624
+msgid "Disable Features"
+msgstr "Deaktiver funktioner"
+
+#: classes/Settings/Settings.php:679
+msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
+msgstr "Gælder kun, når kommentarer er deaktiveret. Fjerner Indstillinger > Diskussion og omdirigerer siden. Avatarindstillingerne på siden kan derefter ikke længere ændres."

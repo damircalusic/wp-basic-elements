@@ -39,6 +39,26 @@ class AdminUserProfile {
 		if ( $has_contact_methods ) {
 			add_filter( 'user_contactmethods', [ $this, 'modify_user_contactmethods' ], 100, 1 );
 		}
+
+		// Turns the feature off everywhere: the profile section, the REST API endpoints and
+		// logging in with an application password.
+		if ( ! empty( $options['disable_application_passwords'] ) ) {
+			add_filter( 'wp_is_application_passwords_available', '__return_false' );
+		}
+	}
+
+	/**
+	 * Get user features that can be disabled.
+	 *
+	 * @return array<string, array{label: string, description: string}>
+	 */
+	public static function get_disableable_features(): array {
+		return [
+			'disable_application_passwords' => [
+				'label'       => esc_html__( 'Disable Application Passwords', 'wp-basic-elements' ),
+				'description' => esc_html__( 'Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working.', 'wp-basic-elements' ),
+			],
+		];
 	}
 
 	/**
@@ -49,31 +69,31 @@ class AdminUserProfile {
 	public static function get_removable_profile_fields(): array {
 		return [
 			'rich_editing'          => [
-				'label'    => esc_html__( 'Rich Editing', 'wpbe' ),
+				'label'    => esc_html__( 'Rich Editing', 'wp-basic-elements' ),
 				'selector' => '.user-rich-editing-wrap',
 			],
 			'syntax_highlighting'   => [
-				'label'    => esc_html__( 'Syntax Highlighting', 'wpbe' ),
+				'label'    => esc_html__( 'Syntax Highlighting', 'wp-basic-elements' ),
 				'selector' => '.user-syntax-highlighting-wrap',
 			],
 			'comment_shortcuts'     => [
-				'label'    => esc_html__( 'Comment Shortcuts', 'wpbe' ),
+				'label'    => esc_html__( 'Comment Shortcuts', 'wp-basic-elements' ),
 				'selector' => '.user-comment-shortcuts-wrap',
 			],
 			'admin_color_scheme'    => [
-				'label'    => esc_html__( 'Admin Color Scheme', 'wpbe' ),
+				'label'    => esc_html__( 'Admin Color Scheme', 'wp-basic-elements' ),
 				'selector' => '.user-admin-color-wrap',
 			],
 			'admin_bar_front'       => [
-				'label'    => esc_html__( 'Show Admin Bar on Front', 'wpbe' ),
+				'label'    => esc_html__( 'Show Admin Bar on Front', 'wp-basic-elements' ),
 				'selector' => '.user-admin-bar-front-wrap',
 			],
 			'application_passwords' => [
-				'label'    => esc_html__( 'Application Passwords', 'wpbe' ),
+				'label'    => esc_html__( 'Application Passwords', 'wp-basic-elements' ),
 				'selector' => '.application-passwords',
 			],
 			'yoast_settings'        => [
-				'label'    => esc_html__( 'Yoast SEO Settings', 'wpbe' ),
+				'label'    => esc_html__( 'Yoast SEO Settings', 'wp-basic-elements' ),
 				'selector' => '.yoast',
 			],
 		];
@@ -86,19 +106,19 @@ class AdminUserProfile {
 	 */
 	public static function get_removable_contact_methods(): array {
 		return [
-			'facebook'   => esc_html__( 'Facebook', 'wpbe' ),
-			'instagram'  => esc_html__( 'Instagram', 'wpbe' ),
-			'linkedin'   => esc_html__( 'LinkedIn', 'wpbe' ),
-			'myspace'    => esc_html__( 'MySpace', 'wpbe' ),
-			'pinterest'  => esc_html__( 'Pinterest', 'wpbe' ),
-			'soundcloud' => esc_html__( 'SoundCloud', 'wpbe' ),
-			'tumblr'     => esc_html__( 'Tumblr', 'wpbe' ),
-			'twitter'    => esc_html__( 'Twitter / X', 'wpbe' ),
-			'youtube'    => esc_html__( 'YouTube', 'wpbe' ),
-			'wikipedia'  => esc_html__( 'Wikipedia', 'wpbe' ),
-			'aim'        => esc_html__( 'AIM', 'wpbe' ),
-			'yim'        => esc_html__( 'Yahoo IM', 'wpbe' ),
-			'jabber'     => esc_html__( 'Jabber / Google Talk', 'wpbe' ),
+			'facebook'   => esc_html__( 'Facebook', 'wp-basic-elements' ),
+			'instagram'  => esc_html__( 'Instagram', 'wp-basic-elements' ),
+			'linkedin'   => esc_html__( 'LinkedIn', 'wp-basic-elements' ),
+			'myspace'    => esc_html__( 'MySpace', 'wp-basic-elements' ),
+			'pinterest'  => esc_html__( 'Pinterest', 'wp-basic-elements' ),
+			'soundcloud' => esc_html__( 'SoundCloud', 'wp-basic-elements' ),
+			'tumblr'     => esc_html__( 'Tumblr', 'wp-basic-elements' ),
+			'twitter'    => esc_html__( 'Twitter / X', 'wp-basic-elements' ),
+			'youtube'    => esc_html__( 'YouTube', 'wp-basic-elements' ),
+			'wikipedia'  => esc_html__( 'Wikipedia', 'wp-basic-elements' ),
+			'aim'        => esc_html__( 'AIM', 'wp-basic-elements' ),
+			'yim'        => esc_html__( 'Yahoo IM', 'wp-basic-elements' ),
+			'jabber'     => esc_html__( 'Jabber / Google Talk', 'wp-basic-elements' ),
 		];
 	}
 

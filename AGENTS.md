@@ -38,7 +38,7 @@ Codex discovers repository skills in `.agents/skills/`; Claude Code discovers th
 
 ## Project Map and Commands
 
-WP Basic Elements is a public wordpress.org plugin (`wp-basic-elements`) that disables unnecessary WordPress features and cleans up the admin. Every option is opt-in. PSR-4-style autoloading maps `WPBE\` to `classes/`; bootstrap is `wp-basic-elements.php` → `WPBE\WPBE::instance()`, which loads `Settings` and `Optimization` on `plugins_loaded`. Each feature is a section class in `classes/Optimization/Section/`; see the `wpbe` skill for the full pattern.
+WP Basic Elements is a public wordpress.org plugin (`wp-basic-elements`) that disables unnecessary WordPress features and cleans up the admin. Every option is opt-in. PSR-4-style autoloading maps `WPBE\` to `classes/`; bootstrap is `wp-basic-elements.php` → `WPBE\WPBE::instance()`, which loads translations and then `Settings` and `Optimization` on `init` priority 0 (see the `wpbe` skill for why). Text domain: `wp-basic-elements` (the wordpress.org slug). Each feature is a section class in `classes/Optimization/Section/`; see the `wpbe` skill for the full pattern.
 
 ```bash
 npm run build          # Production build (JS + SCSS via @wordpress/scripts)
@@ -49,7 +49,8 @@ composer phpcbf        # Auto-fix PHPCS violations (only when asked)
 ```
 
 - **`docs/` is tracked in Git and never shipped** in the plugin release. It holds `memory/`, `specs/` (design specs, kept as the record of why) and `plans/` (implementation plans, only while the work is unfinished: delete a plan in the commit that finishes its feature; Git history keeps it). Write new specs to `docs/specs/YYYY-MM-DD-<topic>-design.md` and plans to `docs/plans/YYYY-MM-DD-<topic>.md`, never to `docs/superpowers/`, whatever a skill's default says. Never commit a secret value to `docs/`.
-- Release packages exclude `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `.codex/` and `.github/`.
+- Release packages exclude `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `.codex/` and `.github/`; `.distignore` is the list. A new tracked file that must not ship goes into `.distignore` in the same commit.
+- **Deploying to wordpress.org** is done by `.github/workflows/deploy.yml`, and only when a GitHub Release is published. Agents never publish a GitHub Release, never run SVN commands against wordpress.org, and never trigger that workflow; the owner does.
 
 ## Tasks and Handover
 

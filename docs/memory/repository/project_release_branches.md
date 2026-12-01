@@ -1,6 +1,6 @@
 ---
 name: project_release_branches
-description: "Releases are pushed as a release/x.y.z branch plus a vX.Y.Z tag; first used for 6.1.0 on 2026-12-01"
+description: "Releases: release/x.y.z branch + vX.Y.Z tag; wordpress.org deploy only via GitHub Release publish (owner)"
 metadata:
   type: project
   updated: 2026-12-01
@@ -10,11 +10,19 @@ A release is pushed as its own branch `release/x.y.z` with an annotated tag `vX.
 commit. `main` is not moved by the release push; merging the release branch into `main` is a
 separate step the owner asks for.
 
-**Why:** on 2026-12-01 the owner asked to "tag it as a new release 6.1.0 … push out a 6.1.0 branch"
-after the Argus audit fixes. The `release/` and `v` prefixes keep the branch and tag names from
-clashing (a branch and a tag both named `6.1.0` make `git checkout 6.1.0` ambiguous).
+Deployment to wordpress.org SVN is `.github/workflows/deploy.yml` (10up WordPress Plugin Deploy),
+added 2026-12-01. It runs only when a GitHub Release is published, builds `build/`, uploads
+everything not in `.distignore`, and fails unless the tag matches `Stable tag` and the plugin
+`Version`. It needs repository secrets `SVN_USERNAME` and `SVN_PASSWORD`, set by the owner. Before
+this, the owner deployed by hand with SVN from their computer.
+
+**Why:** on 2026-12-01 the owner asked to "tag it as a new release 6.1.0 … push out a 6.1.0 branch",
+then for the GitHub Action, with "DO NOT RUN any DEPLOY TO WORDPRESS YET". The `release/` and `v`
+prefixes keep branch and tag names from clashing. The owner chose to keep extra fixes in an
+unreleased, already tagged version (6.1.0) rather than bump; moving a pushed tag needs a
+force-push, which agents are denied, so the owner runs it.
 
 **How to apply:** only when the owner asks for a release. Bump the version first
-([[feedback_version_bump_and_changelog]]), push the branch and the tag, and leave publishing to
-wordpress.org SVN to the owner. Every push still needs the owner's go-ahead
-([[feedback_always_commit_and_push]]).
+([[feedback_version_bump_and_changelog]]), push the branch and tag. Never publish a GitHub
+Release, run SVN against wordpress.org or trigger the deploy workflow: that is the owner's step.
+Every push needs the owner's go-ahead ([[feedback_always_commit_and_push]]).

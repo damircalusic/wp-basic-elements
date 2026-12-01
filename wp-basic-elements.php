@@ -6,7 +6,7 @@
  * Version: 6.1.0
  * Author: Damir Calusic
  * Author URI: https://www.damircalusic.com/
- * Text Domain: wpbe
+ * Text Domain: wp-basic-elements
  * Domain Path: /languages/
  * Requires at least: 6.9
  * Requires PHP: 8.4

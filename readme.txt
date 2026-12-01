@@ -21,8 +21,8 @@ Every option is **off by default**. You choose exactly what to disable, nothing 
 * **Admin Bar** — Remove individual items like the WP logo, New Content, Customize, Updates, Comments, Search, and more
 * **Dashboard Widgets** — Hide Welcome Panel, At a Glance, Activity, Site Health, Quick Draft, WP Events & News, WooCommerce and Yoast widgets
 * **Admin Footer** — Replace or hide the left and right footer text
-* **User Profile** — Hide profile fields (Rich Editing, Color Scheme, Application Passwords, etc.) and remove individual contact methods (Facebook, Instagram, LinkedIn, Twitter/X, and more)
-* **Comments** — Disable the entire comment system with a single toggle
+* **User Profile** — Hide profile fields (Rich Editing, Color Scheme, Application Passwords, etc.), remove individual contact methods (Facebook, Instagram, LinkedIn, Twitter/X, and more), or turn off Application Passwords completely
+* **Comments** — Disable the entire comment system with a single toggle, and optionally hide Settings > Discussion
 * **Gutenberg Editor** — Turn off Welcome Guide, Fullscreen Mode, Focus Mode, Distraction Free Mode, and Top Toolbar
 * **Meta Tags & Head Cleanup** — Remove the generator tag, oEmbed links, shortlinks, adjacent post links, REST API links, RSS feeds, emojis, and pingbacks/trackbacks
 * **REST API** — Optionally restrict access for non-logged-in users, with a configurable whitelist
@@ -83,6 +83,10 @@ Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/)
 * Added the wpbe_rest_api_error filter; the old disable_wp_rest_api_error filter still works but is deprecated
 * Fixed PHP warning "foreach() argument must be of type array|object, null given" logged on every admin-ajax.php and admin-post.php request when "Disable Comments Entirely" is on; the Comments menu item is now removed on admin_menu instead of admin_init
 * Fixed "Disable Comments Entirely" not removing comment support from post types (WordPress re-added it on init); it now also closes pingbacks/trackbacks and redirects the single comment edit screen
+* New option: "Also hide Settings > Discussion" in the Comments section (off by default). It removes and redirects the Discussion settings page when comments are disabled; note that the avatar settings live on that page
+* New option: "Disable Application Passwords" in the User Profile section (off by default). It turns the feature off completely, not just the profile field
+* "Toggle All" never switches the two options above, because they can lock out apps or hide settings
+* Text domain changed from "wpbe" to "wp-basic-elements" so translations from translate.wordpress.org are loaded. Custom translation files named wpbe-{locale}.mo (for example made with Loco Translate) must be renamed to wp-basic-elements-{locale}.mo
 * Fixed Focus Mode, Distraction Free Mode and Top Toolbar options in Gutenberg having no effect since WordPress 6.5
 * Fixed the bundled translations not being loaded
 * Fixed emoji removal in the admin, and removed emojis from oEmbed embeds as well
@@ -411,7 +415,7 @@ FIX: Plugin URI was wrong
 
 == Upgrade Notice ==
 = 6.1.0 =
-Security fix for the REST API whitelist. The REST API restriction is now an opt-in setting; existing sites keep it switched on. The Windows Live Writer Manifest option was removed (no longer used by WordPress).
+Security fix for the REST API whitelist. The REST API restriction is now an opt-in setting; existing sites keep it switched on. The Windows Live Writer Manifest option was removed (no longer used by WordPress). The text domain is now "wp-basic-elements": rename any custom wpbe-{locale}.mo translation files.
 
 = 6.0.0 =
 Complete rewrite. All settings have been reset — please visit Settings > WPBE Elements to re-configure your preferences after updating.

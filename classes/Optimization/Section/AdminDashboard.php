@@ -30,58 +30,58 @@ class AdminDashboard {
 		return [
 			// WordPress
 			'welcome_panel'                        => [
-				'label'   => esc_html__( 'Welcome Panel', 'wpbe' ),
+				'label'   => esc_html__( 'Welcome Panel', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			'dashboard_right_now'                  => [
-				'label'   => esc_html__( 'At a Glance', 'wpbe' ),
+				'label'   => esc_html__( 'At a Glance', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			'dashboard_activity'                   => [
-				'label'   => esc_html__( 'Activity', 'wpbe' ),
+				'label'   => esc_html__( 'Activity', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			'dashboard_site_health'                => [
-				'label'   => esc_html__( 'Site Health Status', 'wpbe' ),
+				'label'   => esc_html__( 'Site Health Status', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			'dashboard_quick_press'                => [
-				'label'   => esc_html__( 'Quick Draft', 'wpbe' ),
+				'label'   => esc_html__( 'Quick Draft', 'wp-basic-elements' ),
 				'context' => 'side',
 			],
 			'dashboard_primary'                    => [
-				'label'   => esc_html__( 'WordPress Events and News', 'wpbe' ),
+				'label'   => esc_html__( 'WordPress Events and News', 'wp-basic-elements' ),
 				'context' => 'side',
 			],
 			// WooCommerce
 			'wc_admin_dashboard_setup'             => [
-				'label'   => esc_html__( 'WooCommerce Setup', 'wpbe' ),
+				'label'   => esc_html__( 'WooCommerce Setup', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			'woocommerce_dashboard_recent_reviews' => [
-				'label'   => esc_html__( 'WooCommerce Recent Reviews', 'wpbe' ),
+				'label'   => esc_html__( 'WooCommerce Recent Reviews', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			'woocommerce_dashboard_status'         => [
-				'label'   => esc_html__( 'WooCommerce Status', 'wpbe' ),
+				'label'   => esc_html__( 'WooCommerce Status', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			'woocommerce_dashboard_sales'          => [
-				'label'   => esc_html__( 'WooCommerce Sales', 'wpbe' ),
+				'label'   => esc_html__( 'WooCommerce Sales', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			'woocommerce_dashboard_recent_orders'  => [
-				'label'   => esc_html__( 'WooCommerce Recent Orders', 'wpbe' ),
+				'label'   => esc_html__( 'WooCommerce Recent Orders', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			// Yoast SEO
 			'wpseo-dashboard-overview'             => [
-				'label'   => esc_html__( 'Yoast SEO Overview', 'wpbe' ),
+				'label'   => esc_html__( 'Yoast SEO Overview', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 			// Easy WP SMTP
 			'easy_wp_smtp_reports_widget_lite'     => [
-				'label'   => esc_html__( 'Easy WP SMTP Reports', 'wpbe' ),
+				'label'   => esc_html__( 'Easy WP SMTP Reports', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
 		];

@@ -69,7 +69,7 @@ Check for:
 
 **Minor:**
 - Bare `__()` / `_e()` in output — the project uses `esc_html__()` / `esc_attr__()` only
-- Wrong or missing `wpbe` text domain
+- Wrong or missing `wp-basic-elements` text domain
 - TODO/FIXME comments indicating unfinished work
 - Dead code (commented-out blocks, unused methods)
 - Missing parameter or return types

@@ -68,37 +68,37 @@ class MetaTags {
 	public static function get_options(): array {
 		return [
 			'head_cleanup' => [
-				'label'   => esc_html__( 'Head Cleanup', 'wpbe' ),
+				'label'   => esc_html__( 'Head Cleanup', 'wp-basic-elements' ),
 				'options' => [
-					'wp_generator'   => esc_html__( 'WordPress Generator Tag', 'wpbe' ),
-					'oembed_links'   => esc_html__( 'oEmbed Discovery Links', 'wpbe' ),
-					'shortlink'      => esc_html__( 'Shortlink Tag', 'wpbe' ),
-					'adjacent_posts' => esc_html__( 'Adjacent Posts (prev/next) Links', 'wpbe' ),
+					'wp_generator'   => esc_html__( 'WordPress Generator Tag', 'wp-basic-elements' ),
+					'oembed_links'   => esc_html__( 'oEmbed Discovery Links', 'wp-basic-elements' ),
+					'shortlink'      => esc_html__( 'Shortlink Tag', 'wp-basic-elements' ),
+					'adjacent_posts' => esc_html__( 'Adjacent Posts (prev/next) Links', 'wp-basic-elements' ),
 				],
 			],
 			'rest_api'     => [
-				'label'   => esc_html__( 'REST API', 'wpbe' ),
+				'label'   => esc_html__( 'REST API', 'wp-basic-elements' ),
 				'options' => [
-					'rest_links' => esc_html__( 'REST API Links (head, header, RSD)', 'wpbe' ),
+					'rest_links' => esc_html__( 'REST API Links (head, header, RSD)', 'wp-basic-elements' ),
 				],
 			],
 			'feeds'        => [
-				'label'   => esc_html__( 'Feeds', 'wpbe' ),
+				'label'   => esc_html__( 'Feeds', 'wp-basic-elements' ),
 				'options' => [
-					'rsd_link'   => esc_html__( 'RSD (Really Simple Discovery) Link', 'wpbe' ),
-					'feed_links' => esc_html__( 'RSS Feed Links', 'wpbe' ),
+					'rsd_link'   => esc_html__( 'RSD (Really Simple Discovery) Link', 'wp-basic-elements' ),
+					'feed_links' => esc_html__( 'RSS Feed Links', 'wp-basic-elements' ),
 				],
 			],
 			'emojis'       => [
-				'label'   => esc_html__( 'Emojis', 'wpbe' ),
+				'label'   => esc_html__( 'Emojis', 'wp-basic-elements' ),
 				'options' => [
-					'emojis' => esc_html__( 'Emoji Scripts, Styles and TinyMCE Plugin', 'wpbe' ),
+					'emojis' => esc_html__( 'Emoji Scripts, Styles and TinyMCE Plugin', 'wp-basic-elements' ),
 				],
 			],
 			'pingbacks'    => [
-				'label'   => esc_html__( 'Pingbacks & Trackbacks', 'wpbe' ),
+				'label'   => esc_html__( 'Pingbacks & Trackbacks', 'wp-basic-elements' ),
 				'options' => [
-					'pingbacks' => esc_html__( 'Disable Pingbacks, Trackbacks and X-Pingback Header', 'wpbe' ),
+					'pingbacks' => esc_html__( 'Disable Pingbacks, Trackbacks and X-Pingback Header', 'wp-basic-elements' ),
 				],
 			],
 		];

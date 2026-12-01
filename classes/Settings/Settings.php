@@ -56,8 +56,8 @@ class Settings {
 	 * @return array Modified links.
 	 */
 	public function add_plugin_links( array $links ): array {
-		$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . self::PAGE_SLUG ) ) . '">' . esc_html__( 'Settings', 'wpbe' ) . '</a>';
-		$paypal_link   = '<a href="' . esc_url( self::DONATE_PAYPAL ) . '" target="_blank">' . esc_html__( 'Donate (PayPal)', 'wpbe' ) . '</a>';
+		$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . self::PAGE_SLUG ) ) . '">' . esc_html__( 'Settings', 'wp-basic-elements' ) . '</a>';
+		$paypal_link   = '<a href="' . esc_url( self::DONATE_PAYPAL ) . '" target="_blank">' . esc_html__( 'Donate (PayPal)', 'wp-basic-elements' ) . '</a>';
 
 		array_unshift( $links, $settings_link, $paypal_link );
 
@@ -71,8 +71,8 @@ class Settings {
 	 */
 	public function add_settings_page(): void {
 		add_options_page(
-			esc_html__( 'WPBE Settings', 'wpbe' ),
-			esc_html__( 'WPBE Elements', 'wpbe' ),
+			esc_html__( 'WPBE Settings', 'wp-basic-elements' ),
+			esc_html__( 'WPBE Elements', 'wp-basic-elements' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			[ $this, 'render_settings_page' ]
@@ -113,14 +113,14 @@ class Settings {
 
 		add_settings_section(
 			'wpbe_admin_bar_section',
-			esc_html__( 'Admin Bar', 'wpbe' ),
+			esc_html__( 'Admin Bar', 'wp-basic-elements' ),
 			[ $this, 'render_admin_bar_section' ],
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'wpbe_admin_bar',
-			esc_html__( 'Remove Admin Bar Items', 'wpbe' ),
+			esc_html__( 'Remove Admin Bar Items', 'wp-basic-elements' ),
 			[ $this, 'render_admin_bar_field' ],
 			self::PAGE_SLUG,
 			'wpbe_admin_bar_section'
@@ -145,14 +145,14 @@ class Settings {
 
 		add_settings_section(
 			'wpbe_admin_dashboard_section',
-			esc_html__( 'Admin Dashboard', 'wpbe' ),
+			esc_html__( 'Admin Dashboard', 'wp-basic-elements' ),
 			[ $this, 'render_admin_dashboard_section' ],
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'wpbe_admin_dashboard',
-			esc_html__( 'Remove Dashboard Widgets', 'wpbe' ),
+			esc_html__( 'Remove Dashboard Widgets', 'wp-basic-elements' ),
 			[ $this, 'render_admin_dashboard_field' ],
 			self::PAGE_SLUG,
 			'wpbe_admin_dashboard_section'
@@ -177,14 +177,14 @@ class Settings {
 
 		add_settings_section(
 			'wpbe_admin_footer_section',
-			esc_html__( 'Admin Footer', 'wpbe' ),
+			esc_html__( 'Admin Footer', 'wp-basic-elements' ),
 			[ $this, 'render_admin_footer_section' ],
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'wpbe_admin_footer',
-			esc_html__( 'Footer Options', 'wpbe' ),
+			esc_html__( 'Footer Options', 'wp-basic-elements' ),
 			[ $this, 'render_admin_footer_field' ],
 			self::PAGE_SLUG,
 			'wpbe_admin_footer_section'
@@ -209,14 +209,14 @@ class Settings {
 
 		add_settings_section(
 			'wpbe_admin_user_profile_section',
-			esc_html__( 'Admin User Profile', 'wpbe' ),
+			esc_html__( 'Admin User Profile', 'wp-basic-elements' ),
 			[ $this, 'render_admin_user_profile_section' ],
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'wpbe_admin_user_profile',
-			esc_html__( 'Profile Options', 'wpbe' ),
+			esc_html__( 'Profile Options', 'wp-basic-elements' ),
 			[ $this, 'render_admin_user_profile_field' ],
 			self::PAGE_SLUG,
 			'wpbe_admin_user_profile_section'
@@ -241,14 +241,14 @@ class Settings {
 
 		add_settings_section(
 			'wpbe_comments_section',
-			esc_html__( 'Comments', 'wpbe' ),
+			esc_html__( 'Comments', 'wp-basic-elements' ),
 			[ $this, 'render_comments_section' ],
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'wpbe_comments',
-			esc_html__( 'Comment Options', 'wpbe' ),
+			esc_html__( 'Comment Options', 'wp-basic-elements' ),
 			[ $this, 'render_comments_field' ],
 			self::PAGE_SLUG,
 			'wpbe_comments_section'
@@ -273,14 +273,14 @@ class Settings {
 
 		add_settings_section(
 			'wpbe_gutenberg_section',
-			esc_html__( 'Gutenberg Editor', 'wpbe' ),
+			esc_html__( 'Gutenberg Editor', 'wp-basic-elements' ),
 			[ $this, 'render_gutenberg_section' ],
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'wpbe_gutenberg',
-			esc_html__( 'Disable Editor Features', 'wpbe' ),
+			esc_html__( 'Disable Editor Features', 'wp-basic-elements' ),
 			[ $this, 'render_gutenberg_field' ],
 			self::PAGE_SLUG,
 			'wpbe_gutenberg_section'
@@ -305,14 +305,14 @@ class Settings {
 
 		add_settings_section(
 			'wpbe_meta_tags_section',
-			esc_html__( 'Meta Tags & Head Cleanup', 'wpbe' ),
+			esc_html__( 'Meta Tags & Head Cleanup', 'wp-basic-elements' ),
 			[ $this, 'render_meta_tags_section' ],
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'wpbe_meta_tags',
-			esc_html__( 'Cleanup Options', 'wpbe' ),
+			esc_html__( 'Cleanup Options', 'wp-basic-elements' ),
 			[ $this, 'render_meta_tags_field' ],
 			self::PAGE_SLUG,
 			'wpbe_meta_tags_section'
@@ -347,14 +347,14 @@ class Settings {
 
 		add_settings_section(
 			'wpbe_rest_api_section',
-			esc_html__( 'REST API Settings', 'wpbe' ),
+			esc_html__( 'REST API Settings', 'wp-basic-elements' ),
 			[ $this, 'render_rest_api_section' ],
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'wpbe_rest_api',
-			esc_html__( 'REST API Settings', 'wpbe' ),
+			esc_html__( 'REST API Settings', 'wp-basic-elements' ),
 			[ $this, 'render_rest_api_field' ],
 			self::PAGE_SLUG,
 			'wpbe_rest_api_section'
@@ -362,7 +362,7 @@ class Settings {
 
 		add_settings_field(
 			'wpbe_rest_api_whitelist',
-			esc_html__( 'Custom REST API Whitelist', 'wpbe' ),
+			esc_html__( 'Custom REST API Whitelist', 'wp-basic-elements' ),
 			[ $this, 'render_whitelist_field' ],
 			self::PAGE_SLUG,
 			'wpbe_rest_api_section'
@@ -396,7 +396,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_admin_bar_section(): void {
-		echo '<p>' . esc_html__( 'Select which items to remove from the WordPress admin bar.', 'wpbe' ) . '</p>';
+		echo '<p>' . esc_html__( 'Select which items to remove from the WordPress admin bar.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -447,7 +447,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_meta_tags_section(): void {
-		echo '<p>' . esc_html__( 'Remove unnecessary tags and scripts from the site head.', 'wpbe' ) . '</p>';
+		echo '<p>' . esc_html__( 'Remove unnecessary tags and scripts from the site head.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -506,7 +506,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_admin_footer_section(): void {
-		echo '<p>' . esc_html__( 'Customize the WordPress admin footer area.', 'wpbe' ) . '</p>';
+		echo '<p>' . esc_html__( 'Customize the WordPress admin footer area.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -527,9 +527,9 @@ class Settings {
 		printf(
 			'<input type="text" id="wpbe_admin_footer_text" name="wpbe_admin_footer[custom_footer_text]" value="%s" placeholder="%s" />',
 			esc_attr( $footer_text ),
-			esc_attr__( '&copy; 2026 My Company. All rights reserved.', 'wpbe' )
+			esc_attr__( '&copy; 2026 My Company. All rights reserved.', 'wp-basic-elements' )
 		);
-		echo '<p class="description">' . esc_html__( 'Replaces the default "Thank you for creating with WordPress" text. HTML allowed.', 'wpbe' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Replaces the default "Thank you for creating with WordPress" text. HTML allowed.', 'wp-basic-elements' ) . '</p>';
 
 		// Right side — custom version text
 		$version_text = $options['custom_version_text'] ?? '';
@@ -540,9 +540,9 @@ class Settings {
 		printf(
 			'<input type="text" id="wpbe_admin_footer_version" name="wpbe_admin_footer[custom_version_text]" value="%s" placeholder="%s" />',
 			esc_attr( $version_text ),
-			esc_attr__( 'v1.0.0', 'wpbe' )
+			esc_attr__( 'v1.0.0', 'wp-basic-elements' )
 		);
-		echo '<p class="description">' . esc_html__( 'Replaces the WordPress version text on the right side. HTML allowed.', 'wpbe' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Replaces the WordPress version text on the right side. HTML allowed.', 'wp-basic-elements' ) . '</p>';
 
 		// Hide version toggle
 		$checked = ! empty( $options['hide_version'] ) ? 'checked' : '';
@@ -570,6 +570,8 @@ class Settings {
 			$valid_keys[] = 'contact_' . $key;
 		}
 
+		$valid_keys = array_merge( $valid_keys, array_keys( AdminUserProfile::get_disableable_features() ) );
+
 		$sanitized = [];
 
 		foreach ( $valid_keys as $key ) {
@@ -585,7 +587,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_admin_user_profile_section(): void {
-		echo '<p>' . esc_html__( 'Hide unnecessary fields from the user profile page.', 'wpbe' ) . '</p>';
+		echo '<p>' . esc_html__( 'Hide unnecessary fields from the user profile page.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -597,7 +599,7 @@ class Settings {
 		$options = (array) get_option( 'wpbe_admin_user_profile', [] );
 
 		echo '<fieldset>';
-		echo '<strong>' . esc_html__( 'Hide Profile Fields', 'wpbe' ) . '</strong>';
+		echo '<strong>' . esc_html__( 'Hide Profile Fields', 'wp-basic-elements' ) . '</strong>';
 		foreach ( AdminUserProfile::get_removable_profile_fields() as $key => $field ) {
 			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
 			printf(
@@ -608,7 +610,7 @@ class Settings {
 			);
 		}
 
-		echo '<strong>' . esc_html__( 'Remove Contact Methods', 'wpbe' ) . '</strong>';
+		echo '<strong>' . esc_html__( 'Remove Contact Methods', 'wp-basic-elements' ) . '</strong>';
 		foreach ( AdminUserProfile::get_removable_contact_methods() as $key => $label ) {
 			$checked = ! empty( $options[ 'contact_' . $key ] ) ? 'checked' : '';
 			printf(
@@ -617,6 +619,19 @@ class Settings {
 				esc_attr( $checked ),
 				esc_html( $label )
 			);
+		}
+
+		echo '<strong>' . esc_html__( 'Disable Features', 'wp-basic-elements' ) . '</strong>';
+		foreach ( AdminUserProfile::get_disableable_features() as $key => $feature ) {
+			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
+			// data-wpbe-no-toggle-all: disruptive options are never switched by "Toggle All".
+			printf(
+				'<label><input type="checkbox" name="wpbe_admin_user_profile[%s]" value="1" data-wpbe-no-toggle-all %s /> %s</label>',
+				esc_attr( $key ),
+				esc_attr( $checked ),
+				esc_html( $feature['label'] )
+			);
+			echo '<p class="description">' . esc_html( $feature['description'] ) . '</p>';
 		}
 		echo '</fieldset>';
 	}
@@ -648,7 +663,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_comments_section(): void {
-		echo '<p>' . esc_html__( 'Configure WordPress comment functionality.', 'wpbe' ) . '</p>';
+		echo '<p>' . esc_html__( 'Configure WordPress comment functionality.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -659,18 +674,29 @@ class Settings {
 	public function render_comments_field(): void {
 		$options = (array) get_option( 'wpbe_comments', [] );
 
+		$descriptions = [
+			'disable_comments'         => esc_html__( 'Removes the comments menu, closes comments on all posts, hides existing comments, and removes comment support from all post types.', 'wp-basic-elements' ),
+			'hide_discussion_settings' => esc_html__( 'Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed.', 'wp-basic-elements' ),
+		];
+
 		echo '<fieldset>';
 		foreach ( Comments::get_options() as $key => $label ) {
 			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
+
+			// Hiding Discussion also hides the avatar settings, so "Toggle All" never switches it.
 			printf(
-				'<label><input type="checkbox" name="wpbe_comments[%s]" value="1" %s /> %s</label>',
+				'<label><input type="checkbox" name="wpbe_comments[%s]" value="1" %s %s /> %s</label>',
 				esc_attr( $key ),
+				'hide_discussion_settings' === $key ? 'data-wpbe-no-toggle-all' : '',
 				esc_attr( $checked ),
 				esc_html( $label )
 			);
+
+			if ( isset( $descriptions[ $key ] ) ) {
+				echo '<p class="description">' . esc_html( $descriptions[ $key ] ) . '</p>';
+			}
 		}
 		echo '</fieldset>';
-		echo '<p class="description">' . esc_html__( 'Removes the comments menu, closes comments on all posts, hides existing comments, and removes comment support from all post types.', 'wpbe' ) . '</p>';
 	}
 
 	/**
@@ -700,7 +726,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_gutenberg_section(): void {
-		echo '<p>' . esc_html__( 'Disable default Gutenberg editor features for all users.', 'wpbe' ) . '</p>';
+		echo '<p>' . esc_html__( 'Disable default Gutenberg editor features for all users.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -722,7 +748,7 @@ class Settings {
 			);
 		}
 		echo '</fieldset>';
-		echo '<p class="description">' . esc_html__( 'Checked features will be turned off when the editor loads.', 'wpbe' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Checked features will be turned off when the editor loads.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -752,7 +778,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_admin_dashboard_section(): void {
-		echo '<p>' . esc_html__( 'Select which widgets to remove from the WordPress dashboard.', 'wpbe' ) . '</p>';
+		echo '<p>' . esc_html__( 'Select which widgets to remove from the WordPress dashboard.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -832,7 +858,7 @@ class Settings {
 			);
 		}
 		echo '</fieldset>';
-		echo '<p class="description">' . esc_html__( 'Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below.', 'wpbe' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -841,7 +867,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_rest_api_section(): void {
-		echo '<p>' . esc_html__( 'Configure REST API access restrictions for non-logged-in users.', 'wpbe' ) . '</p>';
+		echo '<p>' . esc_html__( 'Configure REST API access restrictions for non-logged-in users.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -862,20 +888,20 @@ class Settings {
 		><?php echo esc_textarea( $value ); ?></textarea>
 
 		<p class="description">
-			<?php esc_html_e( 'Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users.', 'wpbe' ); ?>
+			<?php esc_html_e( 'Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users.', 'wp-basic-elements' ); ?>
 		</p>
 
 		<p class="description">
-			<strong><?php esc_html_e( 'Example:', 'wpbe' ); ?></strong>
+			<strong><?php esc_html_e( 'Example:', 'wp-basic-elements' ); ?></strong>
 			<code><?php echo esc_html( '/wp-json/custom-plugin/, /wp-json/my-api/' ); ?></code>
 		</p>
 
 		<details>
 			<summary>
-				<?php esc_html_e( 'View Default Whitelisted Endpoints', 'wpbe' ); ?>
+				<?php esc_html_e( 'View Default Whitelisted Endpoints', 'wp-basic-elements' ); ?>
 			</summary>
 			<div>
-				<p><em><?php esc_html_e( 'These endpoints are whitelisted by default and do not need to be added manually:', 'wpbe' ); ?></em></p>
+				<p><em><?php esc_html_e( 'These endpoints are whitelisted by default and do not need to be added manually:', 'wp-basic-elements' ); ?></em></p>
 				<ul style="list-style: disc; margin-inline-start: 16px; font-family: monospace;">
 					<?php foreach ( $default_whitelist as $endpoint => $description ) : ?>
 						<li><strong><?php echo esc_html( $endpoint ); ?></strong> — <?php echo esc_html( $description ); ?></li>
@@ -949,7 +975,7 @@ class Settings {
 		?>
 		<div class="wpbe-settings">
 			<div class="wpbe-header">
-				<h1><?php esc_html_e( 'WP Basic Elements', 'wpbe' ); ?></h1>
+				<h1><?php esc_html_e( 'WP Basic Elements', 'wp-basic-elements' ); ?></h1>
 				<span class="wpbe-version"><?php echo esc_html( WPBE_VERSION ); ?></span>
 			</div>
 
@@ -984,8 +1010,8 @@ class Settings {
 											<div class="wpbe-card-title-row">
 												<h2><?php echo esc_html( $section['title'] ); ?></h2>
 												<?php if ( ! in_array( $section['id'], [ 'wpbe_admin_footer_section', 'wpbe_rest_api_section' ], true ) ) : ?>
-													<button type="button" class="wpbe-toggle-all" aria-label="<?php esc_attr_e( 'Toggle all', 'wpbe' ); ?>">
-														<?php esc_html_e( 'Toggle All', 'wpbe' ); ?>
+													<button type="button" class="wpbe-toggle-all" aria-label="<?php esc_attr_e( 'Toggle all', 'wp-basic-elements' ); ?>">
+														<?php esc_html_e( 'Toggle All', 'wp-basic-elements' ); ?>
 													</button>
 												<?php endif; ?>
 											</div>
@@ -1005,8 +1031,8 @@ class Settings {
 									</div>
 
 									<div class="wpbe-submit">
-										<?php submit_button( esc_html__( 'Save Settings', 'wpbe' ), 'primary', 'submit', false ); ?>
-										<a href="<?php echo esc_url( self::DONATE_PAYPAL ); ?>" target="_blank" class="wpbe-donate-link"><?php esc_html_e( 'Buy me a coffee', 'wpbe' ); ?> &hearts;</a>
+										<?php submit_button( esc_html__( 'Save Settings', 'wp-basic-elements' ), 'primary', 'submit', false ); ?>
+										<a href="<?php echo esc_url( self::DONATE_PAYPAL ); ?>" target="_blank" class="wpbe-donate-link"><?php esc_html_e( 'Buy me a coffee', 'wp-basic-elements' ); ?> &hearts;</a>
 									</div>
 								</div>
 								<?php $first = false; ?>

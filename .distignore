@@ -1,0 +1,39 @@
+# Files and folders left out of the wordpress.org release.
+# Used by .github/workflows/deploy.yml (10up WordPress Plugin Deploy) and `wp dist-archive`.
+# Everything not listed here is shipped, including build/ (compiled assets) and assets/ (their
+# readable sources, which wordpress.org requires for compiled code).
+
+# Agent setup and project docs
+/.agents
+/.claude
+/.codex
+/docs
+AGENTS.md
+CLAUDE.md
+README.md
+
+# Git and GitHub
+/.git
+/.github
+.gitattributes
+.gitignore
+.distignore
+
+# Dependencies and tooling
+/node_modules
+/vendor
+composer.json
+composer.lock
+package.json
+package-lock.json
+webpack.config.js
+phpcs.xml
+.editorconfig
+
+# Local reports and editor files
+/argus-reports
+/munin-reports
+/.idea
+/.vscode
+.DS_Store
+*.log

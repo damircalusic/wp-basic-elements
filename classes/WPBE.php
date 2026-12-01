@@ -34,7 +34,7 @@ class WPBE {
 	 * @return void
 	 */
 	public function classes(): void {
-		load_plugin_textdomain( 'wpbe', false, WPBE_RELATIVE_PATH . '/languages' );
+		load_plugin_textdomain( 'wp-basic-elements', false, WPBE_RELATIVE_PATH . '/languages' );
 
 		$this->upgrade();
 

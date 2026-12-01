@@ -28,6 +28,11 @@ class Comments {
 			add_filter( 'comments_open', '__return_false', 20, 2 );
 			add_filter( 'pings_open', '__return_false', 20, 2 );
 			add_filter( 'comments_array', '__return_empty_array', 10, 2 );
+
+			// Settings > Discussion also holds the avatar settings, so hiding it is a separate choice.
+			if ( ! empty( $options['hide_discussion_settings'] ) ) {
+				add_action( 'admin_menu', [ $this, 'remove_discussion_settings_menu_link' ], 999 );
+			}
 		}
 	}
 
@@ -38,8 +43,18 @@ class Comments {
 	 */
 	public static function get_options(): array {
 		return [
-			'disable_comments' => esc_html__( 'Disable Comments Entirely', 'wpbe' ),
+			'disable_comments'         => esc_html__( 'Disable Comments Entirely', 'wp-basic-elements' ),
+			'hide_discussion_settings' => esc_html__( 'Also hide Settings > Discussion', 'wp-basic-elements' ),
 		];
+	}
+
+	/**
+	 * Remove the Settings > Discussion menu link in admin.
+	 *
+	 * @return void
+	 */
+	public function remove_discussion_settings_menu_link(): void {
+		remove_submenu_page( 'options-general.php', 'options-discussion.php' );
 	}
 
 	/**
@@ -72,7 +87,14 @@ class Comments {
 	public function redirect_comment_pages(): void {
 		global $pagenow;
 
-		if ( in_array( $pagenow, [ 'edit-comments.php', 'comment.php' ], true ) ) {
+		$pages = [ 'edit-comments.php', 'comment.php' ];
+
+		$options = (array) get_option( 'wpbe_comments', [] );
+		if ( ! empty( $options['hide_discussion_settings'] ) ) {
+			$pages[] = 'options-discussion.php';
+		}
+
+		if ( in_array( $pagenow, $pages, true ) ) {
 			wp_safe_redirect( admin_url() );
 			exit;
 		}
