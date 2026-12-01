@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Basic Elements 6.0.1\n"
+"Project-Id-Version: WP Basic Elements 6.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-basic-elements\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

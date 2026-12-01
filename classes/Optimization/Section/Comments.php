@@ -17,7 +17,7 @@ class Comments {
 
 		if ( ! empty( $options['disable_comments'] ) ) {
 			// Add Actions
-			add_action( 'admin_init', [ $this, 'remove_comment_page_menu_link' ] );
+			add_action( 'admin_menu', [ $this, 'remove_comment_page_menu_link' ], 999 );
 			add_action( 'widgets_init', [ $this, 'remove_comments_stylesheet' ] );
 
 			// Add Filters

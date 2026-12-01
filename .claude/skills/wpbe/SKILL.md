@@ -113,4 +113,4 @@ Text domain `wpbe`, files in `languages/` (`wpbe.pot` plus `.po/.mo/.l10n.php` f
 
 ### Releasing a version
 
-Bump the version in the plugin header, `WPBE_VERSION`, `readme.txt` (Stable tag + changelog) and `package.json`. Only when the owner asks. Release packages must exclude `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `.codex/`, `.github/`, `vendor/`, `node_modules/` and source-only files.
+Every committed fix or change bumps the version (patch for bug fixes) in the plugin header, `WPBE_VERSION`, `readme.txt` (Stable tag + a new changelog entry), `package.json` and the `languages/wpbe.pot` header, in the same commit. See `docs/memory/owner/feedback_version_bump_and_changelog.md`. Release packages must exclude `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `.codex/`, `.github/`, `vendor/`, `node_modules/` and source-only files.

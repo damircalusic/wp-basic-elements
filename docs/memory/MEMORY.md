@@ -16,6 +16,7 @@ written; verify names before relying on them. Open work is never here: it is in 
 - [Heredoc collapses backslashes](owner/feedback_heredoc_backslashes_collapse.md) — <<'EOF' scripts lose doubled backslashes; use Write/Edit
 - [No speculative builds](owner/feedback_no_speculative_builds.md) — don't build to "verify" SCSS/JS; build/ is untracked
 - [Verify before destructive deletes](owner/feedback_verify_before_destructive_deletes.md) — one empty Grep is no proof of "unused"
+- [Version bump + changelog](owner/feedback_version_bump_and_changelog.md) — every committed fix bumps version in all files + readme changelog
 - [Ask before uncertain removals](owner/feedback_ask_before_uncertain_removals.md) — options are public; confirm removals/renames first
 
 ## Repository, build and Git — `repository/`

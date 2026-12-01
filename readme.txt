@@ -4,7 +4,7 @@ Tags: optimization, cleanup, performance, admin, disable
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AJABLMWDF4RR8&source=url
 Requires at least: 6.9
 Tested up to: 6.9
-Stable tag: 6.0.1
+Stable tag: 6.0.2
 Requires PHP: 8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -75,6 +75,9 @@ Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/)
 3. Admin Bar — choose which items to remove
 
 == Changelog ==
+= 6.0.2 =
+* Fixed PHP warning "foreach() argument must be of type array|object, null given" logged on every admin-ajax.php and admin-post.php request when "Disable Comments Entirely" is on; the Comments menu item is now removed on admin_menu instead of admin_init
+
 = 6.0.1 =
 * Fixed settings page showing every section expanded on load; now only the first section is open
 * Fixed REST API whitelist not matching proxied requests (e.g. PayPal's wc-ajax frontend request) by detecting the actually dispatched rest_route; also fixes plain-permalink (?rest_route=) requests
