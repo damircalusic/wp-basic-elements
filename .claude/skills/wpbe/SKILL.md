@@ -12,7 +12,9 @@ One namespace with its own autoloader (no Composer autoload at runtime):
 
 - `WPBE\` → `classes/`
 
-Bootstrap flow: `wp-basic-elements.php` defines constants and registers the autoloader → `WPBE::instance()` (singleton in `classes/WPBE.php`) → on `plugins_loaded` it instantiates `Settings\Settings` and `Optimization\Optimization`. `Optimization` instantiates every section class.
+Bootstrap flow: `wp-basic-elements.php` defines constants and registers the autoloader → `WPBE::instance()` (singleton in `classes/WPBE.php`) → on `init` priority 0 it calls `load_plugin_textdomain()`, runs one-time upgrades (`WPBE::upgrade()`), then instantiates `Settings\Settings` and `Optimization\Optimization`. `Optimization` instantiates every section class.
+
+Everything loads on `init` (not `plugins_loaded`) because the static option methods call `esc_html__()`, and WP 6.7+ warns about translations loaded before `init`. Consequences: work that must cover all post types runs on `init` priority 999; admin-only core hooks (e.g. emoji in `wp-admin/includes/admin-filters.php`) are added after `init`, so remove them on `admin_init`; never call `remove_menu_page()` outside `admin_menu` (`$menu` is null on admin-ajax/admin-post).
 
 Every PHP file starts with `defined( 'ABSPATH' ) || die();` (`uninstall.php` checks `WP_UNINSTALL_PLUGIN` instead).
 
@@ -21,10 +23,9 @@ Every PHP file starts with `defined( 'ABSPATH' ) || die();` (`uninstall.php` che
 Defined in `wp-basic-elements.php`:
 
 - `WPBE_VERSION` — plugin version (keep in sync with the plugin header, `readme.txt` Stable tag and `package.json`)
-- `WPBE_WEBSITE` — `home_url()` without scheme and `www.`
 - `WPBE_URL` / `WPBE_PATH` — plugin directory URL/path (trailing slash)
 - `WPBE_BASENAME` — `plugin_basename( __FILE__ )`
-- `WPBE_RELATIVE_PATH` — relative path for translations
+- `WPBE_RELATIVE_PATH` — relative path, used by `load_plugin_textdomain()`
 - `WPBE_BUILD_URL` / `WPBE_BUILD_PATH` — `build/` URL/path
 
 ## The Section pattern
@@ -32,7 +33,7 @@ Defined in `wp-basic-elements.php`:
 Each feature lives in `classes/Optimization/Section/`: `AdminBar`, `AdminDashboard`, `AdminFooter`, `AdminUserProfile`, `Comments`, `Gutenberg`, `MetaTags`, `REST`.
 
 1. The constructor reads `(array) get_option( 'wpbe_{name}', [] )` and adds hooks **only** for options that are enabled. Everything is opt-in; nothing changes until the user saves a setting.
-2. A `public static` method returns the available options — the single source of truth used by both the section and `Settings` to render the UI. Names vary by section: `get_options()`, `get_removable_items()`, `get_removable_widgets()`, `get_removable_profile_fields()`, `get_removable_contact_methods()`, `get_disableable_features()`, `get_option_keys()`, `get_default_whitelist()`.
+2. A `public static` method returns the available options — the single source of truth used by both the section and `Settings` to render the UI and sanitize. Names vary by section: `get_options()` (AdminFooter, Comments, MetaTags, REST), `get_removable_items()`, `get_removable_widgets()`, `get_removable_profile_fields()`, `get_removable_contact_methods()`, `get_disableable_features()`, `get_option_keys()`. REST also has `get_default_whitelist()` and `parse_whitelist()`.
 3. Instance methods perform the actual WordPress modifications.
 
 Options arrays are keyed by option key with `label` (already escaped via `esc_html__()`) and, where needed, `type`:
@@ -57,14 +58,17 @@ public static function get_options(): array {
 - `register_settings()` calls one private `register_{section}_settings()` per section, each doing `register_setting()` (type `array`, `sanitize_callback`, default `[]`), `add_settings_section( 'wpbe_{section}_section', … )` and `add_settings_field()`
 - Per section: `sanitize_{section}( mixed $input ): array`, `render_{section}_section()` (description paragraph) and `render_{section}_field()` (inputs named `wpbe_{section}[key]`)
 - Sanitizers return a fresh array built from known keys only; checkboxes become `1`/`0`
-- `render_settings_page()` outputs a sidebar nav + tab panels from `$wp_settings_sections`; `assets/js/admin.js` switches tabs (persisted in localStorage) and handles "Toggle All". Sections without checkboxes are excluded from Toggle All by section id in `render_settings_page()`
+- `render_settings_page()` outputs a sidebar nav + tab panels from `$wp_settings_sections` (ARIA tabs: `{section}-tab` / `{section}-panel` ids, roving tabindex); `assets/js/admin.js` switches tabs (click + arrow/Home/End keys, persisted in localStorage inside try/catch) and handles "Toggle All". The footer and REST sections are excluded from Toggle All by section id in `render_settings_page()`
+- The admin stylesheet is enqueued with `wp_style_add_data( 'wpbe-admin', 'rtl', 'replace' )` so the generated `admin-rtl.css` loads for RTL languages; colors use `var(--wp-admin-theme-color)`
 - Plugin row links (Settings, Donate) via `plugin_action_links_{WPBE_BASENAME}`
 
 ## Option names
 
 All in `wp_options`, all deleted by `uninstall.php`:
 
-`wpbe_admin_bar`, `wpbe_admin_dashboard`, `wpbe_admin_footer`, `wpbe_admin_user_profile`, `wpbe_comments`, `wpbe_gutenberg`, `wpbe_meta_tags`, `wpbe_rest_api_whitelist`.
+`wpbe_admin_bar`, `wpbe_admin_dashboard`, `wpbe_admin_footer`, `wpbe_admin_user_profile`, `wpbe_comments`, `wpbe_gutenberg`, `wpbe_meta_tags`, `wpbe_rest_api` (`restrict` toggle, since 6.1.0), `wpbe_rest_api_whitelist`.
+
+REST API: the restriction is opt-in via `wpbe_rest_api['restrict']`. `WPBE::upgrade()` creates that option once: on for sites that already had any `wpbe_*` option (it was always on before 6.1.0), off for new installs. The whitelist is stored as a comma-separated list normalized by `REST::parse_whitelist()` (commas or line breaks, `/wp-json/` prefix, empty and namespace-less entries dropped) and matched as a case-insensitive prefix. Never reintroduce substring matching: an empty or short pattern would open every route.
 
 Options are public contract: sites in the wild have them saved. Never rename or remove a key without asking the owner (see `docs/memory/owner/feedback_ask_before_uncertain_removals.md`).
 
@@ -108,7 +112,7 @@ Text domain `wpbe`, files in `languages/` (`wpbe.pot` plus `.po/.mo/.l10n.php` f
 
 1. Add the key to the section's static options method
 2. Hook it in the section constructor behind `! empty( $options['key'] )`
-3. Make sure the sanitizer keeps the new key (sanitizers that build from the static method pick it up automatically; hand-written ones like `sanitize_admin_footer()` do not)
+3. Make sure the sanitizer keeps the new key (all sanitizers build from the static method, so this is automatic; `sanitize_admin_footer()` uses each option's `type`)
 4. Run `npm run i18n`
 
 ### Releasing a version

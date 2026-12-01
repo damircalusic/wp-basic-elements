@@ -33,12 +33,16 @@ class AdminFooter {
 	 */
 	public static function get_options(): array {
 		return [
-			'custom_footer_text' => [
-				'label' => esc_html__( 'Custom Footer Text', 'wpbe' ),
+			'custom_footer_text'  => [
+				'label' => esc_html__( 'Left Footer Text', 'wpbe' ),
 				'type'  => 'text',
 			],
-			'hide_version'       => [
-				'label' => esc_html__( 'Hide WordPress Version', 'wpbe' ),
+			'custom_version_text' => [
+				'label' => esc_html__( 'Right Footer Text', 'wpbe' ),
+				'type'  => 'text',
+			],
+			'hide_version'        => [
+				'label' => esc_html__( 'Hide Right Footer Text Entirely', 'wpbe' ),
 				'type'  => 'checkbox',
 			],
 		];

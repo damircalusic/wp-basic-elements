@@ -13,8 +13,12 @@ defined( 'ABSPATH' ) || die();
  */
 class AdminDashboard {
 	public function __construct() {
-		// Add Actions
-		add_action( 'wp_dashboard_setup', [ $this, 'remove_dashboard_widgets' ], 999 );
+		$options = (array) get_option( 'wpbe_admin_dashboard', [] );
+
+		if ( ! empty( array_filter( $options ) ) ) {
+			// Add Actions
+			add_action( 'wp_dashboard_setup', [ $this, 'remove_dashboard_widgets' ], 999 );
+		}
 	}
 
 	/**

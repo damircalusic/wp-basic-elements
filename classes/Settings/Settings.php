@@ -4,6 +4,7 @@ namespace WPBE\Settings;
 
 use WPBE\Optimization\Section\AdminBar;
 use WPBE\Optimization\Section\AdminDashboard;
+use WPBE\Optimization\Section\AdminFooter;
 use WPBE\Optimization\Section\AdminUserProfile;
 use WPBE\Optimization\Section\Comments;
 use WPBE\Optimization\Section\Gutenberg;
@@ -326,6 +327,16 @@ class Settings {
 	private function register_rest_api_settings(): void {
 		register_setting(
 			self::OPTION_GROUP,
+			'wpbe_rest_api',
+			[
+				'type'              => 'array',
+				'sanitize_callback' => [ $this, 'sanitize_rest_api' ],
+				'default'           => [],
+			]
+		);
+
+		register_setting(
+			self::OPTION_GROUP,
 			'wpbe_rest_api_whitelist',
 			[
 				'type'              => 'string',
@@ -339,6 +350,14 @@ class Settings {
 			esc_html__( 'REST API Settings', 'wpbe' ),
 			[ $this, 'render_rest_api_section' ],
 			self::PAGE_SLUG
+		);
+
+		add_settings_field(
+			'wpbe_rest_api',
+			esc_html__( 'REST API Settings', 'wpbe' ),
+			[ $this, 'render_rest_api_field' ],
+			self::PAGE_SLUG,
+			'wpbe_rest_api_section'
 		);
 
 		add_settings_field(
@@ -466,11 +485,19 @@ class Settings {
 			return [];
 		}
 
-		return [
-			'custom_footer_text'  => wp_kses_post( trim( $input['custom_footer_text'] ?? '' ) ),
-			'custom_version_text' => wp_kses_post( trim( $input['custom_version_text'] ?? '' ) ),
-			'hide_version'        => ! empty( $input['hide_version'] ) ? 1 : 0,
-		];
+		$sanitized = [];
+
+		foreach ( AdminFooter::get_options() as $key => $option ) {
+			if ( 'checkbox' === $option['type'] ) {
+				$sanitized[ $key ] = ! empty( $input[ $key ] ) ? 1 : 0;
+				continue;
+			}
+
+			$value             = $input[ $key ] ?? '';
+			$sanitized[ $key ] = is_string( $value ) ? wp_kses_post( trim( $value ) ) : '';
+		}
+
+		return $sanitized;
 	}
 
 	/**
@@ -489,12 +516,13 @@ class Settings {
 	 */
 	public function render_admin_footer_field(): void {
 		$options = (array) get_option( 'wpbe_admin_footer', [] );
+		$fields  = AdminFooter::get_options();
 
 		// Left side — custom footer text
 		$footer_text = $options['custom_footer_text'] ?? '';
 		printf(
 			'<label class="wpbe-field-label" for="wpbe_admin_footer_text">%s</label>',
-			esc_html__( 'Left Footer Text', 'wpbe' )
+			esc_html( $fields['custom_footer_text']['label'] )
 		);
 		printf(
 			'<input type="text" id="wpbe_admin_footer_text" name="wpbe_admin_footer[custom_footer_text]" value="%s" placeholder="%s" />',
@@ -507,7 +535,7 @@ class Settings {
 		$version_text = $options['custom_version_text'] ?? '';
 		printf(
 			'<label class="wpbe-field-label" for="wpbe_admin_footer_version">%s</label>',
-			esc_html__( 'Right Footer Text', 'wpbe' )
+			esc_html( $fields['custom_version_text']['label'] )
 		);
 		printf(
 			'<input type="text" id="wpbe_admin_footer_version" name="wpbe_admin_footer[custom_version_text]" value="%s" placeholder="%s" />',
@@ -521,7 +549,7 @@ class Settings {
 		printf(
 			'<label><input type="checkbox" name="wpbe_admin_footer[hide_version]" value="1" %s /> %s</label>',
 			esc_attr( $checked ),
-			esc_html__( 'Hide Right Footer Text Entirely', 'wpbe' )
+			esc_html( $fields['hide_version']['label'] )
 		);
 	}
 
@@ -749,15 +777,62 @@ class Settings {
 	}
 
 	/**
+	 * Sanitize REST API options
+	 *
+	 * @param mixed $input Input value.
+	 * @return array Sanitized value.
+	 */
+	public function sanitize_rest_api( mixed $input ): array {
+		if ( ! is_array( $input ) ) {
+			return [];
+		}
+
+		$sanitized = [];
+
+		foreach ( array_keys( REST::get_options() ) as $key ) {
+			$sanitized[ $key ] = ! empty( $input[ $key ] ) ? 1 : 0;
+		}
+
+		return $sanitized;
+	}
+
+	/**
 	 * Sanitize whitelist input
 	 *
-	 * @param string $input Input value.
+	 * Stores the entries as a comma-separated list of normalized "/wp-json/..." prefixes. Empty
+	 * entries and entries that would match every route are dropped.
+	 *
+	 * @param mixed $input Input value.
 	 * @return string Sanitized value.
 	 */
-	public function sanitize_whitelist( string $input ): string {
-		// Remove extra whitespace and sanitize
-		$input = trim( $input );
-		return sanitize_textarea_field( $input );
+	public function sanitize_whitelist( mixed $input ): string {
+		if ( ! is_string( $input ) ) {
+			return '';
+		}
+
+		return implode( ', ', REST::parse_whitelist( sanitize_textarea_field( $input ) ) );
+	}
+
+	/**
+	 * Render REST API restriction toggle
+	 *
+	 * @return void
+	 */
+	public function render_rest_api_field(): void {
+		$options = (array) get_option( 'wpbe_rest_api', [] );
+
+		echo '<fieldset>';
+		foreach ( REST::get_options() as $key => $label ) {
+			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
+			printf(
+				'<label><input type="checkbox" name="wpbe_rest_api[%s]" value="1" %s /> %s</label>',
+				esc_attr( $key ),
+				esc_attr( $checked ),
+				esc_html( $label )
+			);
+		}
+		echo '</fieldset>';
+		echo '<p class="description">' . esc_html__( 'Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below.', 'wpbe' ) . '</p>';
 	}
 
 	/**
@@ -787,7 +862,7 @@ class Settings {
 		><?php echo esc_textarea( $value ); ?></textarea>
 
 		<p class="description">
-			<?php esc_html_e( 'Add custom REST API endpoints to whitelist (comma-separated). These will be accessible to non-logged-in users.', 'wpbe' ); ?>
+			<?php esc_html_e( 'Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users.', 'wpbe' ); ?>
 		</p>
 
 		<p class="description">
@@ -801,7 +876,7 @@ class Settings {
 			</summary>
 			<div>
 				<p><em><?php esc_html_e( 'These endpoints are whitelisted by default and do not need to be added manually:', 'wpbe' ); ?></em></p>
-				<ul style="list-style: disc; margin-left: 16px; font-family: monospace;">
+				<ul style="list-style: disc; margin-inline-start: 16px; font-family: monospace;">
 					<?php foreach ( $default_whitelist as $endpoint => $description ) : ?>
 						<li><strong><?php echo esc_html( $endpoint ); ?></strong> — <?php echo esc_html( $description ); ?></li>
 					<?php endforeach; ?>
@@ -843,6 +918,9 @@ class Settings {
 			$css_version
 		);
 
+		// Load the generated admin-rtl.css instead of admin.css for right-to-left languages.
+		wp_style_add_data( 'wpbe-admin', 'rtl', 'replace' );
+
 		$js_asset_file = WPBE_BUILD_PATH . 'js/admin.asset.php';
 		$js_asset      = file_exists( $js_asset_file ) ? include $js_asset_file : [];
 		$js_version    = $js_asset['version'] ?? WPBE_VERSION;
@@ -868,8 +946,6 @@ class Settings {
 		}
 
 		global $wp_settings_sections, $wp_settings_fields;
-
-		settings_errors( 'wpbe_messages' );
 		?>
 		<div class="wpbe-settings">
 			<div class="wpbe-header">
@@ -882,14 +958,17 @@ class Settings {
 
 				<?php if ( isset( $wp_settings_sections[ self::PAGE_SLUG ] ) ) : ?>
 					<div class="wpbe-layout">
-						<nav class="wpbe-nav" role="tablist">
+						<nav class="wpbe-nav" role="tablist" aria-orientation="vertical">
 							<?php $first = true; ?>
 							<?php foreach ( $wp_settings_sections[ self::PAGE_SLUG ] as $section ) : ?>
 								<button
 									type="button"
 									role="tab"
+									id="<?php echo esc_attr( $section['id'] . '-tab' ); ?>"
+									aria-controls="<?php echo esc_attr( $section['id'] . '-panel' ); ?>"
 									class="wpbe-nav-item<?php echo $first ? ' is-active' : ''; ?>"
 									aria-selected="<?php echo $first ? 'true' : 'false'; ?>"
+									tabindex="<?php echo $first ? '0' : '-1'; ?>"
 									data-tab="<?php echo esc_attr( $section['id'] ); ?>"
 								><?php echo esc_html( $section['title'] ); ?></button>
 								<?php $first = false; ?>
@@ -899,7 +978,7 @@ class Settings {
 						<div class="wpbe-content">
 							<?php $first = true; ?>
 							<?php foreach ( $wp_settings_sections[ self::PAGE_SLUG ] as $section ) : ?>
-								<div class="wpbe-panel<?php echo $first ? ' is-active' : ''; ?>" data-panel="<?php echo esc_attr( $section['id'] ); ?>" role="tabpanel">
+								<div class="wpbe-panel<?php echo $first ? ' is-active' : ''; ?>" id="<?php echo esc_attr( $section['id'] . '-panel' ); ?>" aria-labelledby="<?php echo esc_attr( $section['id'] . '-tab' ); ?>" data-panel="<?php echo esc_attr( $section['id'] ); ?>" role="tabpanel">
 									<div class="wpbe-card">
 										<div class="wpbe-card-header">
 											<div class="wpbe-card-title-row">

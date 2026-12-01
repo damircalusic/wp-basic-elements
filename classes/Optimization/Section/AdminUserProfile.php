@@ -126,13 +126,15 @@ class AdminUserProfile {
 				const selectors = <?php echo wp_json_encode( $selectors, JSON_HEX_TAG | JSON_HEX_AMP ); ?>;
 
 				selectors.forEach(function(selector) {
-					const elements = document.querySelectorAll(selector);
+					document.querySelectorAll(selector).forEach(function(element) {
+						const row = element.closest('tr');
 
-					if (elements) {
-						elements.forEach(element => {
-							element.closest('tr')?.remove() || element.remove();
-						});
-					}
+						if (row) {
+							row.remove();
+						} else {
+							element.remove();
+						}
+					});
 				});
 			});
 		</script>

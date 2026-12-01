@@ -21,4 +21,5 @@ written; verify names before relying on them. Open work is never here: it is in 
 
 ## Repository, build and Git — `repository/`
 
+- [Release branches and tags](repository/project_release_branches.md) — release/x.y.z branch + vX.Y.Z tag; main not moved by release push
 - [docs/ layout, tracked](repository/project_docs_tracked.md) — memory, specs, plans: tracked since 2026-12-01, never in the release

@@ -18,15 +18,16 @@ class Comments {
 		if ( ! empty( $options['disable_comments'] ) ) {
 			// Add Actions
 			add_action( 'admin_menu', [ $this, 'remove_comment_page_menu_link' ], 999 );
+			add_action( 'admin_init', [ $this, 'redirect_comment_pages' ] );
 			add_action( 'widgets_init', [ $this, 'remove_comments_stylesheet' ] );
+
+			// Post types are registered on init; run late so all of them are covered.
+			add_action( 'init', [ $this, 'remove_comment_support' ], 999 );
 
 			// Add Filters
 			add_filter( 'comments_open', '__return_false', 20, 2 );
+			add_filter( 'pings_open', '__return_false', 20, 2 );
 			add_filter( 'comments_array', '__return_empty_array', 10, 2 );
-
-			// Call functions
-			$this->redirect_comment_pages();
-			$this->remove_comment_support();
 		}
 	}
 
@@ -64,21 +65,21 @@ class Comments {
 	}
 
 	/**
-	 * Redirect users in admin trying to access the comment page.
+	 * Redirect users in admin trying to access the comment screens.
 	 *
 	 * @return void
 	 */
 	public function redirect_comment_pages(): void {
 		global $pagenow;
 
-		if ( 'edit-comments.php' === $pagenow ) {
+		if ( in_array( $pagenow, [ 'edit-comments.php', 'comment.php' ], true ) ) {
 			wp_safe_redirect( admin_url() );
 			exit;
 		}
 	}
 
 	/**
-	 * Remove support for comments for all post types.
+	 * Remove support for comments and trackbacks for all post types.
 	 *
 	 * @return void
 	 */
@@ -86,6 +87,10 @@ class Comments {
 		foreach ( get_post_types() as $post_type ) {
 			if ( post_type_supports( $post_type, 'comments' ) ) {
 				remove_post_type_support( $post_type, 'comments' );
+			}
+
+			if ( post_type_supports( $post_type, 'trackbacks' ) ) {
+				remove_post_type_support( $post_type, 'trackbacks' );
 			}
 		}
 	}

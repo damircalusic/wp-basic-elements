@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-basic-elements.php
-#: classes/Settings/Settings.php:876
+#: classes/Settings/Settings.php:952
 msgid "WP Basic Elements"
 msgstr "WP Basic Elements"
 
@@ -40,102 +40,94 @@ msgstr "Damir Calusic"
 msgid "https://www.damircalusic.com/"
 msgstr "https://www.damircalusic.com/"
 
-#: classes/Optimization/Section/AdminBar.php:27
+#: classes/Optimization/Section/AdminBar.php:31
 msgid "WordPress Logo"
 msgstr "Logo WordPress"
 
-#: classes/Optimization/Section/AdminBar.php:28
+#: classes/Optimization/Section/AdminBar.php:32
 msgid "New Content (+New)"
 msgstr "Nowa treść (+Nowy)"
 
-#: classes/Optimization/Section/AdminBar.php:29
+#: classes/Optimization/Section/AdminBar.php:33
 msgid "Customize"
 msgstr "Dostosuj"
 
-#: classes/Optimization/Section/AdminBar.php:30
+#: classes/Optimization/Section/AdminBar.php:34
 msgid "Updates"
 msgstr "Aktualizacje"
 
-#: classes/Optimization/Section/AdminBar.php:31
-#: classes/Settings/Settings.php:243
+#: classes/Optimization/Section/AdminBar.php:35
+#: classes/Settings/Settings.php:244
 msgid "Comments"
 msgstr "Komentarze"
 
-#: classes/Optimization/Section/AdminBar.php:32
+#: classes/Optimization/Section/AdminBar.php:36
 msgid "Edit"
 msgstr "Edytuj"
 
-#: classes/Optimization/Section/AdminBar.php:33
+#: classes/Optimization/Section/AdminBar.php:37
 msgid "Site Editor"
 msgstr "Edytor witryny"
 
-#: classes/Optimization/Section/AdminBar.php:34
+#: classes/Optimization/Section/AdminBar.php:38
 msgid "Search"
 msgstr "Szukaj"
 
-#: classes/Optimization/Section/AdminBar.php:35
+#: classes/Optimization/Section/AdminBar.php:39
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/Optimization/Section/AdminDashboard.php:29
+#: classes/Optimization/Section/AdminDashboard.php:33
 msgid "Welcome Panel"
 msgstr "Panel powitalny"
 
-#: classes/Optimization/Section/AdminDashboard.php:33
+#: classes/Optimization/Section/AdminDashboard.php:37
 msgid "At a Glance"
 msgstr "W skrócie"
 
-#: classes/Optimization/Section/AdminDashboard.php:37
+#: classes/Optimization/Section/AdminDashboard.php:41
 msgid "Activity"
 msgstr "Aktywność"
 
-#: classes/Optimization/Section/AdminDashboard.php:41
+#: classes/Optimization/Section/AdminDashboard.php:45
 msgid "Site Health Status"
 msgstr "Stan zdrowia witryny"
 
-#: classes/Optimization/Section/AdminDashboard.php:45
+#: classes/Optimization/Section/AdminDashboard.php:49
 msgid "Quick Draft"
 msgstr "Szybki szkic"
 
-#: classes/Optimization/Section/AdminDashboard.php:49
+#: classes/Optimization/Section/AdminDashboard.php:53
 msgid "WordPress Events and News"
 msgstr "Wydarzenia i aktualności WordPress"
 
-#: classes/Optimization/Section/AdminDashboard.php:54
+#: classes/Optimization/Section/AdminDashboard.php:58
 msgid "WooCommerce Setup"
 msgstr "Konfiguracja WooCommerce"
 
-#: classes/Optimization/Section/AdminDashboard.php:58
+#: classes/Optimization/Section/AdminDashboard.php:62
 msgid "WooCommerce Recent Reviews"
 msgstr "WooCommerce ostatnie recenzje"
 
-#: classes/Optimization/Section/AdminDashboard.php:62
+#: classes/Optimization/Section/AdminDashboard.php:66
 msgid "WooCommerce Status"
 msgstr "Status WooCommerce"
 
-#: classes/Optimization/Section/AdminDashboard.php:66
+#: classes/Optimization/Section/AdminDashboard.php:70
 msgid "WooCommerce Sales"
 msgstr "Sprzedaż WooCommerce"
 
-#: classes/Optimization/Section/AdminDashboard.php:70
+#: classes/Optimization/Section/AdminDashboard.php:74
 msgid "WooCommerce Recent Orders"
 msgstr "WooCommerce ostatnie zamówienia"
 
-#: classes/Optimization/Section/AdminDashboard.php:75
+#: classes/Optimization/Section/AdminDashboard.php:79
 msgid "Yoast SEO Overview"
 msgstr "Przegląd Yoast SEO"
 
-#: classes/Optimization/Section/AdminDashboard.php:80
+#: classes/Optimization/Section/AdminDashboard.php:84
 msgid "Easy WP SMTP Reports"
 msgstr "Raporty Easy WP SMTP"
-
-#: classes/Optimization/Section/AdminFooter.php:37
-msgid "Custom Footer Text"
-msgstr "Własny tekst stopki"
-
-#: classes/Optimization/Section/AdminFooter.php:41
-msgid "Hide WordPress Version"
-msgstr "Ukryj wersję WordPress"
 
 #: classes/Optimization/Section/AdminUserProfile.php:52
 msgid "Rich Editing"
@@ -217,7 +209,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:40
+#: classes/Optimization/Section/Comments.php:41
 msgid "Disable Comments Entirely"
 msgstr "Całkowicie wyłącz komentarze"
 
@@ -241,302 +233,307 @@ msgstr "Tryb bez rozpraszania"
 msgid "Top Toolbar"
 msgstr "Górny pasek narzędzi"
 
-#: classes/Optimization/Section/MetaTags.php:75
+#: classes/Optimization/Section/MetaTags.php:71
 msgid "Head Cleanup"
 msgstr "Czyszczenie nagłówka"
 
-#: classes/Optimization/Section/MetaTags.php:77
+#: classes/Optimization/Section/MetaTags.php:73
 msgid "WordPress Generator Tag"
 msgstr "Tag WordPress Generator"
 
-#: classes/Optimization/Section/MetaTags.php:78
+#: classes/Optimization/Section/MetaTags.php:74
 msgid "oEmbed Discovery Links"
 msgstr "Linki odkrywania oEmbed"
 
-#: classes/Optimization/Section/MetaTags.php:79
+#: classes/Optimization/Section/MetaTags.php:75
 msgid "Shortlink Tag"
 msgstr "Tag krótkiego linku"
 
-#: classes/Optimization/Section/MetaTags.php:80
-msgid "Windows Live Writer Manifest"
-msgstr "Manifest Windows Live Writer"
-
-#: classes/Optimization/Section/MetaTags.php:81
+#: classes/Optimization/Section/MetaTags.php:76
 msgid "Adjacent Posts (prev/next) Links"
 msgstr "Linki sąsiednich wpisów (poprz./nast.)"
 
-#: classes/Optimization/Section/MetaTags.php:85
+#: classes/Optimization/Section/MetaTags.php:80
 msgid "REST API"
 msgstr "REST API"
 
-#: classes/Optimization/Section/MetaTags.php:87
+#: classes/Optimization/Section/MetaTags.php:82
 msgid "REST API Links (head, header, RSD)"
 msgstr "Linki REST API (head, header, RSD)"
 
-#: classes/Optimization/Section/MetaTags.php:91
+#: classes/Optimization/Section/MetaTags.php:86
 msgid "Feeds"
 msgstr "Kanały"
 
-#: classes/Optimization/Section/MetaTags.php:93
+#: classes/Optimization/Section/MetaTags.php:88
 msgid "RSD (Really Simple Discovery) Link"
 msgstr "Link RSD (Really Simple Discovery)"
 
-#: classes/Optimization/Section/MetaTags.php:94
+#: classes/Optimization/Section/MetaTags.php:89
 msgid "RSS Feed Links"
 msgstr "Linki kanału RSS"
 
-#: classes/Optimization/Section/MetaTags.php:98
+#: classes/Optimization/Section/MetaTags.php:93
 msgid "Emojis"
 msgstr "Emoji"
 
-#: classes/Optimization/Section/MetaTags.php:100
+#: classes/Optimization/Section/MetaTags.php:95
 msgid "Emoji Scripts, Styles and TinyMCE Plugin"
 msgstr "Skrypty Emoji, style i wtyczka TinyMCE"
 
-#: classes/Optimization/Section/MetaTags.php:104
+#: classes/Optimization/Section/MetaTags.php:99
 msgid "Pingbacks & Trackbacks"
 msgstr "Pingbacki i Trackbacki"
 
-#: classes/Optimization/Section/MetaTags.php:106
+#: classes/Optimization/Section/MetaTags.php:101
 msgid "Disable Pingbacks, Trackbacks and X-Pingback Header"
 msgstr "Wyłącz Pingbacki, Trackbacki i nagłówek X-Pingback"
 
-#: classes/Optimization/Section/REST.php:48
+#: classes/Optimization/Section/REST.php:63
 msgid "REST API restricted to authenticated users."
 msgstr "REST API ograniczone do uwierzytelnionych użytkowników."
 
-#: classes/Optimization/Section/REST.php:62
+#: classes/Optimization/Section/REST.php:88
 msgid "WooCommerce REST API (cart, checkout, products)"
 msgstr "WooCommerce REST API (koszyk, kasa, produkty)"
 
-#: classes/Optimization/Section/REST.php:63
+#: classes/Optimization/Section/REST.php:89
 msgid "WooCommerce Analytics"
 msgstr "Analityka WooCommerce"
 
-#: classes/Optimization/Section/REST.php:64
+#: classes/Optimization/Section/REST.php:90
 msgid "WooCommerce Admin"
 msgstr "WooCommerce Admin"
 
-#: classes/Optimization/Section/REST.php:65
+#: classes/Optimization/Section/REST.php:91
 msgid "WooCommerce Blocks (cart, checkout blocks)"
 msgstr "Bloki WooCommerce (koszyk, bloki kasy)"
 
-#: classes/Optimization/Section/REST.php:66
+#: classes/Optimization/Section/REST.php:92
 msgid "WooCommerce REST API v3"
 msgstr "WooCommerce REST API v3"
 
-#: classes/Optimization/Section/REST.php:67
+#: classes/Optimization/Section/REST.php:93
 msgid "WooCommerce Blocks API"
 msgstr "WooCommerce Blocks API"
 
-#: classes/Optimization/Section/REST.php:74
+#: classes/Optimization/Section/REST.php:100
 msgid "WordPress Media uploads"
 msgstr "Przesyłanie mediów WordPress"
 
-#: classes/Optimization/Section/REST.php:75
+#: classes/Optimization/Section/REST.php:101
 msgid "WordPress Search"
 msgstr "Wyszukiwanie WordPress"
 
-#: classes/Optimization/Section/REST.php:76
+#: classes/Optimization/Section/REST.php:102
 msgid "WordPress Post types"
 msgstr "Typy wpisów WordPress"
 
-#: classes/Optimization/Section/REST.php:77
+#: classes/Optimization/Section/REST.php:103
 msgid "WordPress Taxonomies"
 msgstr "Taksonomie WordPress"
 
-#: classes/Optimization/Section/REST.php:78
+#: classes/Optimization/Section/REST.php:104
 msgid "oEmbed (embedded content)"
 msgstr "oEmbed (osadzona treść)"
 
-#: classes/Settings/Settings.php:58
+#: classes/Settings/Settings.php:59
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: classes/Settings/Settings.php:59
+#: classes/Settings/Settings.php:60
 msgid "Donate (PayPal)"
 msgstr "Wesprzyj (PayPal)"
 
-#: classes/Settings/Settings.php:73
+#: classes/Settings/Settings.php:74
 msgid "WPBE Settings"
 msgstr "Ustawienia WPBE"
 
-#: classes/Settings/Settings.php:74
+#: classes/Settings/Settings.php:75
 msgid "WPBE Elements"
 msgstr "WPBE Elements"
 
-#: classes/Settings/Settings.php:115
+#: classes/Settings/Settings.php:116
 msgid "Admin Bar"
 msgstr "Pasek admina"
 
-#: classes/Settings/Settings.php:122
+#: classes/Settings/Settings.php:123
 msgid "Remove Admin Bar Items"
 msgstr "Usuń elementy paska admina"
 
-#: classes/Settings/Settings.php:147
+#: classes/Settings/Settings.php:148
 msgid "Admin Dashboard"
 msgstr "Kokpit admina"
 
-#: classes/Settings/Settings.php:154
+#: classes/Settings/Settings.php:155
 msgid "Remove Dashboard Widgets"
 msgstr "Usuń widżety kokpitu"
 
-#: classes/Settings/Settings.php:179
+#: classes/Settings/Settings.php:180
 msgid "Admin Footer"
 msgstr "Stopka admina"
 
-#: classes/Settings/Settings.php:186
+#: classes/Settings/Settings.php:187
 msgid "Footer Options"
 msgstr "Ustawienia stopki"
 
-#: classes/Settings/Settings.php:211
+#: classes/Settings/Settings.php:212
 msgid "Admin User Profile"
 msgstr "Profil użytkownika admina"
 
-#: classes/Settings/Settings.php:218
+#: classes/Settings/Settings.php:219
 msgid "Profile Options"
 msgstr "Ustawienia profilu"
 
-#: classes/Settings/Settings.php:250
+#: classes/Settings/Settings.php:251
 msgid "Comment Options"
 msgstr "Ustawienia komentarzy"
 
-#: classes/Settings/Settings.php:275
+#: classes/Settings/Settings.php:276
 msgid "Gutenberg Editor"
 msgstr "Edytor Gutenberg"
 
-#: classes/Settings/Settings.php:282
+#: classes/Settings/Settings.php:283
 msgid "Disable Editor Features"
 msgstr "Wyłącz funkcje edytora"
 
-#: classes/Settings/Settings.php:307
+#: classes/Settings/Settings.php:308
 msgid "Meta Tags & Head Cleanup"
 msgstr "Metatagi i czyszczenie nagłówka"
 
-#: classes/Settings/Settings.php:314
+#: classes/Settings/Settings.php:315
 msgid "Cleanup Options"
 msgstr "Opcje czyszczenia"
 
-#: classes/Settings/Settings.php:339
+#: classes/Settings/Settings.php:350
+#: classes/Settings/Settings.php:357
 msgid "REST API Settings"
 msgstr "Ustawienia REST API"
 
-#: classes/Settings/Settings.php:346
+#: classes/Settings/Settings.php:365
 msgid "Custom REST API Whitelist"
 msgstr "Własna biała lista REST API"
 
-#: classes/Settings/Settings.php:380
+#: classes/Settings/Settings.php:399
 msgid "Select which items to remove from the WordPress admin bar."
 msgstr "Wybierz, które elementy usunąć z paska admina WordPress."
 
-#: classes/Settings/Settings.php:431
+#: classes/Settings/Settings.php:450
 msgid "Remove unnecessary tags and scripts from the site head."
 msgstr "Usuń niepotrzebne tagi i skrypty z nagłówka strony."
 
-#: classes/Settings/Settings.php:482
+#: classes/Settings/Settings.php:509
 msgid "Customize the WordPress admin footer area."
 msgstr "Dostosuj obszar stopki panelu WordPress."
 
-#: classes/Settings/Settings.php:497
+#: classes/Optimization/Section/AdminFooter.php:37
 msgid "Left Footer Text"
 msgstr "Lewy tekst stopki"
 
-#: classes/Settings/Settings.php:502
+#: classes/Settings/Settings.php:530
 msgid "&copy; 2026 My Company. All rights reserved."
 msgstr "&copy; 2026 Moja firma. Wszelkie prawa zastrzeżone."
 
-#: classes/Settings/Settings.php:504
+#: classes/Settings/Settings.php:532
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr "Zastępuje domyślny tekst \"Dziękujemy za tworzenie z WordPress\". HTML dozwolony."
 
-#: classes/Settings/Settings.php:510
+#: classes/Optimization/Section/AdminFooter.php:41
 msgid "Right Footer Text"
 msgstr "Prawy tekst stopki"
 
-#: classes/Settings/Settings.php:515
+#: classes/Settings/Settings.php:543
 msgid "v1.0.0"
 msgstr "v1.0.0"
 
-#: classes/Settings/Settings.php:517
+#: classes/Settings/Settings.php:545
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr "Zastępuje tekst wersji WordPress po prawej stronie. HTML dozwolony."
 
-#: classes/Settings/Settings.php:524
+#: classes/Optimization/Section/AdminFooter.php:45
 msgid "Hide Right Footer Text Entirely"
 msgstr "Całkowicie ukryj prawy tekst stopki"
 
-#: classes/Settings/Settings.php:560
+#: classes/Settings/Settings.php:588
 msgid "Hide unnecessary fields from the user profile page."
 msgstr "Ukryj niepotrzebne pola na stronie profilu użytkownika."
 
-#: classes/Settings/Settings.php:572
+#: classes/Settings/Settings.php:600
 msgid "Hide Profile Fields"
 msgstr "Ukryj pola profilu"
 
-#: classes/Settings/Settings.php:583
+#: classes/Settings/Settings.php:611
 msgid "Remove Contact Methods"
 msgstr "Usuń metody kontaktu"
 
-#: classes/Settings/Settings.php:623
+#: classes/Settings/Settings.php:651
 msgid "Configure WordPress comment functionality."
 msgstr "Skonfiguruj funkcjonalność komentarzy WordPress."
 
-#: classes/Settings/Settings.php:645
+#: classes/Settings/Settings.php:673
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments, and removes comment support from all post types."
 msgstr "Usuwa menu komentarzy, zamyka komentarze we wszystkich wpisach, ukrywa istniejące komentarze i usuwa obsługę komentarzy ze wszystkich typów wpisów."
 
-#: classes/Settings/Settings.php:675
+#: classes/Settings/Settings.php:703
 msgid "Disable default Gutenberg editor features for all users."
 msgstr "Wyłącz domyślne funkcje edytora Gutenberg dla wszystkich użytkowników."
 
-#: classes/Settings/Settings.php:697
+#: classes/Settings/Settings.php:725
 msgid "Checked features will be turned off when the editor loads."
 msgstr "Zaznaczone funkcje zostaną wyłączone po załadowaniu edytora."
 
-#: classes/Settings/Settings.php:727
+#: classes/Settings/Settings.php:755
 msgid "Select which widgets to remove from the WordPress dashboard."
 msgstr "Wybierz, które widżety usunąć z kokpitu WordPress."
 
-#: classes/Settings/Settings.php:769
+#: classes/Settings/Settings.php:844
 msgid "Configure REST API access restrictions for non-logged-in users."
 msgstr "Skonfiguruj ograniczenia dostępu REST API dla niezalogowanych użytkowników."
 
-#: classes/Settings/Settings.php:790
-msgid "Add custom REST API endpoints to whitelist (comma-separated). These will be accessible to non-logged-in users."
-msgstr "Dodaj własne punkty końcowe REST API do białej listy (oddzielone przecinkami). Będą one dostępne dla niezalogowanych użytkowników."
-
-#: classes/Settings/Settings.php:794
+#: classes/Settings/Settings.php:869
 msgid "Example:"
 msgstr "Przykład:"
 
-#: classes/Settings/Settings.php:800
+#: classes/Settings/Settings.php:875
 msgid "View Default Whitelisted Endpoints"
 msgstr "Pokaż domyślne punkty końcowe na białej liście"
 
-#: classes/Settings/Settings.php:803
+#: classes/Settings/Settings.php:878
 msgid "These endpoints are whitelisted by default and do not need to be added manually:"
 msgstr "Te punkty końcowe są domyślnie na białej liście i nie trzeba ich dodawać ręcznie."
 
-#: classes/Settings/Settings.php:908
+#: classes/Settings/Settings.php:987
 msgid "Toggle all"
 msgstr "Przełącz wszystkie"
 
-#: classes/Settings/Settings.php:909
+#: classes/Settings/Settings.php:988
 msgid "Toggle All"
 msgstr "Przełącz wszystkie"
 
-#: classes/Settings/Settings.php:929
+#: classes/Settings/Settings.php:1008
 msgid "Save Settings"
 msgstr "Zapisz ustawienia"
 
-#: classes/Settings/Settings.php:930
+#: classes/Settings/Settings.php:1009
 msgid "Buy me a coffee"
 msgstr "Postaw mi kawę"
 
-#: classes/Optimization/Section/REST.php:70
+#: classes/Optimization/Section/REST.php:96
 msgid "PayPal checkout (cart, order, webhooks)"
 msgstr "Płatność PayPal (koszyk, zamówienie, webhooki)"
 
-#: classes/Optimization/Section/REST.php:71
+#: classes/Optimization/Section/REST.php:97
 msgid "PayPal endpoints"
 msgstr "Punkty końcowe PayPal"
+
+#: classes/Optimization/Section/REST.php:31
+msgid "Restrict REST API to logged-in users"
+msgstr "Ogranicz REST API do zalogowanych użytkowników"
+
+#: classes/Settings/Settings.php:835
+msgid "Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below."
+msgstr "Blokuje żądania REST API od niezalogowanych odwiedzających, z wyjątkiem punktów końcowych z białej listy poniżej."
+
+#: classes/Settings/Settings.php:865
+msgid "Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users."
+msgstr "Dodaj własne punkty końcowe REST API do białej listy (oddzielone przecinkami lub jeden w wierszu). Będą one dostępne dla niezalogowanych użytkowników."

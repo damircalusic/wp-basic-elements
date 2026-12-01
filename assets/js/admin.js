@@ -1,35 +1,107 @@
 import domReady from '@wordpress/dom-ready';
 
+const storageKey = 'wpbe_active_tab';
+
+/**
+ * Read the saved tab. Browser storage can be blocked (privacy modes, disabled site data),
+ * so every access is wrapped and the page still works without it.
+ *
+ * @return {string|null} Saved tab id.
+ */
+const getSavedTab = () => {
+	try {
+		return window.localStorage.getItem( storageKey );
+	} catch {
+		return null;
+	}
+};
+
+/**
+ * Save the active tab.
+ *
+ * @param {string} tabId Tab id.
+ */
+const saveTab = ( tabId ) => {
+	try {
+		window.localStorage.setItem( storageKey, tabId );
+	} catch {
+		// Storage unavailable: the active tab is simply not remembered.
+	}
+};
+
 domReady( function () {
 	// Tab navigation
-	const tabs = document.querySelectorAll( '.wpbe-nav-item' );
+	const tabs = Array.from( document.querySelectorAll( '.wpbe-nav-item' ) );
 	const panels = document.querySelectorAll( '.wpbe-panel' );
 
 	if ( tabs.length ) {
-		const storageKey = 'wpbe_active_tab';
-		const savedTab = localStorage.getItem( storageKey );
+		const activate = ( tab, focus = false ) => {
+			const tabId = tab.dataset.tab;
 
-		const activate = ( tabId ) => {
-			tabs.forEach( ( tab ) => {
-				const isActive = tab.dataset.tab === tabId;
-				tab.classList.toggle( 'is-active', isActive );
-				tab.setAttribute( 'aria-selected', isActive ? 'true' : 'false' );
+			tabs.forEach( ( item ) => {
+				const isActive = item === tab;
+				item.classList.toggle( 'is-active', isActive );
+				item.setAttribute(
+					'aria-selected',
+					isActive ? 'true' : 'false'
+				);
+				item.setAttribute( 'tabindex', isActive ? '0' : '-1' );
 			} );
 
 			panels.forEach( ( panel ) => {
-				panel.classList.toggle( 'is-active', panel.dataset.panel === tabId );
+				panel.classList.toggle(
+					'is-active',
+					panel.dataset.panel === tabId
+				);
 			} );
 
-			localStorage.setItem( storageKey, tabId );
+			if ( focus ) {
+				tab.focus();
+			}
+
+			saveTab( tabId );
 		};
 
-		tabs.forEach( ( tab ) => {
-			tab.addEventListener( 'click', () => activate( tab.dataset.tab ) );
+		tabs.forEach( ( tab, index ) => {
+			tab.addEventListener( 'click', () => activate( tab ) );
+
+			// Keyboard support for the vertical tablist.
+			tab.addEventListener( 'keydown', ( event ) => {
+				let next = null;
+
+				switch ( event.key ) {
+					case 'ArrowDown':
+					case 'ArrowRight':
+						next = tabs[ ( index + 1 ) % tabs.length ];
+						break;
+					case 'ArrowUp':
+					case 'ArrowLeft':
+						next =
+							tabs[ ( index - 1 + tabs.length ) % tabs.length ];
+						break;
+					case 'Home':
+						next = tabs[ 0 ];
+						break;
+					case 'End':
+						next = tabs[ tabs.length - 1 ];
+						break;
+				}
+
+				if ( next ) {
+					event.preventDefault();
+					activate( next, true );
+				}
+			} );
 		} );
 
-		// Restore saved tab
-		if ( savedTab && document.querySelector( `[data-tab="${ savedTab }"]` ) ) {
-			activate( savedTab );
+		// Restore saved tab (compared as data, never used in a selector).
+		const savedTab = getSavedTab();
+		const savedTabButton = tabs.find(
+			( tab ) => tab.dataset.tab === savedTab
+		);
+
+		if ( savedTabButton ) {
+			activate( savedTabButton );
 		}
 	}
 
@@ -41,12 +113,16 @@ domReady( function () {
 				return;
 			}
 
-			const checkboxes = card.querySelectorAll( 'input[type="checkbox"]' );
+			const checkboxes = card.querySelectorAll(
+				'input[type="checkbox"]'
+			);
 			if ( ! checkboxes.length ) {
 				return;
 			}
 
-			const anyUnchecked = Array.from( checkboxes ).some( ( cb ) => ! cb.checked );
+			const anyUnchecked = Array.from( checkboxes ).some(
+				( cb ) => ! cb.checked
+			);
 			checkboxes.forEach( ( cb ) => {
 				cb.checked = anyUnchecked;
 			} );

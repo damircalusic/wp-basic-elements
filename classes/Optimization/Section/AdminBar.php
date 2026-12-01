@@ -13,8 +13,12 @@ defined( 'ABSPATH' ) || die();
  */
 class AdminBar {
 	public function __construct() {
-		// Add Actions
-		add_action( 'wp_before_admin_bar_render', [ $this, 'modify_wp_before_admin_bar_render' ] );
+		$options = (array) get_option( 'wpbe_admin_bar', [] );
+
+		if ( ! empty( array_filter( $options ) ) ) {
+			// Add Actions
+			add_action( 'wp_before_admin_bar_render', [ $this, 'modify_wp_before_admin_bar_render' ] );
+		}
 	}
 
 	/**

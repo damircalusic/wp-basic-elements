@@ -28,10 +28,6 @@ class MetaTags {
 			remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
 		}
 
-		if ( ! empty( $options['wlw_manifest'] ) ) {
-			remove_action( 'wp_head', 'wlwmanifest_link' );
-		}
-
 		if ( ! empty( $options['adjacent_posts'] ) ) {
 			remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head' );
 		}
@@ -77,7 +73,6 @@ class MetaTags {
 					'wp_generator'   => esc_html__( 'WordPress Generator Tag', 'wpbe' ),
 					'oembed_links'   => esc_html__( 'oEmbed Discovery Links', 'wpbe' ),
 					'shortlink'      => esc_html__( 'Shortlink Tag', 'wpbe' ),
-					'wlw_manifest'   => esc_html__( 'Windows Live Writer Manifest', 'wpbe' ),
 					'adjacent_posts' => esc_html__( 'Adjacent Posts (prev/next) Links', 'wpbe' ),
 				],
 			],
@@ -129,14 +124,28 @@ class MetaTags {
 	 */
 	private function remove_emojis(): void {
 		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
-		remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
 		remove_action( 'wp_print_styles', 'print_emoji_styles' );
-		remove_action( 'admin_print_styles', 'print_emoji_styles' );
+		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+		remove_action( 'embed_head', 'print_emoji_detection_script' );
+		remove_action( 'enqueue_embed_scripts', 'wp_enqueue_emoji_styles' );
 		remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
 		remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
 		remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
 		add_filter( 'tiny_mce_plugins', [ $this, 'disable_emojis_tinymce' ] );
-		add_filter( 'wp_resource_hints', [ $this, 'remove_emoji_dns_prefetch' ], 10, 2 );
+
+		// The admin emoji hooks are added in wp-admin/includes/admin-filters.php, after init.
+		add_action( 'admin_init', [ $this, 'remove_admin_emojis' ] );
+	}
+
+	/**
+	 * Remove emoji scripts and styles in the admin.
+	 *
+	 * @return void
+	 */
+	public function remove_admin_emojis(): void {
+		remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+		remove_action( 'admin_print_styles', 'print_emoji_styles' );
+		remove_action( 'admin_enqueue_scripts', 'wp_enqueue_emoji_styles' );
 	}
 
 	/**
@@ -147,7 +156,8 @@ class MetaTags {
 	private function disable_pingbacks(): void {
 		add_filter( 'wp_headers', [ $this, 'modify_wp_headers_x_pingback' ] );
 		add_action( 'pre_ping', [ $this, 'modify_pre_ping' ], 10, 3 );
-		add_action( 'init', [ $this, 'remove_trackback_support' ] );
+		// Post types are registered on init; run late so all of them are covered.
+		add_action( 'init', [ $this, 'remove_trackback_support' ], 999 );
 		add_filter(
 			'xmlrpc_methods',
 			function ( array $methods ): array {
@@ -165,29 +175,6 @@ class MetaTags {
 	 */
 	public function disable_emojis_tinymce( array $plugins ): array {
 		return array_diff( $plugins, [ 'wpemoji' ] );
-	}
-
-	/**
-	 * Remove emoji CDN from DNS prefetch hints.
-	 *
-	 * @param array  $urls          URLs to print for resource hints.
-	 * @param string $relation_type The relation type the URLs are printed for.
-	 * @return array Modified URLs.
-	 */
-	public function remove_emoji_dns_prefetch( array $urls, string $relation_type ): array {
-		if ( $relation_type !== 'dns-prefetch' ) {
-			return $urls;
-		}
-
-		$emoji_svg_url = apply_filters( 'emoji_svg_url', 'https://s.w.org/images/core/emoji/2/svg/' );
-
-		return array_filter(
-			$urls,
-			function ( $url ) use ( $emoji_svg_url ) {
-				$url_string = is_array( $url ) ? ( $url['href'] ?? '' ) : (string) $url;
-				return ! str_contains( $url_string, parse_url( $emoji_svg_url, PHP_URL_HOST ) );
-			}
-		);
 	}
 
 	/**
@@ -209,8 +196,9 @@ class MetaTags {
 	 * @param array $post_links The list of links to be pinged.
 	 * @param array $pung       An array of URLs already pinged for the given post.
 	 * @param int   $post_ID    The ID of the post being pinged.
+	 * @return void
 	 */
-	public function modify_pre_ping( &$post_links, &$pung, int $post_ID ): void {
+	public function modify_pre_ping( array &$post_links, mixed &$pung, int $post_ID ): void {
 		foreach ( $post_links as $key => $link ) {
 			if ( 0 === strpos( $link, home_url() ) ) {
 				unset( $post_links[ $key ] );

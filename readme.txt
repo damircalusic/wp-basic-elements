@@ -4,7 +4,7 @@ Tags: optimization, cleanup, performance, admin, disable
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AJABLMWDF4RR8&source=url
 Requires at least: 6.9
 Tested up to: 6.9
-Stable tag: 6.0.2
+Stable tag: 6.1.0
 Requires PHP: 8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -24,8 +24,8 @@ Every option is **off by default**. You choose exactly what to disable, nothing 
 * **User Profile** — Hide profile fields (Rich Editing, Color Scheme, Application Passwords, etc.) and remove individual contact methods (Facebook, Instagram, LinkedIn, Twitter/X, and more)
 * **Comments** — Disable the entire comment system with a single toggle
 * **Gutenberg Editor** — Turn off Welcome Guide, Fullscreen Mode, Focus Mode, Distraction Free Mode, and Top Toolbar
-* **Meta Tags & Head Cleanup** — Remove the generator tag, oEmbed links, shortlinks, WLW manifest, adjacent post links, REST API links, RSS feeds, emojis, and pingbacks/trackbacks
-* **REST API** — Restrict access for non-logged-in users with a configurable whitelist
+* **Meta Tags & Head Cleanup** — Remove the generator tag, oEmbed links, shortlinks, adjacent post links, REST API links, RSS feeds, emojis, and pingbacks/trackbacks
+* **REST API** — Optionally restrict access for non-logged-in users, with a configurable whitelist
 
 = Why WP Basic Elements? =
 
@@ -75,8 +75,24 @@ Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/)
 3. Admin Bar — choose which items to remove
 
 == Changelog ==
-= 6.0.2 =
+= 6.1.0 =
+* Security: a trailing or double comma in the REST API whitelist created an empty entry that opened every REST route to logged-out visitors. Empty and too-broad entries are now removed when saving and ignored when checking
+* Security: whitelisted REST endpoints now have to match the start of the route (case-insensitive) instead of appearing anywhere in it
+* REST API restriction is now an opt-in setting ("Restrict REST API to logged-in users"). Sites that already used WP Basic Elements keep it switched on after updating; new installs start with it off
+* REST API whitelist entries can be separated by commas or line breaks, and are normalized to /wp-json/... paths
+* Added the wpbe_rest_api_error filter; the old disable_wp_rest_api_error filter still works but is deprecated
 * Fixed PHP warning "foreach() argument must be of type array|object, null given" logged on every admin-ajax.php and admin-post.php request when "Disable Comments Entirely" is on; the Comments menu item is now removed on admin_menu instead of admin_init
+* Fixed "Disable Comments Entirely" not removing comment support from post types (WordPress re-added it on init); it now also closes pingbacks/trackbacks and redirects the single comment edit screen
+* Fixed Focus Mode, Distraction Free Mode and Top Toolbar options in Gutenberg having no effect since WordPress 6.5
+* Fixed the bundled translations not being loaded
+* Fixed emoji removal in the admin, and removed emojis from oEmbed embeds as well
+* Fixed trackback support removal missing post types registered late on init
+* Removed the Windows Live Writer Manifest option; WordPress no longer outputs this tag since 6.3
+* Removed an unused emoji DNS-prefetch filter
+* Settings page: tabs and Toggle All keep working when browser storage is blocked
+* Settings page: keyboard navigation and screen reader support for the section tabs
+* Settings page: follows the user's admin color scheme, works in Windows High Contrast mode, loads a right-to-left stylesheet for RTL languages, and stacks the navigation on small screens
+* Code quality: stricter input handling in settings sanitizers, wp_parse_url(), type declarations, hooks only added when an option is enabled, and the plugin now loads on init
 
 = 6.0.1 =
 * Fixed settings page showing every section expanded on load; now only the first section is open
@@ -394,5 +410,8 @@ FIX: Plugin URI was wrong
 * Initial release
 
 == Upgrade Notice ==
+= 6.1.0 =
+Security fix for the REST API whitelist. The REST API restriction is now an opt-in setting; existing sites keep it switched on. The Windows Live Writer Manifest option was removed (no longer used by WordPress).
+
 = 6.0.0 =
 Complete rewrite. All settings have been reset — please visit Settings > WPBE Elements to re-configure your preferences after updating.

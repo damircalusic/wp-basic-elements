@@ -20,5 +20,8 @@ comment to changelog. Always remember this"), given with the Comments admin_menu
 - `languages/wpbe.pot` — `Project-Id-Version` (or regenerate with `npm run i18n` when strings changed)
 
 `package-lock.json` is gitignored and the `.po` headers are left as they are. If several changes
-land before a push, they share one version bump. Commit/push rules:
+land before a push, they share one version bump. A version that was never released on
+wordpress.org may be folded into the next one: on 2026-12-01 the owner merged unreleased 6.0.2 into
+6.1.0 (no 6.0.2 changelog entry). Bigger fix rounds or new settings bump the minor version.
+Releases get a branch and a tag named after the version (see [[project_release_branches]]). Commit/push rules:
 [[feedback_always_commit_and_push]].

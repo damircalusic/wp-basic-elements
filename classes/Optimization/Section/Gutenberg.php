@@ -54,24 +54,42 @@ class Gutenberg {
 			return;
 		}
 
-		$features_json = wp_json_encode( $features, JSON_HEX_TAG | JSON_HEX_AMP );
-		$script        = "
-			window.addEventListener( 'load', function() {
-				var features = {$features_json};
-				var editPost = wp.data.select( 'core/edit-post' );
+		// Preference scope per feature. Since WP 6.5, focus mode, distraction free and the top
+		// toolbar live in the shared "core" scope; the rest are post-editor preferences.
+		$scopes = [
+			'welcomeGuide'    => 'core/edit-post',
+			'fullscreenMode'  => 'core/edit-post',
+			'focusMode'       => 'core',
+			'distractionFree' => 'core',
+			'fixedToolbar'    => 'core',
+		];
 
-				if ( ! editPost ) {
+		$preferences = [];
+		foreach ( $features as $feature ) {
+			$preferences[] = [
+				'scope' => $scopes[ $feature ],
+				'name'  => $feature,
+			];
+		}
+
+		$preferences_json = wp_json_encode( $preferences, JSON_HEX_TAG | JSON_HEX_AMP );
+		$script           = "
+			window.addEventListener( 'load', function() {
+				var preferences = {$preferences_json};
+				var store = wp.data.select( 'core/preferences' );
+
+				if ( ! store ) {
 					return;
 				}
 
-				features.forEach( function( feature ) {
-					if ( editPost.isFeatureActive( feature ) ) {
-						wp.data.dispatch( 'core/edit-post' ).toggleFeature( feature );
+				preferences.forEach( function( preference ) {
+					if ( store.get( preference.scope, preference.name ) ) {
+						wp.data.dispatch( 'core/preferences' ).set( preference.scope, preference.name, false );
 					}
 				});
 			} );
 		";
 
-		wp_add_inline_script( 'wp-blocks', $script );
+		wp_add_inline_script( 'wp-preferences', $script );
 	}
 }

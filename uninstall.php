@@ -15,6 +15,7 @@ $options = [
 	'wpbe_comments',
 	'wpbe_gutenberg',
 	'wpbe_meta_tags',
+	'wpbe_rest_api',
 	'wpbe_rest_api_whitelist',
 ];
 

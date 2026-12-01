@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-basic-elements.php
-#: classes/Settings/Settings.php:876
+#: classes/Settings/Settings.php:952
 msgid "WP Basic Elements"
 msgstr "WP Basic Elements"
 
@@ -40,102 +40,94 @@ msgstr "Damir Calusic"
 msgid "https://www.damircalusic.com/"
 msgstr "https://www.damircalusic.com/"
 
-#: classes/Optimization/Section/AdminBar.php:27
+#: classes/Optimization/Section/AdminBar.php:31
 msgid "WordPress Logo"
 msgstr "WordPress logotip"
 
-#: classes/Optimization/Section/AdminBar.php:28
+#: classes/Optimization/Section/AdminBar.php:32
 msgid "New Content (+New)"
 msgstr "Novi sadržaj (+Novo)"
 
-#: classes/Optimization/Section/AdminBar.php:29
+#: classes/Optimization/Section/AdminBar.php:33
 msgid "Customize"
 msgstr "Prilagodi"
 
-#: classes/Optimization/Section/AdminBar.php:30
+#: classes/Optimization/Section/AdminBar.php:34
 msgid "Updates"
 msgstr "Ažuriranja"
 
-#: classes/Optimization/Section/AdminBar.php:31
-#: classes/Settings/Settings.php:243
+#: classes/Optimization/Section/AdminBar.php:35
+#: classes/Settings/Settings.php:244
 msgid "Comments"
 msgstr "Komentari"
 
-#: classes/Optimization/Section/AdminBar.php:32
+#: classes/Optimization/Section/AdminBar.php:36
 msgid "Edit"
 msgstr "Uredi"
 
-#: classes/Optimization/Section/AdminBar.php:33
+#: classes/Optimization/Section/AdminBar.php:37
 msgid "Site Editor"
 msgstr "Uređivač stranice"
 
-#: classes/Optimization/Section/AdminBar.php:34
+#: classes/Optimization/Section/AdminBar.php:38
 msgid "Search"
 msgstr "Pretraživanje"
 
-#: classes/Optimization/Section/AdminBar.php:35
+#: classes/Optimization/Section/AdminBar.php:39
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/Optimization/Section/AdminDashboard.php:29
+#: classes/Optimization/Section/AdminDashboard.php:33
 msgid "Welcome Panel"
 msgstr "Ploča dobrodošlice"
 
-#: classes/Optimization/Section/AdminDashboard.php:33
+#: classes/Optimization/Section/AdminDashboard.php:37
 msgid "At a Glance"
 msgstr "Pregled"
 
-#: classes/Optimization/Section/AdminDashboard.php:37
+#: classes/Optimization/Section/AdminDashboard.php:41
 msgid "Activity"
 msgstr "Aktivnost"
 
-#: classes/Optimization/Section/AdminDashboard.php:41
+#: classes/Optimization/Section/AdminDashboard.php:45
 msgid "Site Health Status"
 msgstr "Zdravlje stranice"
 
-#: classes/Optimization/Section/AdminDashboard.php:45
+#: classes/Optimization/Section/AdminDashboard.php:49
 msgid "Quick Draft"
 msgstr "Brza skica"
 
-#: classes/Optimization/Section/AdminDashboard.php:49
+#: classes/Optimization/Section/AdminDashboard.php:53
 msgid "WordPress Events and News"
 msgstr "WordPress događaji i vijesti"
 
-#: classes/Optimization/Section/AdminDashboard.php:54
+#: classes/Optimization/Section/AdminDashboard.php:58
 msgid "WooCommerce Setup"
 msgstr "WooCommerce postavke"
 
-#: classes/Optimization/Section/AdminDashboard.php:58
+#: classes/Optimization/Section/AdminDashboard.php:62
 msgid "WooCommerce Recent Reviews"
 msgstr "WooCommerce posljednje recenzije"
 
-#: classes/Optimization/Section/AdminDashboard.php:62
+#: classes/Optimization/Section/AdminDashboard.php:66
 msgid "WooCommerce Status"
 msgstr "WooCommerce status"
 
-#: classes/Optimization/Section/AdminDashboard.php:66
+#: classes/Optimization/Section/AdminDashboard.php:70
 msgid "WooCommerce Sales"
 msgstr "WooCommerce prodaja"
 
-#: classes/Optimization/Section/AdminDashboard.php:70
+#: classes/Optimization/Section/AdminDashboard.php:74
 msgid "WooCommerce Recent Orders"
 msgstr "WooCommerce posljednje narudžbe"
 
-#: classes/Optimization/Section/AdminDashboard.php:75
+#: classes/Optimization/Section/AdminDashboard.php:79
 msgid "Yoast SEO Overview"
 msgstr "Yoast SEO pregled"
 
-#: classes/Optimization/Section/AdminDashboard.php:80
+#: classes/Optimization/Section/AdminDashboard.php:84
 msgid "Easy WP SMTP Reports"
 msgstr "Easy WP SMTP izvješća"
-
-#: classes/Optimization/Section/AdminFooter.php:37
-msgid "Custom Footer Text"
-msgstr "Prilagođeni tekst podnožja"
-
-#: classes/Optimization/Section/AdminFooter.php:41
-msgid "Hide WordPress Version"
-msgstr "Sakrij WordPress verziju"
 
 #: classes/Optimization/Section/AdminUserProfile.php:52
 msgid "Rich Editing"
@@ -217,7 +209,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:40
+#: classes/Optimization/Section/Comments.php:41
 msgid "Disable Comments Entirely"
 msgstr "Potpuno onemogući komentare"
 
@@ -241,302 +233,307 @@ msgstr "Način bez ometanja"
 msgid "Top Toolbar"
 msgstr "Gornja alatna traka"
 
-#: classes/Optimization/Section/MetaTags.php:75
+#: classes/Optimization/Section/MetaTags.php:71
 msgid "Head Cleanup"
 msgstr "Čišćenje zaglavlja"
 
-#: classes/Optimization/Section/MetaTags.php:77
+#: classes/Optimization/Section/MetaTags.php:73
 msgid "WordPress Generator Tag"
 msgstr "WordPress Generator oznaka"
 
-#: classes/Optimization/Section/MetaTags.php:78
+#: classes/Optimization/Section/MetaTags.php:74
 msgid "oEmbed Discovery Links"
 msgstr "oEmbed linkovi za otkrivanje"
 
-#: classes/Optimization/Section/MetaTags.php:79
+#: classes/Optimization/Section/MetaTags.php:75
 msgid "Shortlink Tag"
 msgstr "Oznaka kratkog linka"
 
-#: classes/Optimization/Section/MetaTags.php:80
-msgid "Windows Live Writer Manifest"
-msgstr "Windows Live Writer manifest"
-
-#: classes/Optimization/Section/MetaTags.php:81
+#: classes/Optimization/Section/MetaTags.php:76
 msgid "Adjacent Posts (prev/next) Links"
 msgstr "Susjedni članci (preth./sljedeći) linkovi"
 
-#: classes/Optimization/Section/MetaTags.php:85
+#: classes/Optimization/Section/MetaTags.php:80
 msgid "REST API"
 msgstr "REST API"
 
-#: classes/Optimization/Section/MetaTags.php:87
+#: classes/Optimization/Section/MetaTags.php:82
 msgid "REST API Links (head, header, RSD)"
 msgstr "REST API linkovi (head, header, RSD)"
 
-#: classes/Optimization/Section/MetaTags.php:91
+#: classes/Optimization/Section/MetaTags.php:86
 msgid "Feeds"
 msgstr "Feedovi"
 
-#: classes/Optimization/Section/MetaTags.php:93
+#: classes/Optimization/Section/MetaTags.php:88
 msgid "RSD (Really Simple Discovery) Link"
 msgstr "RSD link (Really Simple Discovery)"
 
-#: classes/Optimization/Section/MetaTags.php:94
+#: classes/Optimization/Section/MetaTags.php:89
 msgid "RSS Feed Links"
 msgstr "RSS feed linkovi"
 
-#: classes/Optimization/Section/MetaTags.php:98
+#: classes/Optimization/Section/MetaTags.php:93
 msgid "Emojis"
 msgstr "Emojiji"
 
-#: classes/Optimization/Section/MetaTags.php:100
+#: classes/Optimization/Section/MetaTags.php:95
 msgid "Emoji Scripts, Styles and TinyMCE Plugin"
 msgstr "Emoji skripte, stilovi i TinyMCE dodatak"
 
-#: classes/Optimization/Section/MetaTags.php:104
+#: classes/Optimization/Section/MetaTags.php:99
 msgid "Pingbacks & Trackbacks"
 msgstr "Pingbacks i Trackbacks"
 
-#: classes/Optimization/Section/MetaTags.php:106
+#: classes/Optimization/Section/MetaTags.php:101
 msgid "Disable Pingbacks, Trackbacks and X-Pingback Header"
 msgstr "Onemogući Pingbacks, Trackbacks i X-Pingback zaglavlje"
 
-#: classes/Optimization/Section/REST.php:48
+#: classes/Optimization/Section/REST.php:63
 msgid "REST API restricted to authenticated users."
 msgstr "REST API ograničen na autentificirane korisnike."
 
-#: classes/Optimization/Section/REST.php:62
+#: classes/Optimization/Section/REST.php:88
 msgid "WooCommerce REST API (cart, checkout, products)"
 msgstr "WooCommerce REST API (košarica, naplata, proizvodi)"
 
-#: classes/Optimization/Section/REST.php:63
+#: classes/Optimization/Section/REST.php:89
 msgid "WooCommerce Analytics"
 msgstr "WooCommerce analitika"
 
-#: classes/Optimization/Section/REST.php:64
+#: classes/Optimization/Section/REST.php:90
 msgid "WooCommerce Admin"
 msgstr "WooCommerce Admin"
 
-#: classes/Optimization/Section/REST.php:65
+#: classes/Optimization/Section/REST.php:91
 msgid "WooCommerce Blocks (cart, checkout blocks)"
 msgstr "WooCommerce blokovi (košarica, blokovi za naplatu)"
 
-#: classes/Optimization/Section/REST.php:66
+#: classes/Optimization/Section/REST.php:92
 msgid "WooCommerce REST API v3"
 msgstr "WooCommerce REST API v3"
 
-#: classes/Optimization/Section/REST.php:67
+#: classes/Optimization/Section/REST.php:93
 msgid "WooCommerce Blocks API"
 msgstr "WooCommerce Blocks API"
 
-#: classes/Optimization/Section/REST.php:74
+#: classes/Optimization/Section/REST.php:100
 msgid "WordPress Media uploads"
 msgstr "WordPress prijenos medija"
 
-#: classes/Optimization/Section/REST.php:75
+#: classes/Optimization/Section/REST.php:101
 msgid "WordPress Search"
 msgstr "WordPress pretraživanje"
 
-#: classes/Optimization/Section/REST.php:76
+#: classes/Optimization/Section/REST.php:102
 msgid "WordPress Post types"
 msgstr "WordPress tipovi objava"
 
-#: classes/Optimization/Section/REST.php:77
+#: classes/Optimization/Section/REST.php:103
 msgid "WordPress Taxonomies"
 msgstr "WordPress taksonomije"
 
-#: classes/Optimization/Section/REST.php:78
+#: classes/Optimization/Section/REST.php:104
 msgid "oEmbed (embedded content)"
 msgstr "oEmbed (ugrađeni sadržaj)"
 
-#: classes/Settings/Settings.php:58
+#: classes/Settings/Settings.php:59
 msgid "Settings"
 msgstr "Postavke"
 
-#: classes/Settings/Settings.php:59
+#: classes/Settings/Settings.php:60
 msgid "Donate (PayPal)"
 msgstr "Donirajte (PayPal)"
 
-#: classes/Settings/Settings.php:73
+#: classes/Settings/Settings.php:74
 msgid "WPBE Settings"
 msgstr "WPBE postavke"
 
-#: classes/Settings/Settings.php:74
+#: classes/Settings/Settings.php:75
 msgid "WPBE Elements"
 msgstr "WPBE Elements"
 
-#: classes/Settings/Settings.php:115
+#: classes/Settings/Settings.php:116
 msgid "Admin Bar"
 msgstr "Admin traka"
 
-#: classes/Settings/Settings.php:122
+#: classes/Settings/Settings.php:123
 msgid "Remove Admin Bar Items"
 msgstr "Ukloni stavke iz admin trake"
 
-#: classes/Settings/Settings.php:147
+#: classes/Settings/Settings.php:148
 msgid "Admin Dashboard"
 msgstr "Admin nadzorna ploča"
 
-#: classes/Settings/Settings.php:154
+#: classes/Settings/Settings.php:155
 msgid "Remove Dashboard Widgets"
 msgstr "Ukloni widgete nadzorne ploče"
 
-#: classes/Settings/Settings.php:179
+#: classes/Settings/Settings.php:180
 msgid "Admin Footer"
 msgstr "Admin podnožje"
 
-#: classes/Settings/Settings.php:186
+#: classes/Settings/Settings.php:187
 msgid "Footer Options"
 msgstr "Postavke podnožja"
 
-#: classes/Settings/Settings.php:211
+#: classes/Settings/Settings.php:212
 msgid "Admin User Profile"
 msgstr "Admin korisnički profil"
 
-#: classes/Settings/Settings.php:218
+#: classes/Settings/Settings.php:219
 msgid "Profile Options"
 msgstr "Postavke profila"
 
-#: classes/Settings/Settings.php:250
+#: classes/Settings/Settings.php:251
 msgid "Comment Options"
 msgstr "Postavke komentara"
 
-#: classes/Settings/Settings.php:275
+#: classes/Settings/Settings.php:276
 msgid "Gutenberg Editor"
 msgstr "Gutenberg uređivač"
 
-#: classes/Settings/Settings.php:282
+#: classes/Settings/Settings.php:283
 msgid "Disable Editor Features"
 msgstr "Onemogući značajke uređivača"
 
-#: classes/Settings/Settings.php:307
+#: classes/Settings/Settings.php:308
 msgid "Meta Tags & Head Cleanup"
 msgstr "Meta oznake i čišćenje zaglavlja"
 
-#: classes/Settings/Settings.php:314
+#: classes/Settings/Settings.php:315
 msgid "Cleanup Options"
 msgstr "Mogućnosti čišćenja"
 
-#: classes/Settings/Settings.php:339
+#: classes/Settings/Settings.php:350
+#: classes/Settings/Settings.php:357
 msgid "REST API Settings"
 msgstr "REST API postavke"
 
-#: classes/Settings/Settings.php:346
+#: classes/Settings/Settings.php:365
 msgid "Custom REST API Whitelist"
 msgstr "Prilagođena REST API bijela lista"
 
-#: classes/Settings/Settings.php:380
+#: classes/Settings/Settings.php:399
 msgid "Select which items to remove from the WordPress admin bar."
 msgstr "Odaberite koje stavke želite ukloniti iz WordPress admin trake."
 
-#: classes/Settings/Settings.php:431
+#: classes/Settings/Settings.php:450
 msgid "Remove unnecessary tags and scripts from the site head."
 msgstr "Uklonite nepotrebne oznake i skripte iz zaglavlja stranice."
 
-#: classes/Settings/Settings.php:482
+#: classes/Settings/Settings.php:509
 msgid "Customize the WordPress admin footer area."
 msgstr "Prilagodite WordPress admin podnožje."
 
-#: classes/Settings/Settings.php:497
+#: classes/Optimization/Section/AdminFooter.php:37
 msgid "Left Footer Text"
 msgstr "Lijevi tekst podnožja"
 
-#: classes/Settings/Settings.php:502
+#: classes/Settings/Settings.php:530
 msgid "&copy; 2026 My Company. All rights reserved."
 msgstr "&copy; 2026 Moja tvrtka. Sva prava pridržana."
 
-#: classes/Settings/Settings.php:504
+#: classes/Settings/Settings.php:532
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr "Zamjenjuje zadani tekst \"Hvala što stvarate s WordPress-om\". HTML dozvoljen."
 
-#: classes/Settings/Settings.php:510
+#: classes/Optimization/Section/AdminFooter.php:41
 msgid "Right Footer Text"
 msgstr "Desni tekst podnožja"
 
-#: classes/Settings/Settings.php:515
+#: classes/Settings/Settings.php:543
 msgid "v1.0.0"
 msgstr "v1.0.0"
 
-#: classes/Settings/Settings.php:517
+#: classes/Settings/Settings.php:545
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr "Zamjenjuje tekst WordPress verzije na desnoj strani. HTML dozvoljen."
 
-#: classes/Settings/Settings.php:524
+#: classes/Optimization/Section/AdminFooter.php:45
 msgid "Hide Right Footer Text Entirely"
 msgstr "Potpuno sakrij desni tekst podnožja"
 
-#: classes/Settings/Settings.php:560
+#: classes/Settings/Settings.php:588
 msgid "Hide unnecessary fields from the user profile page."
 msgstr "Sakrijte nepotrebna polja sa stranice korisničkog profila."
 
-#: classes/Settings/Settings.php:572
+#: classes/Settings/Settings.php:600
 msgid "Hide Profile Fields"
 msgstr "Sakrij polja profila"
 
-#: classes/Settings/Settings.php:583
+#: classes/Settings/Settings.php:611
 msgid "Remove Contact Methods"
 msgstr "Ukloni metode kontakta"
 
-#: classes/Settings/Settings.php:623
+#: classes/Settings/Settings.php:651
 msgid "Configure WordPress comment functionality."
 msgstr "Konfigurirajte WordPress funkcionalnost komentara."
 
-#: classes/Settings/Settings.php:645
+#: classes/Settings/Settings.php:673
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments, and removes comment support from all post types."
 msgstr "Uklanja izbornik komentara, zatvara komentare na svim objavama, skriva postojeće komentare i uklanja podršku za komentare iz svih tipova objava."
 
-#: classes/Settings/Settings.php:675
+#: classes/Settings/Settings.php:703
 msgid "Disable default Gutenberg editor features for all users."
 msgstr "Onemogućite zadane značajke Gutenberg uređivača za sve korisnike."
 
-#: classes/Settings/Settings.php:697
+#: classes/Settings/Settings.php:725
 msgid "Checked features will be turned off when the editor loads."
 msgstr "Označene značajke bit će isključene kada se uređivač učita."
 
-#: classes/Settings/Settings.php:727
+#: classes/Settings/Settings.php:755
 msgid "Select which widgets to remove from the WordPress dashboard."
 msgstr "Odaberite koje widgete želite ukloniti s WordPress nadzorne ploče."
 
-#: classes/Settings/Settings.php:769
+#: classes/Settings/Settings.php:844
 msgid "Configure REST API access restrictions for non-logged-in users."
 msgstr "Konfigurirajte REST API ograničenja pristupa za neprijavljene korisnike."
 
-#: classes/Settings/Settings.php:790
-msgid "Add custom REST API endpoints to whitelist (comma-separated). These will be accessible to non-logged-in users."
-msgstr "Dodajte prilagođene REST API krajnje točke u bijelu listu (odvojene zarezom). Ove će biti dostupne neprijavljenim korisnicima."
-
-#: classes/Settings/Settings.php:794
+#: classes/Settings/Settings.php:869
 msgid "Example:"
 msgstr "Primjer:"
 
-#: classes/Settings/Settings.php:800
+#: classes/Settings/Settings.php:875
 msgid "View Default Whitelisted Endpoints"
 msgstr "Prikaži zadane krajnje točke na bijeloj listi"
 
-#: classes/Settings/Settings.php:803
+#: classes/Settings/Settings.php:878
 msgid "These endpoints are whitelisted by default and do not need to be added manually:"
 msgstr "Ove krajnje točke su zadano na bijeloj listi i ne moraju se ručno dodavati."
 
-#: classes/Settings/Settings.php:908
+#: classes/Settings/Settings.php:987
 msgid "Toggle all"
 msgstr "Prebaci sve"
 
-#: classes/Settings/Settings.php:909
+#: classes/Settings/Settings.php:988
 msgid "Toggle All"
 msgstr "Prebaci sve"
 
-#: classes/Settings/Settings.php:929
+#: classes/Settings/Settings.php:1008
 msgid "Save Settings"
 msgstr "Spremi postavke"
 
-#: classes/Settings/Settings.php:930
+#: classes/Settings/Settings.php:1009
 msgid "Buy me a coffee"
 msgstr "Častite me kavom"
 
-#: classes/Optimization/Section/REST.php:70
+#: classes/Optimization/Section/REST.php:96
 msgid "PayPal checkout (cart, order, webhooks)"
 msgstr "PayPal naplata (košarica, narudžba, webhookovi)"
 
-#: classes/Optimization/Section/REST.php:71
+#: classes/Optimization/Section/REST.php:97
 msgid "PayPal endpoints"
 msgstr "PayPal krajnje točke"
+
+#: classes/Optimization/Section/REST.php:31
+msgid "Restrict REST API to logged-in users"
+msgstr "Ograniči REST API na prijavljene korisnike"
+
+#: classes/Settings/Settings.php:835
+msgid "Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below."
+msgstr "Blokira REST API zahtjeve posjetitelja koji nisu prijavljeni, osim za krajnje točke s bijele liste ispod."
+
+#: classes/Settings/Settings.php:865
+msgid "Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users."
+msgstr "Dodajte prilagođene REST API krajnje točke u bijelu listu (odvojene zarezom ili jedna po retku). Ove će biti dostupne neprijavljenim korisnicima."
