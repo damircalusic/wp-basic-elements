@@ -19,10 +19,11 @@ class AdminFooter {
 			add_filter( 'admin_footer_text', [ $this, 'modify_admin_footer_text' ] );
 		}
 
-		if ( ! empty( $options['custom_version_text'] ) ) {
-			add_filter( 'update_footer', [ $this, 'modify_update_footer' ], 11 );
-		} elseif ( ! empty( $options['hide_version'] ) ) {
+		// "Hide Right Footer Text Entirely" wins over a custom right-side text.
+		if ( ! empty( $options['hide_version'] ) ) {
 			add_filter( 'update_footer', '__return_empty_string', 11 );
+		} elseif ( ! empty( $options['custom_version_text'] ) ) {
+			add_filter( 'update_footer', [ $this, 'modify_update_footer' ], 11 );
 		}
 	}
 

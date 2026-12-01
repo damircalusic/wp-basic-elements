@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:68
+#: classes/Optimization/Section/Comments.php:84
 msgid "Disable Comments Entirely"
 msgstr "Désactiver complètement les commentaires"
 
@@ -410,7 +410,7 @@ msgstr "Supprimez les balises et scripts inutiles du head du site."
 msgid "Customize the WordPress admin footer area."
 msgstr "Personnalisez la zone du pied de page admin WordPress."
 
-#: classes/Optimization/Section/AdminFooter.php:37
+#: classes/Optimization/Section/AdminFooter.php:38
 msgid "Left Footer Text"
 msgstr "Texte gauche du pied de page"
 
@@ -418,7 +418,7 @@ msgstr "Texte gauche du pied de page"
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr "Remplace le texte par défaut « Merci de créer avec WordPress ». HTML autorisé."
 
-#: classes/Optimization/Section/AdminFooter.php:41
+#: classes/Optimization/Section/AdminFooter.php:42
 msgid "Right Footer Text"
 msgstr "Texte droit du pied de page"
 
@@ -430,7 +430,7 @@ msgstr "v1.0.0"
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr "Remplace le texte de la version WordPress à droite. HTML autorisé."
 
-#: classes/Optimization/Section/AdminFooter.php:45
+#: classes/Optimization/Section/AdminFooter.php:46
 msgid "Hide Right Footer Text Entirely"
 msgstr "Masquer entièrement le texte droit du pied de page"
 
@@ -518,7 +518,7 @@ msgstr "Désactiver les mots de passe d’application"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Désactive complètement les mots de passe d’application. Les applications et services qui se connectent avec un mot de passe d’application (applications mobiles, intégrations, clients REST API) cesseront de fonctionner."
 
-#: classes/Optimization/Section/Comments.php:72
+#: classes/Optimization/Section/Comments.php:88
 msgid "Also hide Settings > Discussion"
 msgstr "Masquer aussi Réglages > Discussion"
 
@@ -526,16 +526,16 @@ msgstr "Masquer aussi Réglages > Discussion"
 msgid "Disable Features"
 msgstr "Désactiver des fonctionnalités"
 
-#: classes/Optimization/Section/Comments.php:73
+#: classes/Optimization/Section/Comments.php:89
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "S’applique uniquement lorsque les commentaires sont désactivés. Supprime Réglages > Discussion et redirige la page. Les réglages des avatars de cette page ne pourront alors plus être modifiés."
 
-#: classes/Optimization/Section/Comments.php:69
+#: classes/Optimization/Section/Comments.php:85
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Supprime le menu des commentaires, ferme les commentaires sur tous les articles, masque les commentaires existants (y compris dans les thèmes blocs, les flux de commentaires et la REST API) et supprime le support des commentaires de tous les types de publication."
 
-#: classes/Optimization/Section/Comments.php:129
-#: classes/Optimization/Section/Comments.php:157
+#: classes/Optimization/Section/Comments.php:190
+#: classes/Optimization/Section/Comments.php:220
 msgid "Comments are disabled on this site."
 msgstr "Les commentaires sont désactivés sur ce site."
 

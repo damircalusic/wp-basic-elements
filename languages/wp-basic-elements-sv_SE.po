@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:68
+#: classes/Optimization/Section/Comments.php:84
 msgid "Disable Comments Entirely"
 msgstr "Inaktivera kommentarer helt"
 
@@ -410,7 +410,7 @@ msgstr "Ta bort onödiga taggar och skript från webbplatsens head."
 msgid "Customize the WordPress admin footer area."
 msgstr "Anpassa WordPress adminsidfot."
 
-#: classes/Optimization/Section/AdminFooter.php:37
+#: classes/Optimization/Section/AdminFooter.php:38
 msgid "Left Footer Text"
 msgstr "Vänster sidfotstext"
 
@@ -418,7 +418,7 @@ msgstr "Vänster sidfotstext"
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr "Ersätter standardtexten \"Tack för att du skapar med WordPress\". HTML tillåtet."
 
-#: classes/Optimization/Section/AdminFooter.php:41
+#: classes/Optimization/Section/AdminFooter.php:42
 msgid "Right Footer Text"
 msgstr "Höger sidfotstext"
 
@@ -430,7 +430,7 @@ msgstr "v1.0.0"
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr "Ersätter WordPress versionstexten på höger sida. HTML tillåtet."
 
-#: classes/Optimization/Section/AdminFooter.php:45
+#: classes/Optimization/Section/AdminFooter.php:46
 msgid "Hide Right Footer Text Entirely"
 msgstr "Dölj höger sidfotstext helt"
 
@@ -518,7 +518,7 @@ msgstr "Inaktivera applikationslösenord"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Stänger av applikationslösenord helt. Appar och tjänster som loggar in med ett applikationslösenord (mobilappar, integrationer, REST API-klienter) slutar fungera."
 
-#: classes/Optimization/Section/Comments.php:72
+#: classes/Optimization/Section/Comments.php:88
 msgid "Also hide Settings > Discussion"
 msgstr "Dölj även Inställningar > Diskussion"
 
@@ -526,16 +526,16 @@ msgstr "Dölj även Inställningar > Diskussion"
 msgid "Disable Features"
 msgstr "Inaktivera funktioner"
 
-#: classes/Optimization/Section/Comments.php:73
+#: classes/Optimization/Section/Comments.php:89
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "Gäller bara när kommentarer är inaktiverade. Tar bort Inställningar > Diskussion och omdirigerar sidan. Avatarinställningarna på sidan kan då inte längre ändras."
 
-#: classes/Optimization/Section/Comments.php:69
+#: classes/Optimization/Section/Comments.php:85
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Tar bort kommentarsmenyn, stänger kommentarer på alla inlägg, döljer befintliga kommentarer (även i blockteman, kommentarsflöden och REST API) och tar bort kommentarsstöd från alla inläggstyper."
 
-#: classes/Optimization/Section/Comments.php:129
-#: classes/Optimization/Section/Comments.php:157
+#: classes/Optimization/Section/Comments.php:190
+#: classes/Optimization/Section/Comments.php:220
 msgid "Comments are disabled on this site."
 msgstr "Kommentarer är inaktiverade på den här webbplatsen."
 

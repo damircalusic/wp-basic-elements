@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:68
+#: classes/Optimization/Section/Comments.php:84
 msgid "Disable Comments Entirely"
 msgstr "Potpuno onemogući komentare"
 
@@ -410,7 +410,7 @@ msgstr "Uklonite nepotrebne oznake i skripte iz zaglavlja sajta."
 msgid "Customize the WordPress admin footer area."
 msgstr "Prilagodite WordPress admin podnožje."
 
-#: classes/Optimization/Section/AdminFooter.php:37
+#: classes/Optimization/Section/AdminFooter.php:38
 msgid "Left Footer Text"
 msgstr "Levi tekst podnožja"
 
@@ -418,7 +418,7 @@ msgstr "Levi tekst podnožja"
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr "Zamenjuje podrazumevani tekst \"Hvala što stvarate sa WordPress-om\". HTML dozvoljen."
 
-#: classes/Optimization/Section/AdminFooter.php:41
+#: classes/Optimization/Section/AdminFooter.php:42
 msgid "Right Footer Text"
 msgstr "Desni tekst podnožja"
 
@@ -430,7 +430,7 @@ msgstr "v1.0.0"
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr "Zamenjuje tekst WordPress verzije na desnoj strani. HTML dozvoljen."
 
-#: classes/Optimization/Section/AdminFooter.php:45
+#: classes/Optimization/Section/AdminFooter.php:46
 msgid "Hide Right Footer Text Entirely"
 msgstr "Potpuno sakrij desni tekst podnožja"
 
@@ -518,7 +518,7 @@ msgstr "Onemogući lozinke aplikacija"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Potpuno isključuje lozinke aplikacija. Aplikacije i usluge koje se prijavljuju lozinkom aplikacije (mobilne aplikacije, integracije, REST API klijenti) prestaće da rade."
 
-#: classes/Optimization/Section/Comments.php:72
+#: classes/Optimization/Section/Comments.php:88
 msgid "Also hide Settings > Discussion"
 msgstr "Sakrij i Podešavanja > Diskusija"
 
@@ -526,16 +526,16 @@ msgstr "Sakrij i Podešavanja > Diskusija"
 msgid "Disable Features"
 msgstr "Onemogući funkcije"
 
-#: classes/Optimization/Section/Comments.php:73
+#: classes/Optimization/Section/Comments.php:89
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "Primenjuje se samo kada su komentari onemogućeni. Uklanja Podešavanja > Diskusija i preusmerava stranicu. Podešavanja avatara na toj stranici tada više ne mogu da se menjaju."
 
-#: classes/Optimization/Section/Comments.php:69
+#: classes/Optimization/Section/Comments.php:85
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Uklanja meni komentara, zatvara komentare na svim objavama, sakriva postojeće komentare (i u blok temama, fidovima komentara i REST API-ju) i uklanja podršku za komentare iz svih tipova objava."
 
-#: classes/Optimization/Section/Comments.php:129
-#: classes/Optimization/Section/Comments.php:157
+#: classes/Optimization/Section/Comments.php:190
+#: classes/Optimization/Section/Comments.php:220
 msgid "Comments are disabled on this site."
 msgstr "Komentari su onemogućeni na ovom sajtu."
 

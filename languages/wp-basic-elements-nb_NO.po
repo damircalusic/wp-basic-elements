@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:68
+#: classes/Optimization/Section/Comments.php:84
 msgid "Disable Comments Entirely"
 msgstr "Deaktiver kommentarer helt"
 
@@ -410,7 +410,7 @@ msgstr "Fjern unødvendige tagger og skript fra nettstedets head."
 msgid "Customize the WordPress admin footer area."
 msgstr "Tilpass WordPress admin bunntekstområde."
 
-#: classes/Optimization/Section/AdminFooter.php:37
+#: classes/Optimization/Section/AdminFooter.php:38
 msgid "Left Footer Text"
 msgstr "Venstre bunntekst"
 
@@ -418,7 +418,7 @@ msgstr "Venstre bunntekst"
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr "Erstatter standardteksten \"Takk for at du skaper med WordPress\". HTML tillatt."
 
-#: classes/Optimization/Section/AdminFooter.php:41
+#: classes/Optimization/Section/AdminFooter.php:42
 msgid "Right Footer Text"
 msgstr "Høyre bunntekst"
 
@@ -430,7 +430,7 @@ msgstr "v1.0.0"
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr "Erstatter WordPress versjonsteksten på høyre side. HTML tillatt."
 
-#: classes/Optimization/Section/AdminFooter.php:45
+#: classes/Optimization/Section/AdminFooter.php:46
 msgid "Hide Right Footer Text Entirely"
 msgstr "Skjul høyre bunntekst helt"
 
@@ -518,7 +518,7 @@ msgstr "Deaktiver applikasjonspassord"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Slår av applikasjonspassord helt. Apper og tjenester som logger inn med et applikasjonspassord (mobilapper, integrasjoner, REST API-klienter), slutter å virke."
 
-#: classes/Optimization/Section/Comments.php:72
+#: classes/Optimization/Section/Comments.php:88
 msgid "Also hide Settings > Discussion"
 msgstr "Skjul også Innstillinger > Diskusjon"
 
@@ -526,16 +526,16 @@ msgstr "Skjul også Innstillinger > Diskusjon"
 msgid "Disable Features"
 msgstr "Deaktiver funksjoner"
 
-#: classes/Optimization/Section/Comments.php:73
+#: classes/Optimization/Section/Comments.php:89
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "Gjelder bare når kommentarer er deaktivert. Fjerner Innstillinger > Diskusjon og videresender siden. Avatarinnstillingene på siden kan da ikke lenger endres."
 
-#: classes/Optimization/Section/Comments.php:69
+#: classes/Optimization/Section/Comments.php:85
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Fjerner kommentarmenyen, stenger kommentarer på alle innlegg, skjuler eksisterende kommentarer (også i blokktemaer, kommentarstrømmer og REST API) og fjerner kommentarstøtte fra alle innleggstyper."
 
-#: classes/Optimization/Section/Comments.php:129
-#: classes/Optimization/Section/Comments.php:157
+#: classes/Optimization/Section/Comments.php:190
+#: classes/Optimization/Section/Comments.php:220
 msgid "Comments are disabled on this site."
 msgstr "Kommentarer er deaktivert på dette nettstedet."
 

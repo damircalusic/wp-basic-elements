@@ -12,6 +12,16 @@ defined( 'ABSPATH' ) || die();
  * @package WPBE\Optimization\Section
  */
 class Comments {
+	/**
+	 * Blocks that load and show comments on their own, hidden when comments are disabled.
+	 */
+	private const COMMENT_BLOCKS = [
+		'core/latest-comments',
+		'woocommerce/all-reviews',
+		'woocommerce/reviews-by-product',
+		'woocommerce/reviews-by-category',
+	];
+
 	public function __construct() {
 		$options = (array) get_option( 'wpbe_comments', [] );
 
@@ -30,12 +40,17 @@ class Comments {
 			add_filter( 'comments_array', '__return_empty_array', 10, 2 );
 
 			// Block themes: core/comments only hides itself when comments are closed AND the count
-			// is 0, so report 0. Front end only: admin screens such as WooCommerce > Reviews need
-			// the real counts. The Latest Comments block queries comments itself.
-			if ( ! is_admin() ) {
-				add_filter( 'get_comments_number', '__return_zero', 20 );
+			// is 0, so report 0 on the front end (also in front-end admin-ajax requests). Admin
+			// screens such as WooCommerce > Reviews keep the real counts.
+			add_filter( 'get_comments_number', [ $this, 'filter_comments_number' ], 20 );
+
+			// Blocks that query comments themselves: Latest Comments and the WooCommerce review
+			// blocks. A group that only wraps such a block and its heading (as in WordPress's
+			// default sidebar) is removed as a whole, so no empty heading is left behind.
+			foreach ( self::COMMENT_BLOCKS as $block_name ) {
+				add_filter( 'render_block_' . $block_name, '__return_empty_string' );
 			}
-			add_filter( 'render_block_core/latest-comments', '__return_empty_string' );
+			add_filter( 'render_block_core/group', [ $this, 'hide_comment_block_groups' ], 10, 2 );
 
 			// Classic Recent Comments widget: hide its output. Unregistering it would make core drop
 			// it from the saved sidebars for good.
@@ -47,7 +62,8 @@ class Comments {
 			add_filter( 'feed_links_extra_show_post_comments_feed', '__return_false' );
 			add_action( 'wp', [ $this, 'block_comment_feeds' ] );
 
-			// REST API: only users who can edit posts (block editor previews) can read comments.
+			// REST API: only users who can edit posts (block editor previews) can read comments,
+			// including product reviews from the WooCommerce Store API.
 			add_filter( 'rest_pre_dispatch', [ $this, 'block_rest_comments' ], 10, 3 );
 
 			// Settings > Discussion also holds the avatar settings, so hiding it is a separate choice.
@@ -108,6 +124,51 @@ class Comments {
 	}
 
 	/**
+	 * Report 0 comments everywhere except in real admin screens.
+	 *
+	 * admin-ajax.php counts as admin, but themes also use it on the front end ("load more"), so an
+	 * AJAX request only keeps the real count when it was sent from a wp-admin page.
+	 *
+	 * @param mixed $count Number of comments.
+	 * @return mixed
+	 */
+	public function filter_comments_number( mixed $count ): mixed {
+		if ( ! is_admin() ) {
+			return 0;
+		}
+
+		if ( ! wp_doing_ajax() ) {
+			return $count;
+		}
+
+		$referer = wp_get_raw_referer();
+
+		return is_string( $referer ) && str_starts_with( $referer, admin_url() ) ? $count : 0;
+	}
+
+	/**
+	 * Remove a group block that only holds a comment block and headings.
+	 *
+	 * WordPress's default sidebar wraps the Latest Comments block in a group with a "Recent
+	 * Comments" heading; once the block is hidden, the heading would be left on its own.
+	 *
+	 * @param string $block_content The rendered group.
+	 * @param array  $block         The parsed group block.
+	 * @return string
+	 */
+	public function hide_comment_block_groups( string $block_content, array $block ): string {
+		$inner_names = array_column( $block['innerBlocks'] ?? [], 'blockName' );
+
+		if ( ! array_intersect( $inner_names, self::COMMENT_BLOCKS ) ) {
+			return $block_content;
+		}
+
+		$other_blocks = array_diff( $inner_names, self::COMMENT_BLOCKS, [ 'core/heading', null ] );
+
+		return [] === $other_blocks ? '' : $block_content;
+	}
+
+	/**
 	 * Hide the classic Recent Comments widget while keeping it in its sidebar.
 	 *
 	 * @param mixed      $instance The widget instance settings (other filters may return false).
@@ -151,7 +212,9 @@ class Comments {
 
 		$route = strtolower( $request->get_route() );
 
-		if ( '/wp/v2/comments' === $route || str_starts_with( $route, '/wp/v2/comments/' ) ) {
+		// /wp/v2/comments, and WooCommerce product reviews in the Store API (registered under
+		// wc/store, wc/store/v1 and wc/private).
+		if ( preg_match( '#^/(wp/v2/comments|wc/(store(/v1)?|private)/products/reviews)(/|$)#', $route ) ) {
 			return new \WP_Error(
 				'rest_comments_disabled',
 				esc_html__( 'Comments are disabled on this site.', 'wp-basic-elements' ),
