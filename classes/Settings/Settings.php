@@ -57,7 +57,7 @@ class Settings {
 	 */
 	public function add_plugin_links( array $links ): array {
 		$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . self::PAGE_SLUG ) ) . '">' . esc_html__( 'Settings', 'wp-basic-elements' ) . '</a>';
-		$paypal_link   = '<a href="' . esc_url( self::DONATE_PAYPAL ) . '" target="_blank">' . esc_html__( 'Donate (PayPal)', 'wp-basic-elements' ) . '</a>';
+		$paypal_link   = '<a href="' . esc_url( self::DONATE_PAYPAL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Donate (PayPal)', 'wp-basic-elements' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'wp-basic-elements' ) . '</span></a>';
 
 		array_unshift( $links, $settings_link, $paypal_link );
 
@@ -527,11 +527,17 @@ class Settings {
 			esc_html( $fields['custom_footer_text']['label'] )
 		);
 		printf(
-			'<input type="text" id="wpbe_admin_footer_text" name="wpbe_admin_footer[custom_footer_text]" value="%s" placeholder="%s" />',
+			'<input type="text" id="wpbe_admin_footer_text" name="wpbe_admin_footer[custom_footer_text]" value="%s" placeholder="%s" aria-describedby="wpbe_admin_footer_text_description" />',
 			esc_attr( $footer_text ),
-			esc_attr__( '&copy; 2026 My Company. All rights reserved.', 'wp-basic-elements' )
+			esc_attr(
+				sprintf(
+					/* translators: %s: the current year. */
+					esc_attr__( '&copy; %s My Company. All rights reserved.', 'wp-basic-elements' ),
+					gmdate( 'Y' )
+				)
+			)
 		);
-		echo '<p class="description">' . esc_html__( 'Replaces the default "Thank you for creating with WordPress" text. HTML allowed.', 'wp-basic-elements' ) . '</p>';
+		echo '<p class="description" id="wpbe_admin_footer_text_description">' . esc_html__( 'Replaces the default "Thank you for creating with WordPress" text. HTML allowed.', 'wp-basic-elements' ) . '</p>';
 
 		// Right side — custom version text
 		$version_text = $options['custom_version_text'] ?? '';
@@ -540,11 +546,11 @@ class Settings {
 			esc_html( $fields['custom_version_text']['label'] )
 		);
 		printf(
-			'<input type="text" id="wpbe_admin_footer_version" name="wpbe_admin_footer[custom_version_text]" value="%s" placeholder="%s" />',
+			'<input type="text" id="wpbe_admin_footer_version" name="wpbe_admin_footer[custom_version_text]" value="%s" placeholder="%s" aria-describedby="wpbe_admin_footer_version_description" />',
 			esc_attr( $version_text ),
 			esc_attr__( 'v1.0.0', 'wp-basic-elements' )
 		);
-		echo '<p class="description">' . esc_html__( 'Replaces the WordPress version text on the right side. HTML allowed.', 'wp-basic-elements' ) . '</p>';
+		echo '<p class="description" id="wpbe_admin_footer_version_description">' . esc_html__( 'Replaces the WordPress version text on the right side. HTML allowed.', 'wp-basic-elements' ) . '</p>';
 
 		// Hide version toggle
 		$checked = ! empty( $options['hide_version'] ) ? 'checked' : '';
@@ -861,16 +867,23 @@ class Settings {
 		echo '<fieldset>';
 		echo '<legend class="screen-reader-text">' . esc_html__( 'REST API Settings', 'wp-basic-elements' ) . '</legend>';
 		foreach ( REST::get_options() as $key => $label ) {
-			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
+			$checked        = ! empty( $options[ $key ] ) ? 'checked' : '';
+			$description_id = 'wpbe-rest-api-' . $key . '-description';
+
 			printf(
-				'<label><input type="checkbox" name="wpbe_rest_api[%s]" value="1" %s /> %s</label>',
+				'<label><input type="checkbox" name="wpbe_rest_api[%s]" value="1" aria-describedby="%s" %s /> %s</label>',
 				esc_attr( $key ),
+				esc_attr( $description_id ),
 				esc_attr( $checked ),
 				esc_html( $label )
 			);
+			printf(
+				'<p class="description" id="%s">%s</p>',
+				esc_attr( $description_id ),
+				esc_html__( 'Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below.', 'wp-basic-elements' )
+			);
 		}
 		echo '</fieldset>';
-		echo '<p class="description">' . esc_html__( 'Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below.', 'wp-basic-elements' ) . '</p>';
 	}
 
 	/**
@@ -1016,7 +1029,7 @@ class Settings {
 											<div class="wpbe-card-title-row">
 												<h2><?php echo esc_html( $section['title'] ); ?></h2>
 												<?php if ( ! in_array( $section['id'], [ 'wpbe_admin_footer_section', 'wpbe_rest_api_section' ], true ) ) : ?>
-													<button type="button" class="wpbe-toggle-all" aria-label="<?php esc_attr_e( 'Toggle all', 'wp-basic-elements' ); ?>">
+													<button type="button" class="wpbe-toggle-all">
 														<?php esc_html_e( 'Toggle All', 'wp-basic-elements' ); ?>
 													</button>
 												<?php endif; ?>
@@ -1038,7 +1051,7 @@ class Settings {
 
 									<div class="wpbe-submit">
 										<?php submit_button( esc_html__( 'Save Settings', 'wp-basic-elements' ), 'primary', 'submit', false, [ 'id' => 'submit-' . $section['id'] ] ); ?>
-										<a href="<?php echo esc_url( self::DONATE_PAYPAL ); ?>" target="_blank" class="wpbe-donate-link"><?php esc_html_e( 'Buy me a coffee', 'wp-basic-elements' ); ?> &hearts;</a>
+										<a href="<?php echo esc_url( self::DONATE_PAYPAL ); ?>" target="_blank" rel="noopener noreferrer" class="wpbe-donate-link"><?php esc_html_e( 'Buy me a coffee', 'wp-basic-elements' ); ?> <span aria-hidden="true">&hearts;</span><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'wp-basic-elements' ); ?></span></a>
 									</div>
 								</div>
 								<?php $first = false; ?>

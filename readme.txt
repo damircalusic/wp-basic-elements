@@ -97,7 +97,7 @@ Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/)
 * Settings page: keyboard navigation and screen reader support for the section tabs
 * Settings page: follows the user's admin color scheme, works in Windows High Contrast mode, loads a right-to-left stylesheet for RTL languages, and stacks the navigation on small screens
 * Fixed REST API whitelist entries matching longer routes: entries now match whole path segments ("/wp-json/wp/v2/media" no longer matches "/wp-json/wp/v2/mediafoo"), and pasted URLs from sites in a subdirectory or with a custom REST prefix are converted correctly
-* Fixed "Disable Comments Entirely" still showing existing comments in block themes, the Latest Comments block, the Recent Comments widget, comment feeds and the REST API
+* Fixed "Disable Comments Entirely" still showing existing comments in block themes, the Latest Comments block, the Recent Comments widget (hidden, but kept in its sidebar), comment feeds and the REST API (only users who can edit posts can still read comments there). Comment counts in admin screens such as WooCommerce > Reviews are unaffected
 * Fixed the "Pingbacks & Trackbacks" option still accepting incoming trackbacks and sending outgoing pingbacks
 * Fixed "Disable Application Passwords" not covering code that logs users in before WordPress finishes loading
 * Fixed upgrades from 6.0.x: sites that never saved the WPBE settings now also keep the REST API restriction switched on. Only new installs start with it off

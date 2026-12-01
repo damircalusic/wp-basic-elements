@@ -103,12 +103,25 @@ class WPBE {
 	 *
 	 * 6.1.0: the REST API restriction became an opt-in setting (wpbe_rest_api). Before 6.1.0 it was
 	 * always on. A missing wpbe_rest_api option means activation never ran for 6.1.0+, so this is an
-	 * active site that was updated: keep the restriction on.
+	 * active site that was updated: keep the restriction on. Exception: must-use plugins are never
+	 * activated, so there a missing option means a new install. A regular plugin switched on by
+	 * writing active_plugins directly (no activation) is treated as updated; there is no way to tell.
 	 *
 	 * @return void
 	 */
 	private function upgrade(): void {
-		self::set_rest_api_default( true );
+		// Must-use plugins are never activated, so for them a missing option means a new install.
+		self::set_rest_api_default( ! self::is_must_use_plugin() );
+	}
+
+	/**
+	 * Whether the plugin is loaded from the must-use plugins folder (directly or by a loader).
+	 *
+	 * @return bool
+	 */
+	private static function is_must_use_plugin(): bool {
+		return defined( 'WPMU_PLUGIN_DIR' )
+			&& str_starts_with( wp_normalize_path( WPBE_PATH ), trailingslashit( wp_normalize_path( WPMU_PLUGIN_DIR ) ) );
 	}
 
 	/**

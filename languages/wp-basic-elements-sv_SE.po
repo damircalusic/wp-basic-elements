@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-basic-elements.php
-#: classes/Settings/Settings.php:984
+#: classes/Settings/Settings.php:997
 msgid "WP Basic Elements"
 msgstr "WP Basic Elements"
 
@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:60
+#: classes/Optimization/Section/Comments.php:68
 msgid "Disable Comments Entirely"
 msgstr "Inaktivera kommentarer helt"
 
@@ -343,7 +343,7 @@ msgid "Admin Dashboard"
 msgstr "Adminpanel"
 
 #: classes/Settings/Settings.php:155
-#: classes/Settings/Settings.php:803
+#: classes/Settings/Settings.php:809
 msgid "Remove Dashboard Widgets"
 msgstr "Ta bort panelwidgets"
 
@@ -360,12 +360,12 @@ msgid "Admin User Profile"
 msgstr "Adminanvändarprofil"
 
 #: classes/Settings/Settings.php:219
-#: classes/Settings/Settings.php:604
+#: classes/Settings/Settings.php:610
 msgid "Profile Options"
 msgstr "Profilinställningar"
 
 #: classes/Settings/Settings.php:251
-#: classes/Settings/Settings.php:688
+#: classes/Settings/Settings.php:694
 msgid "Comment Options"
 msgstr "Kommentarsinställningar"
 
@@ -374,7 +374,7 @@ msgid "Gutenberg Editor"
 msgstr "Gutenberg-redigerare"
 
 #: classes/Settings/Settings.php:283
-#: classes/Settings/Settings.php:750
+#: classes/Settings/Settings.php:756
 msgid "Disable Editor Features"
 msgstr "Inaktivera redigeringsfunktioner"
 
@@ -389,12 +389,12 @@ msgstr "Rensningsalternativ"
 
 #: classes/Settings/Settings.php:350
 #: classes/Settings/Settings.php:357
-#: classes/Settings/Settings.php:862
+#: classes/Settings/Settings.php:868
 msgid "REST API Settings"
 msgstr "REST API-inställningar"
 
 #: classes/Settings/Settings.php:365
-#: classes/Settings/Settings.php:894
+#: classes/Settings/Settings.php:907
 msgid "Custom REST API Whitelist"
 msgstr "Anpassad REST API-vitlista"
 
@@ -414,11 +414,7 @@ msgstr "Anpassa WordPress adminsidfot."
 msgid "Left Footer Text"
 msgstr "Vänster sidfotstext"
 
-#: classes/Settings/Settings.php:532
-msgid "&copy; 2026 My Company. All rights reserved."
-msgstr "&copy; 2026 Mitt företag. Alla rättigheter förbehållna."
-
-#: classes/Settings/Settings.php:534
+#: classes/Settings/Settings.php:540
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr "Ersätter standardtexten \"Tack för att du skapar med WordPress\". HTML tillåtet."
 
@@ -426,11 +422,11 @@ msgstr "Ersätter standardtexten \"Tack för att du skapar med WordPress\". HTML
 msgid "Right Footer Text"
 msgstr "Höger sidfotstext"
 
-#: classes/Settings/Settings.php:545
+#: classes/Settings/Settings.php:551
 msgid "v1.0.0"
 msgstr "v1.0.0"
 
-#: classes/Settings/Settings.php:547
+#: classes/Settings/Settings.php:553
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr "Ersätter WordPress versionstexten på höger sida. HTML tillåtet."
 
@@ -438,63 +434,59 @@ msgstr "Ersätter WordPress versionstexten på höger sida. HTML tillåtet."
 msgid "Hide Right Footer Text Entirely"
 msgstr "Dölj höger sidfotstext helt"
 
-#: classes/Settings/Settings.php:592
+#: classes/Settings/Settings.php:598
 msgid "Hide unnecessary fields from the user profile page."
 msgstr "Dölj onödiga fält från användarprofilen."
 
-#: classes/Settings/Settings.php:605
+#: classes/Settings/Settings.php:611
 msgid "Hide Profile Fields"
 msgstr "Dölj profilfält"
 
-#: classes/Settings/Settings.php:616
+#: classes/Settings/Settings.php:622
 msgid "Remove Contact Methods"
 msgstr "Ta bort kontaktmetoder"
 
-#: classes/Settings/Settings.php:676
+#: classes/Settings/Settings.php:682
 msgid "Configure WordPress comment functionality."
 msgstr "Konfigurera WordPress kommentarsfunktion."
 
-#: classes/Settings/Settings.php:738
+#: classes/Settings/Settings.php:744
 msgid "Disable default Gutenberg editor features for all users."
 msgstr "Inaktivera standardfunktioner i Gutenberg-redigeraren för alla användare."
 
-#: classes/Settings/Settings.php:761
+#: classes/Settings/Settings.php:767
 msgid "Checked features will be turned off when the editor loads."
 msgstr "Markerade funktioner stängs av när redigeraren laddas."
 
-#: classes/Settings/Settings.php:791
+#: classes/Settings/Settings.php:797
 msgid "Select which widgets to remove from the WordPress dashboard."
 msgstr "Välj vilka widgets som ska tas bort från WordPress adminpanel."
 
-#: classes/Settings/Settings.php:882
+#: classes/Settings/Settings.php:895
 msgid "Configure REST API access restrictions for non-logged-in users."
 msgstr "Konfigurera REST API-åtkomstbegränsningar för ej inloggade användare."
 
-#: classes/Settings/Settings.php:910
+#: classes/Settings/Settings.php:923
 msgid "Example:"
 msgstr "Exempel:"
 
-#: classes/Settings/Settings.php:916
+#: classes/Settings/Settings.php:929
 msgid "View Default Whitelisted Endpoints"
 msgstr "Visa standardvitlistade slutpunkter"
 
-#: classes/Settings/Settings.php:919
+#: classes/Settings/Settings.php:932
 msgid "These endpoints are whitelisted by default and do not need to be added manually:"
 msgstr "Dessa slutpunkter är vitlistade som standard och behöver inte läggas till manuellt."
 
-#: classes/Settings/Settings.php:1019
-msgid "Toggle all"
-msgstr "Växla alla"
-
-#: classes/Settings/Settings.php:1020
+#: classes/Settings/Settings.php:1033
 msgid "Toggle All"
 msgstr "Växla alla"
 
-#: classes/Settings/Settings.php:1040
+#: classes/Settings/Settings.php:1053
 msgid "Save Settings"
 msgstr "Spara inställningar"
 
-#: classes/Settings/Settings.php:1041
+#: classes/Settings/Settings.php:1054
 msgid "Buy me a coffee"
 msgstr "Bjud mig på en kaffe"
 
@@ -510,11 +502,11 @@ msgstr "PayPal-slutpunkter"
 msgid "Restrict REST API to logged-in users"
 msgstr "Begränsa REST API till inloggade användare"
 
-#: classes/Settings/Settings.php:873
+#: classes/Settings/Settings.php:883
 msgid "Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below."
 msgstr "Blockerar REST API-anrop från besökare som inte är inloggade, förutom de vitlistade slutpunkterna nedan."
 
-#: classes/Settings/Settings.php:906
+#: classes/Settings/Settings.php:919
 msgid "Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users."
 msgstr "Lägg till anpassade REST API-slutpunkter i vitlistan (kommaseparerade eller en per rad). Dessa blir tillgängliga för ej inloggade användare."
 
@@ -526,27 +518,38 @@ msgstr "Inaktivera applikationslösenord"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Stänger av applikationslösenord helt. Appar och tjänster som loggar in med ett applikationslösenord (mobilappar, integrationer, REST API-klienter) slutar fungera."
 
-#: classes/Optimization/Section/Comments.php:64
+#: classes/Optimization/Section/Comments.php:72
 msgid "Also hide Settings > Discussion"
 msgstr "Dölj även Inställningar > Diskussion"
 
-#: classes/Settings/Settings.php:627
+#: classes/Settings/Settings.php:633
 msgid "Disable Features"
 msgstr "Inaktivera funktioner"
 
-#: classes/Optimization/Section/Comments.php:65
+#: classes/Optimization/Section/Comments.php:73
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "Gäller bara när kommentarer är inaktiverade. Tar bort Inställningar > Diskussion och omdirigerar sidan. Avatarinställningarna på sidan kan då inte längre ändras."
 
-#: classes/Optimization/Section/Comments.php:61
+#: classes/Optimization/Section/Comments.php:69
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Tar bort kommentarsmenyn, stänger kommentarer på alla inlägg, döljer befintliga kommentarer (även i blockteman, kommentarsflöden och REST API) och tar bort kommentarsstöd från alla inläggstyper."
 
-#: classes/Optimization/Section/Comments.php:113
-#: classes/Optimization/Section/Comments.php:140
+#: classes/Optimization/Section/Comments.php:129
+#: classes/Optimization/Section/Comments.php:157
 msgid "Comments are disabled on this site."
 msgstr "Kommentarer är inaktiverade på den här webbplatsen."
 
 #: classes/Optimization/Section/REST.php:88
 msgid "WooCommerce REST API and Store API (products, cart and checkout blocks, v3)"
 msgstr "WooCommerce REST API och Store API (produkter, kundvagns- och kassablock, v3)"
+
+#: classes/Settings/Settings.php:60
+#: classes/Settings/Settings.php:1054
+msgid "(opens in a new tab)"
+msgstr "(öppnas i en ny flik)"
+
+#. translators: %s: the current year.
+#: classes/Settings/Settings.php:535
+#, php-format
+msgid "&copy; %s My Company. All rights reserved."
+msgstr "&copy; %s Mitt företag. Alla rättigheter förbehållna."

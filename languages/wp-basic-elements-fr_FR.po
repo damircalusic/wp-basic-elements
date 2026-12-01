@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-basic-elements.php
-#: classes/Settings/Settings.php:984
+#: classes/Settings/Settings.php:997
 msgid "WP Basic Elements"
 msgstr "WP Basic Elements"
 
@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:60
+#: classes/Optimization/Section/Comments.php:68
 msgid "Disable Comments Entirely"
 msgstr "Désactiver complètement les commentaires"
 
@@ -343,7 +343,7 @@ msgid "Admin Dashboard"
 msgstr "Tableau de bord admin"
 
 #: classes/Settings/Settings.php:155
-#: classes/Settings/Settings.php:803
+#: classes/Settings/Settings.php:809
 msgid "Remove Dashboard Widgets"
 msgstr "Supprimer les widgets du tableau de bord"
 
@@ -360,12 +360,12 @@ msgid "Admin User Profile"
 msgstr "Profil utilisateur admin"
 
 #: classes/Settings/Settings.php:219
-#: classes/Settings/Settings.php:604
+#: classes/Settings/Settings.php:610
 msgid "Profile Options"
 msgstr "Options du profil"
 
 #: classes/Settings/Settings.php:251
-#: classes/Settings/Settings.php:688
+#: classes/Settings/Settings.php:694
 msgid "Comment Options"
 msgstr "Options des commentaires"
 
@@ -374,7 +374,7 @@ msgid "Gutenberg Editor"
 msgstr "Éditeur Gutenberg"
 
 #: classes/Settings/Settings.php:283
-#: classes/Settings/Settings.php:750
+#: classes/Settings/Settings.php:756
 msgid "Disable Editor Features"
 msgstr "Désactiver les fonctionnalités de l'éditeur"
 
@@ -389,12 +389,12 @@ msgstr "Options de nettoyage"
 
 #: classes/Settings/Settings.php:350
 #: classes/Settings/Settings.php:357
-#: classes/Settings/Settings.php:862
+#: classes/Settings/Settings.php:868
 msgid "REST API Settings"
 msgstr "Réglages REST API"
 
 #: classes/Settings/Settings.php:365
-#: classes/Settings/Settings.php:894
+#: classes/Settings/Settings.php:907
 msgid "Custom REST API Whitelist"
 msgstr "Liste blanche REST API personnalisée"
 
@@ -414,11 +414,7 @@ msgstr "Personnalisez la zone du pied de page admin WordPress."
 msgid "Left Footer Text"
 msgstr "Texte gauche du pied de page"
 
-#: classes/Settings/Settings.php:532
-msgid "&copy; 2026 My Company. All rights reserved."
-msgstr "&copy; 2026 Mon entreprise. Tous droits réservés."
-
-#: classes/Settings/Settings.php:534
+#: classes/Settings/Settings.php:540
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr "Remplace le texte par défaut « Merci de créer avec WordPress ». HTML autorisé."
 
@@ -426,11 +422,11 @@ msgstr "Remplace le texte par défaut « Merci de créer avec WordPress ». HTML
 msgid "Right Footer Text"
 msgstr "Texte droit du pied de page"
 
-#: classes/Settings/Settings.php:545
+#: classes/Settings/Settings.php:551
 msgid "v1.0.0"
 msgstr "v1.0.0"
 
-#: classes/Settings/Settings.php:547
+#: classes/Settings/Settings.php:553
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr "Remplace le texte de la version WordPress à droite. HTML autorisé."
 
@@ -438,63 +434,59 @@ msgstr "Remplace le texte de la version WordPress à droite. HTML autorisé."
 msgid "Hide Right Footer Text Entirely"
 msgstr "Masquer entièrement le texte droit du pied de page"
 
-#: classes/Settings/Settings.php:592
+#: classes/Settings/Settings.php:598
 msgid "Hide unnecessary fields from the user profile page."
 msgstr "Masquez les champs inutiles de la page de profil utilisateur."
 
-#: classes/Settings/Settings.php:605
+#: classes/Settings/Settings.php:611
 msgid "Hide Profile Fields"
 msgstr "Masquer les champs du profil"
 
-#: classes/Settings/Settings.php:616
+#: classes/Settings/Settings.php:622
 msgid "Remove Contact Methods"
 msgstr "Supprimer les méthodes de contact"
 
-#: classes/Settings/Settings.php:676
+#: classes/Settings/Settings.php:682
 msgid "Configure WordPress comment functionality."
 msgstr "Configurez la fonctionnalité de commentaires WordPress."
 
-#: classes/Settings/Settings.php:738
+#: classes/Settings/Settings.php:744
 msgid "Disable default Gutenberg editor features for all users."
 msgstr "Désactivez les fonctionnalités par défaut de l'éditeur Gutenberg pour tous les utilisateurs."
 
-#: classes/Settings/Settings.php:761
+#: classes/Settings/Settings.php:767
 msgid "Checked features will be turned off when the editor loads."
 msgstr "Les fonctionnalités cochées seront désactivées au chargement de l'éditeur."
 
-#: classes/Settings/Settings.php:791
+#: classes/Settings/Settings.php:797
 msgid "Select which widgets to remove from the WordPress dashboard."
 msgstr "Sélectionnez les widgets à supprimer du tableau de bord WordPress."
 
-#: classes/Settings/Settings.php:882
+#: classes/Settings/Settings.php:895
 msgid "Configure REST API access restrictions for non-logged-in users."
 msgstr "Configurez les restrictions d'accès REST API pour les utilisateurs non connectés."
 
-#: classes/Settings/Settings.php:910
+#: classes/Settings/Settings.php:923
 msgid "Example:"
 msgstr "Exemple :"
 
-#: classes/Settings/Settings.php:916
+#: classes/Settings/Settings.php:929
 msgid "View Default Whitelisted Endpoints"
 msgstr "Voir les points de terminaison par défaut de la liste blanche"
 
-#: classes/Settings/Settings.php:919
+#: classes/Settings/Settings.php:932
 msgid "These endpoints are whitelisted by default and do not need to be added manually:"
 msgstr "Ces points de terminaison sont dans la liste blanche par défaut et n'ont pas besoin d'être ajoutés manuellement."
 
-#: classes/Settings/Settings.php:1019
-msgid "Toggle all"
-msgstr "Tout basculer"
-
-#: classes/Settings/Settings.php:1020
+#: classes/Settings/Settings.php:1033
 msgid "Toggle All"
 msgstr "Tout basculer"
 
-#: classes/Settings/Settings.php:1040
+#: classes/Settings/Settings.php:1053
 msgid "Save Settings"
 msgstr "Enregistrer les réglages"
 
-#: classes/Settings/Settings.php:1041
+#: classes/Settings/Settings.php:1054
 msgid "Buy me a coffee"
 msgstr "Offrez-moi un café"
 
@@ -510,11 +502,11 @@ msgstr "Points de terminaison PayPal"
 msgid "Restrict REST API to logged-in users"
 msgstr "Restreindre la REST API aux utilisateurs connectés"
 
-#: classes/Settings/Settings.php:873
+#: classes/Settings/Settings.php:883
 msgid "Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below."
 msgstr "Bloque les requêtes REST API des visiteurs non connectés, sauf pour les points de terminaison de la liste blanche ci-dessous."
 
-#: classes/Settings/Settings.php:906
+#: classes/Settings/Settings.php:919
 msgid "Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users."
 msgstr "Ajoutez des points de terminaison REST API personnalisés à la liste blanche (séparés par des virgules ou un par ligne). Ils seront accessibles aux utilisateurs non connectés."
 
@@ -526,27 +518,38 @@ msgstr "Désactiver les mots de passe d’application"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Désactive complètement les mots de passe d’application. Les applications et services qui se connectent avec un mot de passe d’application (applications mobiles, intégrations, clients REST API) cesseront de fonctionner."
 
-#: classes/Optimization/Section/Comments.php:64
+#: classes/Optimization/Section/Comments.php:72
 msgid "Also hide Settings > Discussion"
 msgstr "Masquer aussi Réglages > Discussion"
 
-#: classes/Settings/Settings.php:627
+#: classes/Settings/Settings.php:633
 msgid "Disable Features"
 msgstr "Désactiver des fonctionnalités"
 
-#: classes/Optimization/Section/Comments.php:65
+#: classes/Optimization/Section/Comments.php:73
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "S’applique uniquement lorsque les commentaires sont désactivés. Supprime Réglages > Discussion et redirige la page. Les réglages des avatars de cette page ne pourront alors plus être modifiés."
 
-#: classes/Optimization/Section/Comments.php:61
+#: classes/Optimization/Section/Comments.php:69
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Supprime le menu des commentaires, ferme les commentaires sur tous les articles, masque les commentaires existants (y compris dans les thèmes blocs, les flux de commentaires et la REST API) et supprime le support des commentaires de tous les types de publication."
 
-#: classes/Optimization/Section/Comments.php:113
-#: classes/Optimization/Section/Comments.php:140
+#: classes/Optimization/Section/Comments.php:129
+#: classes/Optimization/Section/Comments.php:157
 msgid "Comments are disabled on this site."
 msgstr "Les commentaires sont désactivés sur ce site."
 
 #: classes/Optimization/Section/REST.php:88
 msgid "WooCommerce REST API and Store API (products, cart and checkout blocks, v3)"
 msgstr "WooCommerce REST API et Store API (produits, blocs panier et paiement, v3)"
+
+#: classes/Settings/Settings.php:60
+#: classes/Settings/Settings.php:1054
+msgid "(opens in a new tab)"
+msgstr "(s’ouvre dans un nouvel onglet)"
+
+#. translators: %s: the current year.
+#: classes/Settings/Settings.php:535
+#, php-format
+msgid "&copy; %s My Company. All rights reserved."
+msgstr "&copy; %s Mon entreprise. Tous droits réservés."

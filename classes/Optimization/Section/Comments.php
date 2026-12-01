@@ -30,16 +30,24 @@ class Comments {
 			add_filter( 'comments_array', '__return_empty_array', 10, 2 );
 
 			// Block themes: core/comments only hides itself when comments are closed AND the count
-			// is 0, so report 0. The Latest Comments block queries comments itself.
-			add_filter( 'get_comments_number', '__return_zero', 20 );
+			// is 0, so report 0. Front end only: admin screens such as WooCommerce > Reviews need
+			// the real counts. The Latest Comments block queries comments itself.
+			if ( ! is_admin() ) {
+				add_filter( 'get_comments_number', '__return_zero', 20 );
+			}
 			add_filter( 'render_block_core/latest-comments', '__return_empty_string' );
 
-			// Comment feeds: no links in the head, and no feed output.
+			// Classic Recent Comments widget: hide its output. Unregistering it would make core drop
+			// it from the saved sidebars for good.
+			add_filter( 'widget_display_callback', [ $this, 'hide_recent_comments_widget' ], 10, 2 );
+
+			// Comment feeds: no links in the head, and no feed output. "wp" also runs on sites
+			// that don't use themes, where template_redirect is skipped but feeds are still served.
 			add_filter( 'feed_links_show_comments_feed', '__return_false' );
 			add_filter( 'feed_links_extra_show_post_comments_feed', '__return_false' );
-			add_action( 'template_redirect', [ $this, 'block_comment_feeds' ], 9 );
+			add_action( 'wp', [ $this, 'block_comment_feeds' ] );
 
-			// REST API: logged-out visitors can't list or read comments.
+			// REST API: only users who can edit posts (block editor previews) can read comments.
 			add_filter( 'rest_pre_dispatch', [ $this, 'block_rest_comments' ], 10, 3 );
 
 			// Settings > Discussion also holds the avatar settings, so hiding it is a separate choice.
@@ -96,10 +104,18 @@ class Comments {
 
 		if ( array_key_exists( 'WP_Widget_Recent_Comments', $wp_widget_factory->widgets ) ) {
 			remove_action( 'wp_head', array( $wp_widget_factory->widgets['WP_Widget_Recent_Comments'], 'recent_comments_style' ) );
-
-			// The classic Recent Comments widget would still list existing comments.
-			unregister_widget( 'WP_Widget_Recent_Comments' );
 		}
+	}
+
+	/**
+	 * Hide the classic Recent Comments widget while keeping it in its sidebar.
+	 *
+	 * @param mixed      $instance The widget instance settings (other filters may return false).
+	 * @param \WP_Widget $widget   The widget being displayed.
+	 * @return mixed The instance, or false to skip display.
+	 */
+	public function hide_recent_comments_widget( mixed $instance, \WP_Widget $widget ): mixed {
+		return $widget instanceof \WP_Widget_Recent_Comments ? false : $instance;
 	}
 
 	/**
@@ -118,9 +134,10 @@ class Comments {
 	}
 
 	/**
-	 * Refuse REST API comment requests from logged-out visitors.
+	 * Refuse REST API comment requests from visitors and users who can't edit posts.
 	 *
-	 * Logged-in users keep access, so block editor previews of comment blocks still work.
+	 * Customers and subscribers are blocked too; authors and up keep access, so block editor
+	 * previews of comment blocks still work.
 	 *
 	 * @param mixed            $result  Response to replace the requested version with.
 	 * @param \WP_REST_Server  $server  Server instance.
@@ -128,7 +145,7 @@ class Comments {
 	 * @return mixed
 	 */
 	public function block_rest_comments( mixed $result, \WP_REST_Server $server, \WP_REST_Request $request ): mixed {
-		if ( null !== $result || is_user_logged_in() ) {
+		if ( null !== $result || current_user_can( 'edit_posts' ) ) {
 			return $result;
 		}
 
