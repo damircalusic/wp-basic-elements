@@ -66,14 +66,6 @@ class AdminDashboard {
 				'label'   => esc_html__( 'WooCommerce Status', 'wp-basic-elements' ),
 				'context' => 'normal',
 			],
-			'woocommerce_dashboard_sales'          => [
-				'label'   => esc_html__( 'WooCommerce Sales', 'wp-basic-elements' ),
-				'context' => 'normal',
-			],
-			'woocommerce_dashboard_recent_orders'  => [
-				'label'   => esc_html__( 'WooCommerce Recent Orders', 'wp-basic-elements' ),
-				'context' => 'normal',
-			],
 			// Yoast SEO
 			'wpseo-dashboard-overview'             => [
 				'label'   => esc_html__( 'Yoast SEO Overview', 'wp-basic-elements' ),

@@ -17,13 +17,13 @@ Every option is **off by default**. You choose exactly what to disable, nothing 
 | Section | What you can control |
 |---------|---------------------|
 | **Admin Bar** | WP Logo, New Content, Customize, Updates, Comments, Edit, Site Editor, Search, Yoast SEO |
-| **Dashboard Widgets** | Welcome Panel, At a Glance, Activity, Site Health, Quick Draft, WP Events & News, WooCommerce (5 widgets), Yoast SEO, Easy WP SMTP |
+| **Dashboard Widgets** | Welcome Panel, At a Glance, Activity, Site Health, Quick Draft, WP Events & News, WooCommerce (Setup, Status, Recent Reviews), Yoast SEO, Easy WP SMTP |
 | **Admin Footer** | Left footer text, right footer text, hide version |
-| **User Profile** | Profile fields (7 options) and contact methods (13 options) |
-| **Comments** | Disable the entire comment system with a single toggle |
+| **User Profile** | Profile fields (7 options), contact methods (13 options), and turning off Application Passwords completely |
+| **Comments** | Disable the entire comment system with a single toggle (also in block themes, feeds and the REST API), and optionally hide Settings > Discussion |
 | **Gutenberg Editor** | Welcome Guide, Fullscreen Mode, Focus Mode, Distraction Free, Top Toolbar |
-| **Meta Tags & Head** | Generator tag, oEmbed, shortlinks, WLW manifest, adjacent posts, REST API links, RSS feeds, emojis, pingbacks/trackbacks |
-| **REST API** | Restrict access for non-logged-in users with a configurable whitelist |
+| **Meta Tags & Head** | Generator tag, oEmbed, shortlinks, REST API links, RSS feeds, emojis, pingbacks/trackbacks |
+| **REST API** | Optionally restrict access for non-logged-in users, with a configurable whitelist |
 
 ## Installation
 
@@ -45,14 +45,14 @@ Every option is **off by default**. You choose exactly what to disable, nothing 
 
 ### Requirements
 
-- Node.js (for building assets)
+- Node.js 22.13 or newer (for building assets)
 - Composer (for PHPCS)
 - PHP 8.4+
 
 ### Setup
 
 ```bash
-npm install
+npm ci             # installs the versions locked in package-lock.json
 composer install
 ```
 
@@ -75,12 +75,19 @@ Ships with 10 languages:
 
 English, Swedish, Norwegian, Serbian, Danish, Croatian, German, Polish, Italian, Spanish, French
 
-To generate translation files:
+The text domain is `wp-basic-elements` (the wordpress.org slug), so translations from [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/wp-basic-elements/) load automatically. Bundled files live in `languages/` as `wp-basic-elements-{locale}.po/.mo/.l10n.php`.
+
+To regenerate the POT, update every PO file and compile MO, PHP and JSON files:
 
 ```bash
-wp i18n make-pot . ./languages/wpbe.pot --domain=wpbe --exclude=vendor,node_modules,build
-wp i18n make-mo ./languages
+npm run i18n
 ```
+
+## Releasing
+
+1. Bump the version in `wp-basic-elements.php` (header and `WPBE_VERSION`), `readme.txt` (`Stable tag` and changelog), `package.json` and the POT header.
+2. Push a `release/x.y.z` branch and a `vX.Y.Z` tag.
+3. Publish a GitHub Release for that tag. `.github/workflows/deploy.yml` then builds the assets and deploys to wordpress.org SVN, leaving out everything listed in `.distignore`. It needs the repository secrets `SVN_USERNAME` and `SVN_PASSWORD`.
 
 ## Contributing
 

@@ -3,7 +3,7 @@ Contributors: WebKreativ
 Tags: optimization, cleanup, performance, admin, disable
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=AJABLMWDF4RR8&source=url
 Requires at least: 6.9
-Tested up to: 6.9
+Tested up to: 7.1
 Stable tag: 6.1.0
 Requires PHP: 8.4
 License: GPLv2 or later
@@ -24,7 +24,7 @@ Every option is **off by default**. You choose exactly what to disable, nothing 
 * **User Profile** — Hide profile fields (Rich Editing, Color Scheme, Application Passwords, etc.), remove individual contact methods (Facebook, Instagram, LinkedIn, Twitter/X, and more), or turn off Application Passwords completely
 * **Comments** — Disable the entire comment system with a single toggle, and optionally hide Settings > Discussion
 * **Gutenberg Editor** — Turn off Welcome Guide, Fullscreen Mode, Focus Mode, Distraction Free Mode, and Top Toolbar
-* **Meta Tags & Head Cleanup** — Remove the generator tag, oEmbed links, shortlinks, adjacent post links, REST API links, RSS feeds, emojis, and pingbacks/trackbacks
+* **Meta Tags & Head Cleanup** — Remove the generator tag, oEmbed links, shortlinks, REST API links, RSS feeds, emojis, and pingbacks/trackbacks
 * **REST API** — Optionally restrict access for non-logged-in users, with a configurable whitelist
 
 = Why WP Basic Elements? =
@@ -96,6 +96,17 @@ Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/)
 * Settings page: tabs and Toggle All keep working when browser storage is blocked
 * Settings page: keyboard navigation and screen reader support for the section tabs
 * Settings page: follows the user's admin color scheme, works in Windows High Contrast mode, loads a right-to-left stylesheet for RTL languages, and stacks the navigation on small screens
+* Fixed REST API whitelist entries matching longer routes: entries now match whole path segments ("/wp-json/wp/v2/media" no longer matches "/wp-json/wp/v2/mediafoo"), and pasted URLs from sites in a subdirectory or with a custom REST prefix are converted correctly
+* Fixed "Disable Comments Entirely" still showing existing comments in block themes, the Latest Comments block, the Recent Comments widget, comment feeds and the REST API
+* Fixed the "Pingbacks & Trackbacks" option still accepting incoming trackbacks and sending outgoing pingbacks
+* Fixed "Disable Application Passwords" not covering code that logs users in before WordPress finishes loading
+* Fixed upgrades from 6.0.x: sites that never saved the WPBE settings now also keep the REST API restriction switched on. Only new installs start with it off
+* Removed the Adjacent Posts option (WordPress no longer outputs these links since 5.6) and the WooCommerce Sales and Recent Orders widget options (WooCommerce no longer has these widgets)
+* Removed the redundant /wp-json/wc/store/ and /wp-json/wc/v3/ default whitelist entries; /wp-json/wc/ already covers them
+* Uninstalling on a multisite network now removes the settings from every site
+* Settings page: unique ids for the Save buttons, labels and legends for screen readers, warnings linked to their toggle, a clearer active tab, and better Windows High Contrast support
+* Settings page: arrow keys follow the reading direction in right-to-left languages, and browser shortcuts such as Alt+Left are no longer captured
+* Release builds use locked dependency versions
 * Code quality: stricter input handling in settings sanitizers, wp_parse_url(), type declarations, hooks only added when an option is enabled, and the plugin now loads on init
 
 = 6.0.1 =
@@ -415,7 +426,7 @@ FIX: Plugin URI was wrong
 
 == Upgrade Notice ==
 = 6.1.0 =
-Security fix for the REST API whitelist. The REST API restriction is now an opt-in setting; existing sites keep it switched on. The Windows Live Writer Manifest option was removed (no longer used by WordPress). The text domain is now "wp-basic-elements": rename any custom wpbe-{locale}.mo translation files.
+Security fix for the REST API whitelist. The REST API restriction is now an opt-in setting; existing sites keep it switched on. Options that no longer did anything were removed (Windows Live Writer Manifest, Adjacent Posts, WooCommerce Sales and Recent Orders widgets). The text domain is now "wp-basic-elements": rename any custom wpbe-{locale}.mo translation files.
 
 = 6.0.0 =
 Complete rewrite. All settings have been reset — please visit Settings > WPBE Elements to re-configure your preferences after updating.

@@ -408,6 +408,7 @@ class Settings {
 		$options = (array) get_option( 'wpbe_admin_bar', [] );
 
 		echo '<fieldset>';
+		echo '<legend class="screen-reader-text">' . esc_html__( 'Remove Admin Bar Items', 'wp-basic-elements' ) . '</legend>';
 		foreach ( AdminBar::get_removable_items() as $menu_id => $label ) {
 			$checked = ! empty( $options[ $menu_id ] ) ? 'checked' : '';
 			printf(
@@ -459,6 +460,7 @@ class Settings {
 		$options = (array) get_option( 'wpbe_meta_tags', [] );
 
 		echo '<fieldset>';
+		echo '<legend class="screen-reader-text">' . esc_html__( 'Cleanup Options', 'wp-basic-elements' ) . '</legend>';
 		foreach ( MetaTags::get_options() as $group ) {
 			echo '<strong>' . esc_html( $group['label'] ) . '</strong>';
 			foreach ( $group['options'] as $key => $label ) {
@@ -599,6 +601,7 @@ class Settings {
 		$options = (array) get_option( 'wpbe_admin_user_profile', [] );
 
 		echo '<fieldset>';
+		echo '<legend class="screen-reader-text">' . esc_html__( 'Profile Options', 'wp-basic-elements' ) . '</legend>';
 		echo '<strong>' . esc_html__( 'Hide Profile Fields', 'wp-basic-elements' ) . '</strong>';
 		foreach ( AdminUserProfile::get_removable_profile_fields() as $key => $field ) {
 			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
@@ -623,15 +626,22 @@ class Settings {
 
 		echo '<strong>' . esc_html__( 'Disable Features', 'wp-basic-elements' ) . '</strong>';
 		foreach ( AdminUserProfile::get_disableable_features() as $key => $feature ) {
-			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
+			$checked        = ! empty( $options[ $key ] ) ? 'checked' : '';
+			$description_id = 'wpbe-profile-' . $key . '-description';
+
 			// data-wpbe-no-toggle-all: disruptive options are never switched by "Toggle All".
 			printf(
-				'<label><input type="checkbox" name="wpbe_admin_user_profile[%s]" value="1" data-wpbe-no-toggle-all %s /> %s</label>',
+				'<label><input type="checkbox" name="wpbe_admin_user_profile[%s]" value="1" aria-describedby="%s" data-wpbe-no-toggle-all %s /> %s</label>',
 				esc_attr( $key ),
+				esc_attr( $description_id ),
 				esc_attr( $checked ),
 				esc_html( $feature['label'] )
 			);
-			echo '<p class="description">' . esc_html( $feature['description'] ) . '</p>';
+			printf(
+				'<p class="description" id="%s">%s</p>',
+				esc_attr( $description_id ),
+				esc_html( $feature['description'] )
+			);
 		}
 		echo '</fieldset>';
 	}
@@ -674,27 +684,26 @@ class Settings {
 	public function render_comments_field(): void {
 		$options = (array) get_option( 'wpbe_comments', [] );
 
-		$descriptions = [
-			'disable_comments'         => esc_html__( 'Removes the comments menu, closes comments on all posts, hides existing comments, and removes comment support from all post types.', 'wp-basic-elements' ),
-			'hide_discussion_settings' => esc_html__( 'Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed.', 'wp-basic-elements' ),
-		];
-
 		echo '<fieldset>';
-		foreach ( Comments::get_options() as $key => $label ) {
-			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
+		echo '<legend class="screen-reader-text">' . esc_html__( 'Comment Options', 'wp-basic-elements' ) . '</legend>';
+		foreach ( Comments::get_options() as $key => $option ) {
+			$checked        = ! empty( $options[ $key ] ) ? 'checked' : '';
+			$description_id = 'wpbe-comments-' . $key . '-description';
 
-			// Hiding Discussion also hides the avatar settings, so "Toggle All" never switches it.
+			// Options that hide settings are never switched by "Toggle All".
 			printf(
-				'<label><input type="checkbox" name="wpbe_comments[%s]" value="1" %s %s /> %s</label>',
+				'<label><input type="checkbox" name="wpbe_comments[%s]" value="1" aria-describedby="%s" %s %s /> %s</label>',
 				esc_attr( $key ),
-				'hide_discussion_settings' === $key ? 'data-wpbe-no-toggle-all' : '',
+				esc_attr( $description_id ),
+				empty( $option['skip_toggle_all'] ) ? '' : 'data-wpbe-no-toggle-all',
 				esc_attr( $checked ),
-				esc_html( $label )
+				esc_html( $option['label'] )
 			);
-
-			if ( isset( $descriptions[ $key ] ) ) {
-				echo '<p class="description">' . esc_html( $descriptions[ $key ] ) . '</p>';
-			}
+			printf(
+				'<p class="description" id="%s">%s</p>',
+				esc_attr( $description_id ),
+				esc_html( $option['description'] )
+			);
 		}
 		echo '</fieldset>';
 	}
@@ -738,6 +747,7 @@ class Settings {
 		$options = (array) get_option( 'wpbe_gutenberg', [] );
 
 		echo '<fieldset>';
+		echo '<legend class="screen-reader-text">' . esc_html__( 'Disable Editor Features', 'wp-basic-elements' ) . '</legend>';
 		foreach ( Gutenberg::get_disableable_features() as $key => $label ) {
 			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
 			printf(
@@ -790,6 +800,7 @@ class Settings {
 		$options = (array) get_option( 'wpbe_admin_dashboard', [] );
 
 		echo '<fieldset>';
+		echo '<legend class="screen-reader-text">' . esc_html__( 'Remove Dashboard Widgets', 'wp-basic-elements' ) . '</legend>';
 		foreach ( AdminDashboard::get_removable_widgets() as $widget_id => $widget ) {
 			$checked = ! empty( $options[ $widget_id ] ) ? 'checked' : '';
 			printf(
@@ -848,6 +859,7 @@ class Settings {
 		$options = (array) get_option( 'wpbe_rest_api', [] );
 
 		echo '<fieldset>';
+		echo '<legend class="screen-reader-text">' . esc_html__( 'REST API Settings', 'wp-basic-elements' ) . '</legend>';
 		foreach ( REST::get_options() as $key => $label ) {
 			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
 			printf(
@@ -877,17 +889,20 @@ class Settings {
 	 */
 	public function render_whitelist_field(): void {
 		$value             = get_option( 'wpbe_rest_api_whitelist', '' );
-		$default_whitelist = $this->get_default_whitelist();
+		$default_whitelist = REST::get_default_whitelist();
 		?>
+		<label class="wpbe-field-label" for="wpbe_rest_api_whitelist"><?php esc_html_e( 'Custom REST API Whitelist', 'wp-basic-elements' ); ?></label>
 		<textarea
+			id="wpbe_rest_api_whitelist"
 			name="wpbe_rest_api_whitelist"
 			rows="6"
 			cols="96"
 			class="large-text code"
+			aria-describedby="wpbe_rest_api_whitelist_description"
 			placeholder="<?php echo esc_attr( '/wp-json/custom-endpoint/, /wp-json/another-endpoint/' ); ?>"
-		><?php echo esc_textarea( $value ); ?></textarea>
+		><?php echo esc_textarea( is_string( $value ) ? $value : '' ); ?></textarea>
 
-		<p class="description">
+		<p class="description" id="wpbe_rest_api_whitelist_description">
 			<?php esc_html_e( 'Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users.', 'wp-basic-elements' ); ?>
 		</p>
 
@@ -910,15 +925,6 @@ class Settings {
 			</div>
 		</details>
 		<?php
-	}
-
-	/**
-	 * Get default whitelist for display
-	 *
-	 * @return array
-	 */
-	private function get_default_whitelist(): array {
-		return REST::get_default_whitelist();
 	}
 
 	/**
@@ -1031,7 +1037,7 @@ class Settings {
 									</div>
 
 									<div class="wpbe-submit">
-										<?php submit_button( esc_html__( 'Save Settings', 'wp-basic-elements' ), 'primary', 'submit', false ); ?>
+										<?php submit_button( esc_html__( 'Save Settings', 'wp-basic-elements' ), 'primary', 'submit', false, [ 'id' => 'submit-' . $section['id'] ] ); ?>
 										<a href="<?php echo esc_url( self::DONATE_PAYPAL ); ?>" target="_blank" class="wpbe-donate-link"><?php esc_html_e( 'Buy me a coffee', 'wp-basic-elements' ); ?> &hearts;</a>
 									</div>
 								</div>

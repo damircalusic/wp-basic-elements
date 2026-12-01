@@ -4,6 +4,7 @@ namespace WPBE;
 
 use WPBE\Settings\Settings;
 use WPBE\Optimization\Optimization;
+use WPBE\Optimization\Section\AdminUserProfile;
 
 defined( 'ABSPATH' ) || die();
 
@@ -24,8 +25,14 @@ class WPBE {
 	}
 
 	public function __construct() {
+		// A few hooks must exist before init (they use no translations).
+		AdminUserProfile::register_early_hooks();
+
 		// init is the earliest hook where translations may load (WP 6.7+); priority 0 runs before other init callbacks.
 		add_action( 'init', [ $this, 'classes' ], 0 );
+
+		// New sites in a network where the plugin is network-activated start like a fresh install.
+		add_action( 'wp_initialize_site', [ $this, 'initialize_site' ], 200 );
 	}
 
 	/**
@@ -43,14 +50,77 @@ class WPBE {
 	}
 
 	/**
-	 * One-time upgrade routines.
+	 * Plugin activation.
+	 *
+	 * Activation runs for a new install (and when an existing install is reactivated), but not when
+	 * an active plugin is updated. That difference is what tells new installs and updated sites apart
+	 * in upgrade(). On a network activation every site is prepared.
+	 *
+	 * @param bool $network_wide Whether the plugin is being activated for the whole network.
+	 * @return void
+	 */
+	public static function activate( bool $network_wide = false ): void {
+		if ( $network_wide && is_multisite() ) {
+			foreach ( get_sites(
+				[
+					'fields' => 'ids',
+					'number' => 0,
+				]
+			) as $site_id ) {
+				switch_to_blog( (int) $site_id );
+				self::set_rest_api_default( false );
+				restore_current_blog();
+			}
+
+			return;
+		}
+
+		self::set_rest_api_default( false );
+	}
+
+	/**
+	 * Prepare a new site in a network where the plugin is network-activated.
+	 *
+	 * @param \WP_Site $site New site.
+	 * @return void
+	 */
+	public function initialize_site( \WP_Site $site ): void {
+		if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		if ( ! is_plugin_active_for_network( WPBE_BASENAME ) ) {
+			return;
+		}
+
+		switch_to_blog( (int) $site->blog_id );
+		self::set_rest_api_default( false );
+		restore_current_blog();
+	}
+
+	/**
+	 * One-time upgrade routines, run on every request until done.
 	 *
 	 * 6.1.0: the REST API restriction became an opt-in setting (wpbe_rest_api). Before 6.1.0 it was
-	 * always on, so sites that already have WPBE settings keep it on; new installs start with it off.
+	 * always on. A missing wpbe_rest_api option means activation never ran for 6.1.0+, so this is an
+	 * active site that was updated: keep the restriction on.
 	 *
 	 * @return void
 	 */
 	private function upgrade(): void {
+		self::set_rest_api_default( true );
+	}
+
+	/**
+	 * Create the wpbe_rest_api option once, if it does not exist yet.
+	 *
+	 * Sites that already have WPBE settings always keep the restriction on, since it was always on
+	 * before 6.1.0. Otherwise $restrict decides: true for an updated site, false for a new install.
+	 *
+	 * @param bool $restrict Default for sites without WPBE settings.
+	 * @return void
+	 */
+	private static function set_rest_api_default( bool $restrict ): void {
 		if ( null !== get_option( 'wpbe_rest_api', null ) ) {
 			return;
 		}
@@ -66,14 +136,13 @@ class WPBE {
 			'wpbe_rest_api_whitelist',
 		];
 
-		$is_existing_site = false;
 		foreach ( $existing_options as $option ) {
 			if ( null !== get_option( $option, null ) ) {
-				$is_existing_site = true;
+				$restrict = true;
 				break;
 			}
 		}
 
-		add_option( 'wpbe_rest_api', [ 'restrict' => $is_existing_site ? 1 : 0 ] );
+		add_option( 'wpbe_rest_api', [ 'restrict' => $restrict ? 1 : 0 ] );
 	}
 }

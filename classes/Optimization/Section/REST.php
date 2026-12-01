@@ -84,12 +84,10 @@ class REST {
 	 */
 	public static function get_default_whitelist(): array {
 		return [
-			// WooCommerce Core
-			'/wp-json/wc/'               => esc_html__( 'WooCommerce REST API (cart, checkout, products)', 'wp-basic-elements' ),
+			// WooCommerce Core (/wp-json/wc/ also covers the Store API used by the cart and checkout blocks, and v3)
+			'/wp-json/wc/'               => esc_html__( 'WooCommerce REST API and Store API (products, cart and checkout blocks, v3)', 'wp-basic-elements' ),
 			'/wp-json/wc-analytics/'     => esc_html__( 'WooCommerce Analytics', 'wp-basic-elements' ),
 			'/wp-json/wc-admin/'         => esc_html__( 'WooCommerce Admin', 'wp-basic-elements' ),
-			'/wp-json/wc/store/'         => esc_html__( 'WooCommerce Blocks (cart, checkout blocks)', 'wp-basic-elements' ),
-			'/wp-json/wc/v3/'            => esc_html__( 'WooCommerce REST API v3', 'wp-basic-elements' ),
 			'/wp-json/wc-blocks/'        => esc_html__( 'WooCommerce Blocks API', 'wp-basic-elements' ),
 
 			// PayPal (Payment Plugins for PayPal WooCommerce)
@@ -108,9 +106,10 @@ class REST {
 	/**
 	 * Parse a stored whitelist into clean route prefixes.
 	 *
-	 * Entries are separated by commas or line breaks. Each entry is normalized to start with
-	 * "/wp-json/". Empty entries and entries without a namespace (such as "/" or "/wp-json/")
-	 * are dropped, because they would match every route.
+	 * Entries are separated by commas or line breaks. Each entry is normalized to "/wp-json/{route}".
+	 * A pasted URL or path is cut after the REST prefix, so sites in a subdirectory or with a custom
+	 * prefix (rest_url_prefix) work too. Empty entries and entries without a namespace (such as "/"
+	 * or "/wp-json/") are dropped, because they would match every route.
 	 *
 	 * @since 6.1.0
 	 *
@@ -122,8 +121,9 @@ class REST {
 			return [];
 		}
 
-		$entries  = preg_split( '/[\s,]+/', $whitelist, -1, PREG_SPLIT_NO_EMPTY );
-		$prefixes = [];
+		$entries       = preg_split( '/[\s,]+/', $whitelist, -1, PREG_SPLIT_NO_EMPTY );
+		$rest_prefixes = array_unique( [ '/' . trim( rest_get_url_prefix(), '/' ) . '/', '/wp-json/' ] );
+		$prefixes      = [];
 
 		foreach ( (array) $entries as $entry ) {
 			$path = wp_parse_url( $entry, PHP_URL_PATH );
@@ -132,18 +132,25 @@ class REST {
 				continue;
 			}
 
-			$path = '/' . ltrim( $path, '/' );
+			$path  = '/' . ltrim( $path, '/' );
+			$route = ltrim( $path, '/' );
 
-			if ( ! str_starts_with( $path, '/wp-json/' ) ) {
-				$path = '/wp-json' . $path;
+			// Keep only the part after the REST prefix ("/blog/wp-json/foo/" or "/api/foo/" -> "foo/").
+			foreach ( $rest_prefixes as $rest_prefix ) {
+				$position = strpos( $path . '/', $rest_prefix );
+
+				if ( false !== $position ) {
+					$route = (string) substr( $path, $position + strlen( $rest_prefix ) );
+					break;
+				}
 			}
 
-			// Require at least one namespace character after "/wp-json/".
-			if ( strlen( trim( substr( $path, strlen( '/wp-json/' ) ), '/' ) ) < 1 ) {
+			// Require at least one namespace character.
+			if ( '' === trim( $route, '/' ) ) {
 				continue;
 			}
 
-			$prefixes[] = $path;
+			$prefixes[] = '/wp-json/' . ltrim( $route, '/' );
 		}
 
 		return array_values( array_unique( $prefixes ) );
@@ -167,11 +174,14 @@ class REST {
 			self::parse_whitelist( get_option( 'wpbe_rest_api_whitelist', '' ) )
 		);
 
-		$route = strtolower( $route );
+		$route = strtolower( rtrim( $route, '/' ) );
 
-		// The route must start with a whitelisted prefix.
+		// The route must equal a whitelisted path or continue it with a "/" (a path-segment
+		// boundary): "/wp-json/wp/v2/media" allows ".../media/123" but not ".../mediafoo".
 		foreach ( $patterns as $pattern ) {
-			if ( str_starts_with( $route, strtolower( $pattern ) ) ) {
+			$pattern = strtolower( rtrim( $pattern, '/' ) );
+
+			if ( $route === $pattern || str_starts_with( $route, $pattern . '/' ) ) {
 				return true;
 			}
 		}

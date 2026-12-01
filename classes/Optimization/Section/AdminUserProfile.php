@@ -39,9 +39,21 @@ class AdminUserProfile {
 		if ( $has_contact_methods ) {
 			add_filter( 'user_contactmethods', [ $this, 'modify_user_contactmethods' ], 100, 1 );
 		}
+	}
 
-		// Turns the feature off everywhere: the profile section, the REST API endpoints and
-		// logging in with an application password.
+	/**
+	 * Hooks that must be added when the plugin file loads, before the rest of the plugin boots on init.
+	 *
+	 * Core first checks whether Application Passwords are available while it resolves the current
+	 * user, which happens before init. Adding the filter here turns the feature off everywhere: the
+	 * profile section, the REST API endpoints and logging in with an application password.
+	 * No translations are used here, so it is safe to run this early.
+	 *
+	 * @return void
+	 */
+	public static function register_early_hooks(): void {
+		$options = (array) get_option( 'wpbe_admin_user_profile', [] );
+
 		if ( ! empty( $options['disable_application_passwords'] ) ) {
 			add_filter( 'wp_is_application_passwords_available', '__return_false' );
 		}

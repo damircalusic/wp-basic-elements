@@ -56,5 +56,8 @@ spl_autoload_register(
 	}
 );
 
+// Activation runs on install, but not on updates (core reactivates updated plugins silently).
+register_activation_hook( __FILE__, [ WPBE::class, 'activate' ] );
+
 // Initialize the plugin
 WPBE::instance();

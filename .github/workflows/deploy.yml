@@ -25,16 +25,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
+      # Node 22 LTS, the same major as local development.
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
 
-      # package-lock.json is not tracked, so install from package.json.
+      # Install exactly what package-lock.json records, so the release ships the tested build.
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       # build/ is gitignored; compile it so it ships in the release.
       - name: Build assets
@@ -51,8 +53,10 @@ jobs:
             exit 1
           fi
 
+      # Pinned to the commit of release 2.3.0: this step receives the SVN password, so it must not
+      # follow a branch that can change. To update, look up the new tag's commit and replace both.
       - name: Deploy to WordPress.org
-        uses: 10up/action-wordpress-plugin-deploy@stable
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

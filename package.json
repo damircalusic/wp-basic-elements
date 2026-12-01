@@ -52,13 +52,12 @@
 		}
 	},
 	"devDependencies": {
-		"@wordpress/dom-ready": "*",
-		"@wordpress/scripts": "*",
-		"css-minimizer-webpack-plugin": "*",
-		"eslint": "^9.21.0",
-		"terser-webpack-plugin": "*"
+		"@wordpress/scripts": "^34.0.0",
+		"css-minimizer-webpack-plugin": "^8.0.0",
+		"eslint": "^9.39.5",
+		"terser-webpack-plugin": "^5.6.1"
 	},
 	"dependencies": {
-		"@wordpress/dom-ready": "*"
+		"@wordpress/dom-ready": "^4.52.0"
 	}
 }

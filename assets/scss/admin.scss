@@ -26,7 +26,8 @@ body.wp-admin{
 				font-size: 11px;
 				font-weight: 600;
 				color: $wpbe-theme-color;
-				background: #f0f6fc;
+				background: #f0f6fc; // Fallback for browsers without color-mix().
+				background: color-mix(in srgb, #{$wpbe-theme-color} 10%, #fff);
 				padding: 2px 10px;
 				border-radius: 10px;
 			}
@@ -84,10 +85,21 @@ body.wp-admin{
 			background: #f6f7f7;
 		}
 
+		// Marked by weight and an accent bar on the leading edge, not by color alone.
 		&.is-active {
 			color: #1d2327;
-			background: #f0f0f1;
-			font-weight: 500;
+			background: #fff;
+			font-weight: 600;
+			box-shadow: inset 3px 0 0 $wpbe-theme-color;
+		}
+
+		// High Contrast mode removes the background and box-shadow: outline the active tab.
+		@media (forced-colors: active) {
+
+			&.is-active {
+				outline: 2px solid Highlight;
+				outline-offset: -2px;
+			}
 		}
 	}
 
@@ -254,9 +266,7 @@ body.wp-admin{
 			transition: background 0.2s ease;
 			margin: 0;
 			box-shadow: none;
-			// Transparent instead of none, so the outline shows in Windows High Contrast mode.
-			outline: 2px solid transparent;
-			outline-offset: 2px;
+			outline: none;
 
 			&::before {
 				content: "";
@@ -282,6 +292,10 @@ body.wp-admin{
 
 			&:focus {
 				box-shadow: 0 0 0 2px #fff, 0 0 0 4px $wpbe-theme-color;
+				// Invisible normally; drawn in a system color in Windows High Contrast mode,
+				// where the box-shadow is removed. Only on focus, so only the focused toggle gets it.
+				outline: 2px solid transparent;
+				outline-offset: 2px;
 			}
 
 			// Forced colors (Windows High Contrast) drop backgrounds and shadows:
@@ -295,6 +309,10 @@ body.wp-admin{
 
 				&:checked {
 					background: Highlight;
+
+					&::before {
+						background: HighlightText;
+					}
 				}
 			}
 		}

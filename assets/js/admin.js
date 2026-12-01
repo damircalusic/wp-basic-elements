@@ -67,15 +67,26 @@ domReady( function () {
 
 			// Keyboard support for the vertical tablist.
 			tab.addEventListener( 'keydown', ( event ) => {
+				// Leave browser and OS shortcuts (e.g. Alt+Left = Back) alone.
+				if ( event.altKey || event.ctrlKey || event.metaKey ) {
+					return;
+				}
+
+				// In right-to-left languages the tabs run right to left on small
+				// screens, so Left means "next".
+				const isRtl =
+					window.getComputedStyle( tab ).direction === 'rtl';
+				const forwardKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+				const backwardKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
 				let next = null;
 
 				switch ( event.key ) {
 					case 'ArrowDown':
-					case 'ArrowRight':
+					case forwardKey:
 						next = tabs[ ( index + 1 ) % tabs.length ];
 						break;
 					case 'ArrowUp':
-					case 'ArrowLeft':
+					case backwardKey:
 						next =
 							tabs[ ( index - 1 + tabs.length ) % tabs.length ];
 						break;

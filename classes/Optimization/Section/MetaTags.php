@@ -28,10 +28,6 @@ class MetaTags {
 			remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
 		}
 
-		if ( ! empty( $options['adjacent_posts'] ) ) {
-			remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head' );
-		}
-
 		// REST API Links (grouped — all REST link output)
 		if ( ! empty( $options['rest_links'] ) ) {
 			remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
@@ -70,10 +66,9 @@ class MetaTags {
 			'head_cleanup' => [
 				'label'   => esc_html__( 'Head Cleanup', 'wp-basic-elements' ),
 				'options' => [
-					'wp_generator'   => esc_html__( 'WordPress Generator Tag', 'wp-basic-elements' ),
-					'oembed_links'   => esc_html__( 'oEmbed Discovery Links', 'wp-basic-elements' ),
-					'shortlink'      => esc_html__( 'Shortlink Tag', 'wp-basic-elements' ),
-					'adjacent_posts' => esc_html__( 'Adjacent Posts (prev/next) Links', 'wp-basic-elements' ),
+					'wp_generator' => esc_html__( 'WordPress Generator Tag', 'wp-basic-elements' ),
+					'oembed_links' => esc_html__( 'oEmbed Discovery Links', 'wp-basic-elements' ),
+					'shortlink'    => esc_html__( 'Shortlink Tag', 'wp-basic-elements' ),
 				],
 			],
 			'rest_api'     => [
@@ -154,6 +149,9 @@ class MetaTags {
 	 * @return void
 	 */
 	private function disable_pingbacks(): void {
+		// Incoming trackbacks (wp-trackback.php) and pingbacks only check pings_open(), which reads
+		// each post's ping_status; removing post type support alone does not close them.
+		add_filter( 'pings_open', '__return_false', 20, 2 );
 		add_filter( 'wp_headers', [ $this, 'modify_wp_headers_x_pingback' ] );
 		add_action( 'pre_ping', [ $this, 'modify_pre_ping' ], 10, 3 );
 		// Post types are registered on init; run late so all of them are covered.
@@ -191,7 +189,7 @@ class MetaTags {
 	}
 
 	/**
-	 * Remove self-pings.
+	 * Stop outgoing pingbacks, to this site (self-pings) and to other sites.
 	 *
 	 * @param array $post_links The list of links to be pinged.
 	 * @param array $pung       An array of URLs already pinged for the given post.
@@ -199,11 +197,7 @@ class MetaTags {
 	 * @return void
 	 */
 	public function modify_pre_ping( array &$post_links, mixed &$pung, int $post_ID ): void {
-		foreach ( $post_links as $key => $link ) {
-			if ( 0 === strpos( $link, home_url() ) ) {
-				unset( $post_links[ $key ] );
-			}
-		}
+		$post_links = [];
 	}
 
 	/**
