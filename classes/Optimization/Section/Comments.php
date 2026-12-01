@@ -20,6 +20,19 @@ class Comments {
 		'woocommerce/all-reviews',
 		'woocommerce/reviews-by-product',
 		'woocommerce/reviews-by-category',
+		// Rating blocks that don't check WooCommerce's review setting themselves.
+		'woocommerce/product-rating-stars',
+		'woocommerce/product-rating-counter',
+		'woocommerce/product-average-rating',
+	];
+
+	/**
+	 * Blocks that may surround a comment block without adding content of their own.
+	 */
+	private const WRAPPER_BLOCKS = [
+		'core/heading',
+		'core/group',
+		'core/widget-group',
 	];
 
 	public function __construct() {
@@ -51,6 +64,17 @@ class Comments {
 				add_filter( 'render_block_' . $block_name, '__return_empty_string' );
 			}
 			add_filter( 'render_block_core/group', [ $this, 'hide_comment_block_groups' ], 10, 2 );
+			add_filter( 'render_block_core/widget-group', [ $this, 'hide_comment_block_groups' ], 10, 2 );
+
+			// Widget areas: drop widgets that would only show comments, a heading widget right
+			// before them, and their empty widget wrappers (front end only, never saved).
+			add_filter( 'sidebars_widgets', [ $this, 'hide_comment_widgets' ] );
+
+			// WooCommerce: turn product reviews off on the front end. This hides review ratings in
+			// shop loops, the Product Rating block and the reviews in the product structured data
+			// (search snippets). The WooCommerce settings screen keeps the stored value.
+			add_filter( 'option_woocommerce_enable_reviews', [ $this, 'disable_woocommerce_reviews' ] );
+			add_filter( 'woocommerce_structured_data_product', [ $this, 'remove_structured_data_reviews' ] );
 
 			// Classic Recent Comments widget: hide its output. Unregistering it would make core drop
 			// it from the saved sidebars for good.
@@ -133,39 +157,187 @@ class Comments {
 	 * @return mixed
 	 */
 	public function filter_comments_number( mixed $count ): mixed {
+		return self::is_front_end_request() ? 0 : $count;
+	}
+
+	/**
+	 * Whether the current request renders the public site.
+	 *
+	 * admin-ajax.php counts as admin, but themes also use it on the front end, so an AJAX request
+	 * only counts as admin when it was sent from a wp-admin page.
+	 *
+	 * @return bool
+	 */
+	private static function is_front_end_request(): bool {
+		// WP-CLI and cron don't render pages; they must see the real stored values.
+		if ( wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			return false;
+		}
+
 		if ( ! is_admin() ) {
-			return 0;
+			return true;
 		}
 
 		if ( ! wp_doing_ajax() ) {
-			return $count;
+			return false;
 		}
 
 		$referer = wp_get_raw_referer();
 
-		return is_string( $referer ) && str_starts_with( $referer, admin_url() ) ? $count : 0;
+		return ! ( is_string( $referer ) && str_starts_with( $referer, admin_url() ) );
 	}
 
 	/**
-	 * Remove a group block that only holds a comment block and headings.
+	 * Remove a group or widget group whose only content is comment blocks and headings.
 	 *
 	 * WordPress's default sidebar wraps the Latest Comments block in a group with a "Recent
-	 * Comments" heading; once the block is hidden, the heading would be left on its own.
+	 * Comments" heading, and a Widget Group shows its title; once the comment block is hidden,
+	 * the heading would be left on its own.
 	 *
-	 * @param string $block_content The rendered group.
-	 * @param array  $block         The parsed group block.
+	 * @param string $block_content The rendered block.
+	 * @param array  $block         The parsed block.
 	 * @return string
 	 */
 	public function hide_comment_block_groups( string $block_content, array $block ): string {
-		$inner_names = array_column( $block['innerBlocks'] ?? [], 'blockName' );
+		return 'comments' === self::classify_blocks( $block['innerBlocks'] ?? [] ) ? '' : $block_content;
+	}
 
-		if ( ! array_intersect( $inner_names, self::COMMENT_BLOCKS ) ) {
-			return $block_content;
+	/**
+	 * Classify parsed blocks by what they would show once comment blocks are hidden.
+	 *
+	 * @param array $blocks Parsed blocks.
+	 * @return string "comments" (only comment blocks plus headings and wrappers), "heading"
+	 *                (only headings and wrappers) or "other".
+	 */
+	private static function classify_blocks( array $blocks ): string {
+		$names = self::collect_block_names( $blocks );
+
+		if ( [] === $names || array_diff( $names, self::COMMENT_BLOCKS, self::WRAPPER_BLOCKS ) ) {
+			return 'other';
 		}
 
-		$other_blocks = array_diff( $inner_names, self::COMMENT_BLOCKS, [ 'core/heading', null ] );
+		if ( array_intersect( $names, self::COMMENT_BLOCKS ) ) {
+			return 'comments';
+		}
 
-		return [] === $other_blocks ? '' : $block_content;
+		return in_array( 'core/heading', $names, true ) ? 'heading' : 'other';
+	}
+
+	/**
+	 * Collect the names of all blocks, including nested ones, skipping empty (freeform) entries.
+	 *
+	 * @param array $blocks Parsed blocks.
+	 * @return array<string>
+	 */
+	private static function collect_block_names( array $blocks ): array {
+		$names = [];
+
+		foreach ( $blocks as $block ) {
+			if ( ! empty( $block['blockName'] ) ) {
+				$names[] = $block['blockName'];
+			} elseif ( '' !== trim( (string) ( $block['innerHTML'] ?? '' ) ) ) {
+				// Freeform HTML is content of its own.
+				$names[] = 'core/freeform';
+			}
+
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$names = array_merge( $names, self::collect_block_names( $block['innerBlocks'] ) );
+			}
+		}
+
+		return $names;
+	}
+
+	/**
+	 * Drop comment widgets from widget areas on the front end.
+	 *
+	 * Removes the classic Recent Comments widget, block widgets that only hold comment blocks,
+	 * and a heading-only block widget directly before one of those (a converted legacy widget
+	 * keeps its title as a separate heading widget). Removing them here also removes their
+	 * empty widget wrappers. Only applied when rendering the public site, never in the admin,
+	 * the Customizer save or the REST API, so the saved widget areas are not changed.
+	 *
+	 * @param mixed $sidebars_widgets Widget ids per widget area.
+	 * @return mixed
+	 */
+	public function hide_comment_widgets( mixed $sidebars_widgets ): mixed {
+		if ( ! is_array( $sidebars_widgets ) || ! self::is_front_end_request() || wp_is_serving_rest_request() ) {
+			return $sidebars_widgets;
+		}
+
+		$block_widgets = (array) get_option( 'widget_block', [] );
+
+		foreach ( $sidebars_widgets as $sidebar_id => $widget_ids ) {
+			if ( 'wp_inactive_widgets' === $sidebar_id || ! is_array( $widget_ids ) ) {
+				continue;
+			}
+
+			$widget_ids = array_values( $widget_ids );
+			$types      = array_map(
+				static function ( $widget_id ) use ( $block_widgets ): string {
+					return self::classify_widget( (string) $widget_id, $block_widgets );
+				},
+				$widget_ids
+			);
+
+			$kept = [];
+			foreach ( $widget_ids as $index => $widget_id ) {
+				$is_heading_before_comments = 'heading' === $types[ $index ] && 'comments' === ( $types[ $index + 1 ] ?? '' );
+
+				if ( 'comments' !== $types[ $index ] && ! $is_heading_before_comments ) {
+					$kept[] = $widget_id;
+				}
+			}
+
+			$sidebars_widgets[ $sidebar_id ] = $kept;
+		}
+
+		return $sidebars_widgets;
+	}
+
+	/**
+	 * Classify one widget: "comments", "heading" or "other".
+	 *
+	 * @param string $widget_id     Widget id, such as "recent-comments-2" or "block-5".
+	 * @param array  $block_widgets Saved block widget instances (option widget_block).
+	 * @return string
+	 */
+	private static function classify_widget( string $widget_id, array $block_widgets ): string {
+		if ( str_starts_with( $widget_id, 'recent-comments-' ) ) {
+			return 'comments';
+		}
+
+		if ( ! preg_match( '/^block-(\d+)$/', $widget_id, $matches ) ) {
+			return 'other';
+		}
+
+		$content = $block_widgets[ (int) $matches[1] ]['content'] ?? '';
+
+		return is_string( $content ) && '' !== $content ? self::classify_blocks( parse_blocks( $content ) ) : 'other';
+	}
+
+	/**
+	 * Turn WooCommerce product reviews off on the front end.
+	 *
+	 * @param mixed $value Stored value of woocommerce_enable_reviews ("yes" or "no").
+	 * @return mixed
+	 */
+	public function disable_woocommerce_reviews( mixed $value ): mixed {
+		return self::is_front_end_request() ? 'no' : $value;
+	}
+
+	/**
+	 * Remove reviews and the rating from WooCommerce product structured data.
+	 *
+	 * @param mixed $markup Product structured data.
+	 * @return mixed
+	 */
+	public function remove_structured_data_reviews( mixed $markup ): mixed {
+		if ( is_array( $markup ) ) {
+			unset( $markup['review'], $markup['aggregateRating'] );
+		}
+
+		return $markup;
 	}
 
 	/**

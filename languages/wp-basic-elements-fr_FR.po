@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:84
+#: classes/Optimization/Section/Comments.php:108
 msgid "Disable Comments Entirely"
 msgstr "Désactiver complètement les commentaires"
 
@@ -518,7 +518,7 @@ msgstr "Désactiver les mots de passe d’application"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Désactive complètement les mots de passe d’application. Les applications et services qui se connectent avec un mot de passe d’application (applications mobiles, intégrations, clients REST API) cesseront de fonctionner."
 
-#: classes/Optimization/Section/Comments.php:88
+#: classes/Optimization/Section/Comments.php:112
 msgid "Also hide Settings > Discussion"
 msgstr "Masquer aussi Réglages > Discussion"
 
@@ -526,16 +526,16 @@ msgstr "Masquer aussi Réglages > Discussion"
 msgid "Disable Features"
 msgstr "Désactiver des fonctionnalités"
 
-#: classes/Optimization/Section/Comments.php:89
+#: classes/Optimization/Section/Comments.php:113
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "S’applique uniquement lorsque les commentaires sont désactivés. Supprime Réglages > Discussion et redirige la page. Les réglages des avatars de cette page ne pourront alors plus être modifiés."
 
-#: classes/Optimization/Section/Comments.php:85
+#: classes/Optimization/Section/Comments.php:109
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Supprime le menu des commentaires, ferme les commentaires sur tous les articles, masque les commentaires existants (y compris dans les thèmes blocs, les flux de commentaires et la REST API) et supprime le support des commentaires de tous les types de publication."
 
-#: classes/Optimization/Section/Comments.php:190
-#: classes/Optimization/Section/Comments.php:220
+#: classes/Optimization/Section/Comments.php:362
+#: classes/Optimization/Section/Comments.php:392
 msgid "Comments are disabled on this site."
 msgstr "Les commentaires sont désactivés sur ce site."
 

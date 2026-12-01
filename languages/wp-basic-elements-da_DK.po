@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:84
+#: classes/Optimization/Section/Comments.php:108
 msgid "Disable Comments Entirely"
 msgstr "Deaktiver kommentarer helt"
 
@@ -518,7 +518,7 @@ msgstr "Deaktiver applikationsadgangskoder"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Slår applikationsadgangskoder helt fra. Apps og tjenester, der logger ind med en applikationsadgangskode (mobilapps, integrationer, REST API-klienter), holder op med at virke."
 
-#: classes/Optimization/Section/Comments.php:88
+#: classes/Optimization/Section/Comments.php:112
 msgid "Also hide Settings > Discussion"
 msgstr "Skjul også Indstillinger > Diskussion"
 
@@ -526,16 +526,16 @@ msgstr "Skjul også Indstillinger > Diskussion"
 msgid "Disable Features"
 msgstr "Deaktiver funktioner"
 
-#: classes/Optimization/Section/Comments.php:89
+#: classes/Optimization/Section/Comments.php:113
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "Gælder kun, når kommentarer er deaktiveret. Fjerner Indstillinger > Diskussion og omdirigerer siden. Avatarindstillingerne på siden kan derefter ikke længere ændres."
 
-#: classes/Optimization/Section/Comments.php:85
+#: classes/Optimization/Section/Comments.php:109
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Fjerner kommentarmenuen, lukker kommentarer på alle indlæg, skjuler eksisterende kommentarer (også i blok-temaer, kommentarfeeds og REST API) og fjerner kommentarunderstøttelse fra alle indlægstyper."
 
-#: classes/Optimization/Section/Comments.php:190
-#: classes/Optimization/Section/Comments.php:220
+#: classes/Optimization/Section/Comments.php:362
+#: classes/Optimization/Section/Comments.php:392
 msgid "Comments are disabled on this site."
 msgstr "Kommentarer er deaktiveret på dette websted."
 
