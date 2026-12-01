@@ -15,5 +15,16 @@ composer.lock
 !.claude
 .claude/settings.local.json
 
+# Codex settings and skills
+!AGENTS.md
+!.agents
+!.codex
+.codex/*
+!.codex/rules
+
+# Shared agent memory, specs and plans
+!docs/
+
 # Reports
 munin-reports/
+argus-reports/

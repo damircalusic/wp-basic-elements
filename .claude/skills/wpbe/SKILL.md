@@ -1,0 +1,116 @@
+---
+name: wpbe
+description: Triggers when working with the WP Basic Elements (WPBE) plugin — covers bootstrap, the Section pattern, the Settings page, option names, assets, translations and coding conventions.
+disable-model-invocation: false
+---
+
+# WP Basic Elements Plugin Conventions
+
+## Plugin architecture
+
+One namespace with its own autoloader (no Composer autoload at runtime):
+
+- `WPBE\` → `classes/`
+
+Bootstrap flow: `wp-basic-elements.php` defines constants and registers the autoloader → `WPBE::instance()` (singleton in `classes/WPBE.php`) → on `plugins_loaded` it instantiates `Settings\Settings` and `Optimization\Optimization`. `Optimization` instantiates every section class.
+
+Every PHP file starts with `defined( 'ABSPATH' ) || die();` (`uninstall.php` checks `WP_UNINSTALL_PLUGIN` instead).
+
+## Constants
+
+Defined in `wp-basic-elements.php`:
+
+- `WPBE_VERSION` — plugin version (keep in sync with the plugin header, `readme.txt` Stable tag and `package.json`)
+- `WPBE_WEBSITE` — `home_url()` without scheme and `www.`
+- `WPBE_URL` / `WPBE_PATH` — plugin directory URL/path (trailing slash)
+- `WPBE_BASENAME` — `plugin_basename( __FILE__ )`
+- `WPBE_RELATIVE_PATH` — relative path for translations
+- `WPBE_BUILD_URL` / `WPBE_BUILD_PATH` — `build/` URL/path
+
+## The Section pattern
+
+Each feature lives in `classes/Optimization/Section/`: `AdminBar`, `AdminDashboard`, `AdminFooter`, `AdminUserProfile`, `Comments`, `Gutenberg`, `MetaTags`, `REST`.
+
+1. The constructor reads `(array) get_option( 'wpbe_{name}', [] )` and adds hooks **only** for options that are enabled. Everything is opt-in; nothing changes until the user saves a setting.
+2. A `public static` method returns the available options — the single source of truth used by both the section and `Settings` to render the UI. Names vary by section: `get_options()`, `get_removable_items()`, `get_removable_widgets()`, `get_removable_profile_fields()`, `get_removable_contact_methods()`, `get_disableable_features()`, `get_option_keys()`, `get_default_whitelist()`.
+3. Instance methods perform the actual WordPress modifications.
+
+Options arrays are keyed by option key with `label` (already escaped via `esc_html__()`) and, where needed, `type`:
+
+```php
+public static function get_options(): array {
+    return [
+        'hide_version' => [
+            'label' => esc_html__( 'Hide WordPress Version', 'wpbe' ),
+            'type'  => 'checkbox',
+        ],
+    ];
+}
+```
+
+## Settings page
+
+`classes/Settings/Settings.php` registers everything with the Settings API:
+
+- Page: `add_options_page()` under Settings, slug `wpbe-settings` (`PAGE_SLUG`), capability `manage_options`
+- Option group: `wpbe_settings_group` (`OPTION_GROUP`)
+- `register_settings()` calls one private `register_{section}_settings()` per section, each doing `register_setting()` (type `array`, `sanitize_callback`, default `[]`), `add_settings_section( 'wpbe_{section}_section', … )` and `add_settings_field()`
+- Per section: `sanitize_{section}( mixed $input ): array`, `render_{section}_section()` (description paragraph) and `render_{section}_field()` (inputs named `wpbe_{section}[key]`)
+- Sanitizers return a fresh array built from known keys only; checkboxes become `1`/`0`
+- `render_settings_page()` outputs a sidebar nav + tab panels from `$wp_settings_sections`; `assets/js/admin.js` switches tabs (persisted in localStorage) and handles "Toggle All". Sections without checkboxes are excluded from Toggle All by section id in `render_settings_page()`
+- Plugin row links (Settings, Donate) via `plugin_action_links_{WPBE_BASENAME}`
+
+## Option names
+
+All in `wp_options`, all deleted by `uninstall.php`:
+
+`wpbe_admin_bar`, `wpbe_admin_dashboard`, `wpbe_admin_footer`, `wpbe_admin_user_profile`, `wpbe_comments`, `wpbe_gutenberg`, `wpbe_meta_tags`, `wpbe_rest_api_whitelist`.
+
+Options are public contract: sites in the wild have them saved. Never rename or remove a key without asking the owner (see `docs/memory/owner/feedback_ask_before_uncertain_removals.md`).
+
+## Assets and build
+
+Webpack extends `@wordpress/scripts` (`webpack.config.js`):
+
+- Entries auto-generated from `assets/scss/*.scss` and `assets/js/*.js`; output to `build/css/` and `build/js/`
+- Files prefixed with `_` are partials (not compiled on their own)
+- `build/` is gitignored
+- Admin CSS/JS are enqueued only on the WPBE settings page (`settings_page_wpbe-settings`), versioned from the generated `.asset.php`
+
+## Translations
+
+Text domain `wpbe`, files in `languages/` (`wpbe.pot` plus `.po/.mo/.l10n.php` for da_DK, de_DE, es_ES, fr_FR, hr, it_IT, nb_NO, pl_PL, sr_RS, sv_SE).
+
+- `npm run i18n` — regenerates the POT, updates every `.po`, then compiles `.mo`, `.l10n.php` and `.json`
+- After running it, fill empty `msgstr ""` entries in the `.po` files you were asked to translate, then run `npm run i18n` again to compile
+
+## Coding conventions
+
+- PHPCS: WordPress-Core (`phpcs.xml`) with short arrays, short ternary and non-Yoda conditions allowed; `testVersion` 8.4+
+- PHP 8.4+, WordPress 6.9+
+- Type declarations on parameters and return types
+- All translatable output uses `esc_html__()` / `esc_attr__()` / `esc_html_e()` / `esc_attr_e()` — never bare `__()` or `_e()`
+- All output escaped at the point of render
+- Run `composer phpcs` (or `vendor/bin/phpcs --standard=phpcs.xml <files>`) on changed files; never run `phpcbf` over the whole tree unasked
+
+## Common workflows
+
+### Adding a new section
+
+1. Create `classes/Optimization/Section/NewSection.php`: constructor reads `get_option( 'wpbe_new_section' )` and hooks conditionally; add a static options method
+2. Instantiate it in `classes/Optimization/Optimization.php`
+3. In `classes/Settings/Settings.php`: add `register_new_section_settings()` (and call it from `register_settings()`), `sanitize_new_section()`, `render_new_section_section()`, `render_new_section_field()`
+4. Add `wpbe_new_section` to `uninstall.php`
+5. Add the feature to `readme.txt`
+6. Run `npm run i18n`
+
+### Adding an option to an existing section
+
+1. Add the key to the section's static options method
+2. Hook it in the section constructor behind `! empty( $options['key'] )`
+3. Make sure the sanitizer keeps the new key (sanitizers that build from the static method pick it up automatically; hand-written ones like `sanitize_admin_footer()` do not)
+4. Run `npm run i18n`
+
+### Releasing a version
+
+Bump the version in the plugin header, `WPBE_VERSION`, `readme.txt` (Stable tag + changelog) and `package.json`. Only when the owner asks. Release packages must exclude `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `.codex/`, `.github/`, `vendor/`, `node_modules/` and source-only files.

@@ -1,0 +1,73 @@
+# Codex command rules for WP Basic Elements. They mirror .claude/settings.json so Claude Code and Codex
+# have the same guardrails: Claude "ask" = "prompt" here, Claude "deny" = "forbidden" here.
+# Change both files together. Loaded because this project is trusted; when rules overlap the
+# strictest decision wins, so these override any personal "allow" in ~/.codex/rules/.
+# Check a command: codex execpolicy check --pretty --rules .codex/rules/wpbe.rules -- <command>
+
+# --- The owner approves every push (Claude "ask") ---
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "main feeds wordpress.org releases; the owner approves every push.",
+    match = ["git push origin main", "git push"],
+)
+
+# --- Forbidden (Claude "deny") ---
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease", "--delete", "-d", "--mirror"]],
+    decision = "forbidden",
+    justification = "Never rewrite or delete remote history.",
+    match = ["git push --force origin main", "git push -f"],
+)
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Discards work; ask the owner instead.",
+)
+prefix_rule(
+    pattern = ["git", ["checkout", "restore"], "."],
+    decision = "forbidden",
+    justification = "Discards every uncommitted change in the tree.",
+)
+prefix_rule(
+    pattern = ["git", "clean", ["-f", "-fd", "-fdx", "-df", "-xdf", "-fx"]],
+    decision = "forbidden",
+    justification = "Deletes untracked files, including gitignored tests.",
+)
+prefix_rule(
+    pattern = ["git", "branch", "-D"],
+    decision = "forbidden",
+    justification = "Force-deletes a branch that may hold unmerged work.",
+)
+prefix_rule(
+    pattern = ["rm", ["-rf", "-fr", "-r", "-Rf", "-R", "-rF"]],
+    decision = "forbidden",
+    justification = "Recursive delete; remove files one by one after looking at them.",
+    match = ["rm -rf build", "rm -r docs"],
+    not_match = ["rm build/x.js"],
+)
+prefix_rule(
+    pattern = [["sudo", "doas"]],
+    decision = "forbidden",
+    justification = "No privilege escalation on this machine.",
+)
+prefix_rule(
+    pattern = [["dd", "mkfs", "eval"]],
+    decision = "forbidden",
+    justification = "Disk writes and eval are never needed here.",
+)
+prefix_rule(
+    pattern = [["chmod", "chown"], "-R"],
+    decision = "forbidden",
+    justification = "Recursive permission changes.",
+)
+prefix_rule(
+    pattern = ["npm", "publish"],
+    decision = "forbidden",
+    justification = "Nothing in this repository is published to npm.",
+)
+prefix_rule(
+    pattern = ["composer", "config", "repositories"],
+    decision = "forbidden",
+    justification = "Package sources are changed only by the owner.",
+)
