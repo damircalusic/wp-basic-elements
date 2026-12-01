@@ -156,6 +156,9 @@ class MetaTags {
 		add_filter( 'pings_open', '__return_false', 20, 2 );
 		add_filter( 'wp_headers', [ $this, 'modify_wp_headers_x_pingback' ] );
 		add_action( 'pre_ping', [ $this, 'modify_pre_ping' ], 10, 3 );
+		// Outgoing trackbacks don't go through pre_ping. Not sending them (instead of emptying the
+		// list) keeps each post's queued trackbacks if the option is turned off again.
+		remove_action( 'do_all_pings', 'do_all_trackbacks', 10 );
 		// Post types are registered on init; run late so all of them are covered.
 		add_action( 'init', [ $this, 'remove_trackback_support' ], 999 );
 		add_filter(

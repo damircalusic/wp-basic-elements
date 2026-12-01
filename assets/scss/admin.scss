@@ -117,13 +117,16 @@ body.wp-admin{
 		min-width: 0;
 	}
 
-	// Panels
-	.wpbe-panel {
+	// Panels: once JavaScript runs (core swaps body.no-js for body.js), only the active panel is
+	// shown. Without JavaScript every panel is shown stacked, and the tabs and Toggle All buttons,
+	// which need JavaScript, are hidden.
+	&.js .wpbe-panel:not(.is-active) {
 		display: none;
+	}
 
-		&.is-active {
-			display: block;
-		}
+	&.no-js .wpbe-nav,
+	&.no-js .wpbe-toggle-all {
+		display: none;
 	}
 
 	// Cards
@@ -226,7 +229,8 @@ body.wp-admin{
 				align-items: center;
 				gap: 14px;
 				padding: 12px 16px;
-				margin: 0;
+				// Core's ".form-table td fieldset label" margin is !important; only !important beats it.
+				margin: 0 !important;
 				font-size: 13px;
 				line-height: 20px;
 				color: #1d2327;
@@ -250,7 +254,17 @@ body.wp-admin{
 				padding: 0 16px 0 66px;
 			}
 
-			strong {
+			// Option groups: a nested fieldset per group, its legend shown as a small heading.
+			.wpbe-group {
+				display: flex;
+				flex-direction: column;
+				margin: 0;
+				padding: 0;
+				border: 0;
+				min-width: 0;
+			}
+
+			.wpbe-group-label {
 				display: block;
 				padding: 16px 16px 4px;
 				margin: 0;
@@ -259,11 +273,11 @@ body.wp-admin{
 				text-transform: uppercase;
 				letter-spacing: 0.5px;
 				color: #646970;
+			}
 
-				// First group heading (the screen-reader legend comes before it).
-				&:first-of-type {
-					padding-top: 4px;
-				}
+			// First group heading (the screen-reader legend of the outer fieldset comes before it).
+			.wpbe-group:first-of-type > .wpbe-group-label {
+				padding-top: 4px;
 			}
 		}
 
@@ -273,7 +287,8 @@ body.wp-admin{
 			-webkit-appearance: none;
 			width: 36px;
 			height: 20px;
-			background: #c3c4c7;
+			// 3.3:1 against the white card and the white knob (WCAG 1.4.11 needs 3:1).
+			background: #8c8f94;
 			border: none;
 			border-radius: 10px;
 			position: relative;
@@ -349,7 +364,8 @@ body.wp-admin{
 			width: 100%;
 			max-width: 100%;
 			padding: 10px 12px;
-			border: 1px solid #dcdcde;
+			// 3.3:1 against the card, so the field's edge is visible (WCAG 1.4.11).
+			border: 1px solid #8c8f94;
 			border-radius: 6px;
 			font-size: 13px;
 			line-height: 1.5;
@@ -365,9 +381,14 @@ body.wp-admin{
 				outline: 2px solid transparent;
 			}
 
-			// Same as core forms.css; meets 4.5:1 on the light input background.
+			// About 5:1 on the light grey field background (core's #757575 only reaches 4.5:1 on white).
 			&::placeholder {
-				color: #757575;
+				color: #646970;
+			}
+
+			// Same as core: 16px on small screens, so iOS doesn't zoom in when a field gets focus.
+			@media screen and (max-width: 782px) {
+				font-size: 16px;
 			}
 		}
 
@@ -456,6 +477,15 @@ body.wp-admin{
 			&:hover {
 				color: #d63638;
 			}
+		}
+	}
+
+	// Respect the "reduce motion" system setting: no sliding toggles or fades.
+	@media (prefers-reduced-motion: reduce) {
+
+		.wpbe-settings *,
+		.wpbe-settings *::before {
+			transition: none;
 		}
 	}
 }

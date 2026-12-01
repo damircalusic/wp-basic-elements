@@ -22,7 +22,7 @@ Every option is **off by default**. You choose exactly what to disable, nothing 
 | **User Profile** | Profile fields (7 options), contact methods (13 options), and turning off Application Passwords completely |
 | **Comments** | Disable the entire comment system with a single toggle (also in block themes, feeds and the REST API), and optionally hide Settings > Discussion |
 | **Gutenberg Editor** | Welcome Guide, Fullscreen Mode, Focus Mode, Distraction Free, Top Toolbar |
-| **Meta Tags & Head** | Generator tag, oEmbed, shortlinks, REST API links, RSS feeds, emojis, pingbacks/trackbacks |
+| **Meta Tags & Head** | Generator tag, oEmbed, shortlinks, REST API links, RSS feed links, emojis, pingbacks/trackbacks |
 | **REST API** | Optionally restrict access for non-logged-in users, with a configurable whitelist |
 
 ## Installation

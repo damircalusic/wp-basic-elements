@@ -9,7 +9,7 @@
  */
 const WordPressConfig = require( '@wordpress/scripts/config/webpack.config' );
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
-const { sync: glob } = require( 'fast-glob' ); // eslint-disable-line import/no-extraneous-dependencies
+const { sync: glob } = require( 'fast-glob' );
 const path = require( 'path' );
 
 /**
@@ -59,13 +59,6 @@ module.exports = {
 		'./assets/{scss,js}/**/*.scss',
 		'./assets/{scss,js}/**/*.js',
 	] ),
-	resolve: {
-		...WordPressConfig.resolve,
-		alias: {
-			...WordPressConfig.resolve.alias,
-			Images: path.resolve( __dirname, 'assets/images' ),
-		},
-	},
 	optimization: {
         ...WordPressConfig.optimization,
         minimizer: [

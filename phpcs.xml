@@ -54,6 +54,16 @@
 		</properties>
 	</rule>
 
-	<!-- PHP version check. -->
+	<!-- Every translatable string must use the plugin's text domain. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="wp-basic-elements"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- PHP version check (testVersion only takes effect with PHPCompatibility). -->
+	<rule ref="PHPCompatibilityWP"/>
 	<config name="testVersion" value="8.4-"/>
 </ruleset>

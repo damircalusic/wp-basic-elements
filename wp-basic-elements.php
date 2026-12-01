@@ -19,6 +19,8 @@ namespace WPBE;
 defined( 'ABSPATH' ) || die();
 
 define( 'WPBE_VERSION', '6.1.0' );
+// Not used by the plugin any more; kept so custom code that reads it keeps working.
+define( 'WPBE_WEBSITE', str_ireplace( [ 'http://', 'https://', 'www.' ], '', home_url() ) );
 define( 'WPBE_URL', plugin_dir_url( __FILE__ ) );
 define( 'WPBE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPBE_BASENAME', plugin_basename( __FILE__ ) );

@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T13:00:10+00:00\n"
+"POT-Creation-Date: 2026-12-01T21:35:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-basic-elements\n"
 
 #. Plugin Name of the plugin
 #: wp-basic-elements.php
-#: classes/Settings/Settings.php:997
+#: classes/Settings/Settings.php:1003
 msgid "WP Basic Elements"
 msgstr ""
 
@@ -133,236 +133,224 @@ msgstr ""
 msgid "Hide Right Footer Text Entirely"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:70
+#: classes/Optimization/Section/AdminUserProfile.php:72
 msgid "Disable Application Passwords"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:71
+#: classes/Optimization/Section/AdminUserProfile.php:73
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:84
+#: classes/Optimization/Section/AdminUserProfile.php:86
 msgid "Rich Editing"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:88
+#: classes/Optimization/Section/AdminUserProfile.php:90
 msgid "Syntax Highlighting"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:92
+#: classes/Optimization/Section/AdminUserProfile.php:94
 msgid "Comment Shortcuts"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:96
+#: classes/Optimization/Section/AdminUserProfile.php:98
 msgid "Admin Color Scheme"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:100
+#: classes/Optimization/Section/AdminUserProfile.php:102
 msgid "Show Admin Bar on Front"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:104
+#: classes/Optimization/Section/AdminUserProfile.php:106
 msgid "Application Passwords"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:108
+#: classes/Optimization/Section/AdminUserProfile.php:110
 msgid "Yoast SEO Settings"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:121
+#: classes/Optimization/Section/AdminUserProfile.php:124
 msgid "Facebook"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:122
+#: classes/Optimization/Section/AdminUserProfile.php:125
 msgid "Instagram"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:123
+#: classes/Optimization/Section/AdminUserProfile.php:126
 msgid "LinkedIn"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:124
+#: classes/Optimization/Section/AdminUserProfile.php:127
 msgid "MySpace"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:125
+#: classes/Optimization/Section/AdminUserProfile.php:128
 msgid "Pinterest"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:126
+#: classes/Optimization/Section/AdminUserProfile.php:129
 msgid "SoundCloud"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:127
+#: classes/Optimization/Section/AdminUserProfile.php:130
 msgid "Tumblr"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:128
+#: classes/Optimization/Section/AdminUserProfile.php:131
 msgid "Twitter / X"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:129
+#: classes/Optimization/Section/AdminUserProfile.php:132
 msgid "YouTube"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:130
+#: classes/Optimization/Section/AdminUserProfile.php:133
 msgid "Wikipedia"
 msgstr ""
 
-#: classes/Optimization/Section/AdminUserProfile.php:131
-msgid "AIM"
-msgstr ""
-
-#: classes/Optimization/Section/AdminUserProfile.php:132
-msgid "Yahoo IM"
-msgstr ""
-
-#: classes/Optimization/Section/AdminUserProfile.php:133
-msgid "Jabber / Google Talk"
-msgstr ""
-
-#: classes/Optimization/Section/Comments.php:110
+#: classes/Optimization/Section/Comments.php:138
 msgid "Disable Comments Entirely"
 msgstr ""
 
-#: classes/Optimization/Section/Comments.php:111
+#: classes/Optimization/Section/Comments.php:139
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr ""
 
-#: classes/Optimization/Section/Comments.php:114
+#: classes/Optimization/Section/Comments.php:142
 msgid "Also hide Settings > Discussion"
 msgstr ""
 
-#: classes/Optimization/Section/Comments.php:115
+#: classes/Optimization/Section/Comments.php:143
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr ""
 
-#: classes/Optimization/Section/Comments.php:375
-#: classes/Optimization/Section/Comments.php:405
+#: classes/Optimization/Section/Comments.php:467
+#: classes/Optimization/Section/Comments.php:497
 msgid "Comments are disabled on this site."
 msgstr ""
 
-#: classes/Optimization/Section/Gutenberg.php:30
+#: classes/Optimization/Section/Gutenberg.php:90
 msgid "Welcome Guide"
 msgstr ""
 
-#: classes/Optimization/Section/Gutenberg.php:31
+#: classes/Optimization/Section/Gutenberg.php:91
 msgid "Fullscreen Mode"
 msgstr ""
 
-#: classes/Optimization/Section/Gutenberg.php:32
+#: classes/Optimization/Section/Gutenberg.php:92
 msgid "Focus Mode (Spotlight)"
 msgstr ""
 
-#: classes/Optimization/Section/Gutenberg.php:33
+#: classes/Optimization/Section/Gutenberg.php:93
 msgid "Distraction Free Mode"
 msgstr ""
 
-#: classes/Optimization/Section/Gutenberg.php:34
+#: classes/Optimization/Section/Gutenberg.php:94
 msgid "Top Toolbar"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:67
+#: classes/Optimization/Section/MetaTags.php:69
 msgid "Head Cleanup"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:69
+#: classes/Optimization/Section/MetaTags.php:71
 msgid "WordPress Generator Tag"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:70
+#: classes/Optimization/Section/MetaTags.php:72
 msgid "oEmbed Discovery Links"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:71
+#: classes/Optimization/Section/MetaTags.php:73
 msgid "Shortlink Tag"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:75
+#: classes/Optimization/Section/MetaTags.php:77
 msgid "REST API"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:77
+#: classes/Optimization/Section/MetaTags.php:79
 msgid "REST API Links (head, header, RSD)"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:81
+#: classes/Optimization/Section/MetaTags.php:83
 msgid "Feeds"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:83
+#: classes/Optimization/Section/MetaTags.php:85
 msgid "RSD (Really Simple Discovery) Link"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:84
+#: classes/Optimization/Section/MetaTags.php:86
 msgid "RSS Feed Links"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:88
+#: classes/Optimization/Section/MetaTags.php:90
 msgid "Emojis"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:90
+#: classes/Optimization/Section/MetaTags.php:92
 msgid "Emoji Scripts, Styles and TinyMCE Plugin"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:94
+#: classes/Optimization/Section/MetaTags.php:96
 msgid "Pingbacks & Trackbacks"
 msgstr ""
 
-#: classes/Optimization/Section/MetaTags.php:96
+#: classes/Optimization/Section/MetaTags.php:98
 msgid "Disable Pingbacks, Trackbacks and X-Pingback Header"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:31
+#: classes/Optimization/Section/REST.php:36
 msgid "Restrict REST API to logged-in users"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:63
+#: classes/Optimization/Section/REST.php:101
 msgid "REST API restricted to authenticated users."
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:88
+#: classes/Optimization/Section/REST.php:126
 msgid "WooCommerce REST API and Store API (products, cart and checkout blocks, v3)"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:89
+#: classes/Optimization/Section/REST.php:127
 msgid "WooCommerce Analytics"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:90
+#: classes/Optimization/Section/REST.php:128
 msgid "WooCommerce Admin"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:91
+#: classes/Optimization/Section/REST.php:129
 msgid "WooCommerce Blocks API"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:94
+#: classes/Optimization/Section/REST.php:132
 msgid "PayPal checkout (cart, order, webhooks)"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:95
+#: classes/Optimization/Section/REST.php:133
 msgid "PayPal endpoints"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:98
-msgid "WordPress Media uploads"
+#: classes/Optimization/Section/REST.php:136
+msgid "WordPress Media library (public read access)"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:99
+#: classes/Optimization/Section/REST.php:137
 msgid "WordPress Search"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:100
+#: classes/Optimization/Section/REST.php:138
 msgid "WordPress Post types"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:101
+#: classes/Optimization/Section/REST.php:139
 msgid "WordPress Taxonomies"
 msgstr ""
 
-#: classes/Optimization/Section/REST.php:102
+#: classes/Optimization/Section/REST.php:140
 msgid "oEmbed (embedded content)"
 msgstr ""
 
@@ -375,7 +363,7 @@ msgid "Donate (PayPal)"
 msgstr ""
 
 #: classes/Settings/Settings.php:60
-#: classes/Settings/Settings.php:1054
+#: classes/Settings/Settings.php:1061
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -401,7 +389,7 @@ msgid "Admin Dashboard"
 msgstr ""
 
 #: classes/Settings/Settings.php:155
-#: classes/Settings/Settings.php:809
+#: classes/Settings/Settings.php:815
 msgid "Remove Dashboard Widgets"
 msgstr ""
 
@@ -418,12 +406,12 @@ msgid "Admin User Profile"
 msgstr ""
 
 #: classes/Settings/Settings.php:219
-#: classes/Settings/Settings.php:610
+#: classes/Settings/Settings.php:612
 msgid "Profile Options"
 msgstr ""
 
 #: classes/Settings/Settings.php:251
-#: classes/Settings/Settings.php:694
+#: classes/Settings/Settings.php:700
 msgid "Comment Options"
 msgstr ""
 
@@ -432,7 +420,7 @@ msgid "Gutenberg Editor"
 msgstr ""
 
 #: classes/Settings/Settings.php:283
-#: classes/Settings/Settings.php:756
+#: classes/Settings/Settings.php:762
 msgid "Disable Editor Features"
 msgstr ""
 
@@ -447,12 +435,12 @@ msgstr ""
 
 #: classes/Settings/Settings.php:350
 #: classes/Settings/Settings.php:357
-#: classes/Settings/Settings.php:868
+#: classes/Settings/Settings.php:874
 msgid "REST API Settings"
 msgstr ""
 
 #: classes/Settings/Settings.php:365
-#: classes/Settings/Settings.php:907
+#: classes/Settings/Settings.php:913
 msgid "Custom REST API Whitelist"
 msgstr ""
 
@@ -464,92 +452,92 @@ msgstr ""
 msgid "Remove unnecessary tags and scripts from the site head."
 msgstr ""
 
-#: classes/Settings/Settings.php:511
+#: classes/Settings/Settings.php:513
 msgid "Customize the WordPress admin footer area."
 msgstr ""
 
 #. translators: %s: the current year.
-#: classes/Settings/Settings.php:535
+#: classes/Settings/Settings.php:537
 #, php-format
 msgid "&copy; %s My Company. All rights reserved."
 msgstr ""
 
-#: classes/Settings/Settings.php:540
+#: classes/Settings/Settings.php:542
 msgid "Replaces the default \"Thank you for creating with WordPress\" text. HTML allowed."
 msgstr ""
 
-#: classes/Settings/Settings.php:551
+#: classes/Settings/Settings.php:553
 msgid "v1.0.0"
 msgstr ""
 
-#: classes/Settings/Settings.php:553
+#: classes/Settings/Settings.php:555
 msgid "Replaces the WordPress version text on the right side. HTML allowed."
 msgstr ""
 
-#: classes/Settings/Settings.php:598
+#: classes/Settings/Settings.php:600
 msgid "Hide unnecessary fields from the user profile page."
 msgstr ""
 
-#: classes/Settings/Settings.php:611
+#: classes/Settings/Settings.php:614
 msgid "Hide Profile Fields"
 msgstr ""
 
-#: classes/Settings/Settings.php:622
+#: classes/Settings/Settings.php:626
 msgid "Remove Contact Methods"
 msgstr ""
 
-#: classes/Settings/Settings.php:633
+#: classes/Settings/Settings.php:638
 msgid "Disable Features"
 msgstr ""
 
-#: classes/Settings/Settings.php:682
+#: classes/Settings/Settings.php:688
 msgid "Configure WordPress comment functionality."
 msgstr ""
 
-#: classes/Settings/Settings.php:744
+#: classes/Settings/Settings.php:750
 msgid "Disable default Gutenberg editor features for all users."
 msgstr ""
 
-#: classes/Settings/Settings.php:767
+#: classes/Settings/Settings.php:773
 msgid "Checked features will be turned off when the editor loads."
 msgstr ""
 
-#: classes/Settings/Settings.php:797
+#: classes/Settings/Settings.php:803
 msgid "Select which widgets to remove from the WordPress dashboard."
 msgstr ""
 
-#: classes/Settings/Settings.php:883
+#: classes/Settings/Settings.php:889
 msgid "Blocks REST API requests from visitors who are not logged in, except for the whitelisted endpoints below."
 msgstr ""
 
-#: classes/Settings/Settings.php:895
+#: classes/Settings/Settings.php:901
 msgid "Configure REST API access restrictions for non-logged-in users."
 msgstr ""
 
-#: classes/Settings/Settings.php:919
+#: classes/Settings/Settings.php:925
 msgid "Add custom REST API endpoints to whitelist (comma-separated or one per line). These will be accessible to non-logged-in users."
 msgstr ""
 
-#: classes/Settings/Settings.php:923
+#: classes/Settings/Settings.php:929
 msgid "Example:"
 msgstr ""
 
-#: classes/Settings/Settings.php:929
+#: classes/Settings/Settings.php:935
 msgid "View Default Whitelisted Endpoints"
 msgstr ""
 
-#: classes/Settings/Settings.php:932
+#: classes/Settings/Settings.php:938
 msgid "These endpoints are whitelisted by default and do not need to be added manually:"
 msgstr ""
 
-#: classes/Settings/Settings.php:1033
+#: classes/Settings/Settings.php:1040
 msgid "Toggle All"
 msgstr ""
 
-#: classes/Settings/Settings.php:1053
+#: classes/Settings/Settings.php:1060
 msgid "Save Settings"
 msgstr ""
 
-#: classes/Settings/Settings.php:1054
+#: classes/Settings/Settings.php:1061
 msgid "Buy me a coffee"
 msgstr ""

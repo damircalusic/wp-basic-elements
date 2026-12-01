@@ -462,7 +462,8 @@ class Settings {
 		echo '<fieldset>';
 		echo '<legend class="screen-reader-text">' . esc_html__( 'Cleanup Options', 'wp-basic-elements' ) . '</legend>';
 		foreach ( MetaTags::get_options() as $group ) {
-			echo '<strong>' . esc_html( $group['label'] ) . '</strong>';
+			// Each group is its own fieldset, so screen readers announce the group with its options.
+			echo '<fieldset class="wpbe-group"><legend class="wpbe-group-label">' . esc_html( $group['label'] ) . '</legend>';
 			foreach ( $group['options'] as $key => $label ) {
 				$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
 				printf(
@@ -472,6 +473,7 @@ class Settings {
 					esc_html( $label )
 				);
 			}
+			echo '</fieldset>';
 		}
 		echo '</fieldset>';
 	}
@@ -608,7 +610,8 @@ class Settings {
 
 		echo '<fieldset>';
 		echo '<legend class="screen-reader-text">' . esc_html__( 'Profile Options', 'wp-basic-elements' ) . '</legend>';
-		echo '<strong>' . esc_html__( 'Hide Profile Fields', 'wp-basic-elements' ) . '</strong>';
+		// Each group is its own fieldset, so screen readers announce the group with its options.
+		echo '<fieldset class="wpbe-group"><legend class="wpbe-group-label">' . esc_html__( 'Hide Profile Fields', 'wp-basic-elements' ) . '</legend>';
 		foreach ( AdminUserProfile::get_removable_profile_fields() as $key => $field ) {
 			$checked = ! empty( $options[ $key ] ) ? 'checked' : '';
 			printf(
@@ -618,8 +621,9 @@ class Settings {
 				esc_html( $field['label'] )
 			);
 		}
+		echo '</fieldset>';
 
-		echo '<strong>' . esc_html__( 'Remove Contact Methods', 'wp-basic-elements' ) . '</strong>';
+		echo '<fieldset class="wpbe-group"><legend class="wpbe-group-label">' . esc_html__( 'Remove Contact Methods', 'wp-basic-elements' ) . '</legend>';
 		foreach ( AdminUserProfile::get_removable_contact_methods() as $key => $label ) {
 			$checked = ! empty( $options[ 'contact_' . $key ] ) ? 'checked' : '';
 			printf(
@@ -629,8 +633,9 @@ class Settings {
 				esc_html( $label )
 			);
 		}
+		echo '</fieldset>';
 
-		echo '<strong>' . esc_html__( 'Disable Features', 'wp-basic-elements' ) . '</strong>';
+		echo '<fieldset class="wpbe-group"><legend class="wpbe-group-label">' . esc_html__( 'Disable Features', 'wp-basic-elements' ) . '</legend>';
 		foreach ( AdminUserProfile::get_disableable_features() as $key => $feature ) {
 			$checked        = ! empty( $options[ $key ] ) ? 'checked' : '';
 			$description_id = 'wpbe-profile-' . $key . '-description';
@@ -649,6 +654,7 @@ class Settings {
 				esc_html( $feature['description'] )
 			);
 		}
+		echo '</fieldset>';
 		echo '</fieldset>';
 	}
 
@@ -992,11 +998,12 @@ class Settings {
 
 		global $wp_settings_sections, $wp_settings_fields;
 		?>
-		<div class="wpbe-settings">
+		<div class="wrap wpbe-settings">
 			<div class="wpbe-header">
 				<h1><?php esc_html_e( 'WP Basic Elements', 'wp-basic-elements' ); ?></h1>
 				<span class="wpbe-version"><?php echo esc_html( WPBE_VERSION ); ?></span>
 			</div>
+			<hr class="wp-header-end">
 
 			<form method="post" action="options.php">
 				<?php settings_fields( self::OPTION_GROUP ); ?>
@@ -1058,9 +1065,46 @@ class Settings {
 							<?php endforeach; ?>
 						</div>
 					</div>
+					<?php
+					// Show the remembered tab before the page is painted (admin.js loads in the footer).
+					wp_print_inline_script_tag( self::get_tab_restore_script() );
+					?>
 				<?php endif; ?>
 			</form>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Script that switches to the tab remembered by admin.js, right after the tabs are rendered.
+	 *
+	 * The saved value is only compared with the tabs' data, never used in a selector.
+	 *
+	 * @return string
+	 */
+	private static function get_tab_restore_script(): string {
+		return <<<'JS'
+( function () {
+	var saved;
+	try {
+		saved = window.localStorage.getItem( 'wpbe_active_tab' );
+	} catch ( e ) {
+		return;
+	}
+	var tabs = Array.prototype.slice.call( document.querySelectorAll( '.wpbe-nav-item' ) );
+	if ( ! saved || ! tabs.some( function ( tab ) { return tab.dataset.tab === saved; } ) ) {
+		return;
+	}
+	tabs.forEach( function ( tab ) {
+		var active = tab.dataset.tab === saved;
+		tab.classList.toggle( 'is-active', active );
+		tab.setAttribute( 'aria-selected', active ? 'true' : 'false' );
+		tab.setAttribute( 'tabindex', active ? '0' : '-1' );
+	} );
+	document.querySelectorAll( '.wpbe-panel' ).forEach( function ( panel ) {
+		panel.classList.toggle( 'is-active', panel.dataset.panel === saved );
+	} );
+} )();
+JS;
 	}
 }

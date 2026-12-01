@@ -27,7 +27,11 @@ composer.lock
 package.json
 package-lock.json
 webpack.config.js
+eslint.config.js
 phpcs.xml
+
+# Empty JavaScript stubs webpack writes for the stylesheet entries (build/css/admin.js)
+/build/css/*.js
 .editorconfig
 
 # Local reports and editor files

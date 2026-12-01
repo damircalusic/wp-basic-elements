@@ -18,6 +18,11 @@ class REST {
 		if ( ! empty( $options['restrict'] ) ) {
 			// Add Filters
 			add_filter( 'rest_authentication_errors', [ $this, 'modify_rest_authentication_errors' ] );
+
+			// The check above runs once per request, for the requested route only. Embedded
+			// responses (?_embed) and batch sub-requests are dispatched without it, so each
+			// dispatched route is checked as well.
+			add_filter( 'rest_pre_dispatch', [ $this, 'restrict_dispatched_route' ], 10, 3 );
 		}
 	}
 
@@ -59,7 +64,40 @@ class REST {
 			return $access;
 		}
 
-		// Block access for non-logged-in users
+		return $this->get_restriction_error();
+	}
+
+	/**
+	 * Refuse every dispatched route that isn't whitelisted, for visitors who are not logged in.
+	 *
+	 * Covers what rest_authentication_errors misses: the routes of embedded responses (for
+	 * example /wp/v2/media?_embed=author, which would return users) and batch sub-requests.
+	 * Internal rest_do_request() calls outside a REST request (while rendering a page) are left
+	 * alone.
+	 *
+	 * @param mixed $result  Response to replace the requested version with (null to dispatch).
+	 * @param mixed $server  Server instance.
+	 * @param mixed $request Request used to generate the response.
+	 * @return mixed
+	 */
+	public function restrict_dispatched_route( mixed $result, mixed $server, mixed $request ): mixed {
+		if ( null !== $result || ! $request instanceof \WP_REST_Request || is_user_logged_in() || ! wp_is_serving_rest_request() ) {
+			return $result;
+		}
+
+		if ( $this->is_route_whitelisted( '/wp-json/' . ltrim( $request->get_route(), '/' ) ) ) {
+			return $result;
+		}
+
+		return $this->get_restriction_error();
+	}
+
+	/**
+	 * The error returned to visitors who are not logged in.
+	 *
+	 * @return \WP_Error
+	 */
+	private function get_restriction_error(): \WP_Error {
 		$message = esc_html__( 'REST API restricted to authenticated users.', 'wp-basic-elements' );
 		$message = apply_filters_deprecated( 'disable_wp_rest_api_error', [ $message ], '6.1.0', 'wpbe_rest_api_error' );
 
@@ -95,7 +133,7 @@ class REST {
 			'/wp-json/paypal/'           => esc_html__( 'PayPal endpoints', 'wp-basic-elements' ),
 
 			// WordPress Core
-			'/wp-json/wp/v2/media'       => esc_html__( 'WordPress Media uploads', 'wp-basic-elements' ),
+			'/wp-json/wp/v2/media'       => esc_html__( 'WordPress Media library (public read access)', 'wp-basic-elements' ),
 			'/wp-json/wp/v2/search'      => esc_html__( 'WordPress Search', 'wp-basic-elements' ),
 			'/wp-json/wp/v2/types'       => esc_html__( 'WordPress Post types', 'wp-basic-elements' ),
 			'/wp-json/wp/v2/taxonomies'  => esc_html__( 'WordPress Taxonomies', 'wp-basic-elements' ),
@@ -136,13 +174,22 @@ class REST {
 			$route = ltrim( $path, '/' );
 
 			// Keep only the part after the REST prefix ("/blog/wp-json/foo/" or "/api/foo/" -> "foo/").
+			// Cut at the first prefix in the path, so a stored "/wp-json/myplugin/api/v1/" stays
+			// the same on a site whose custom prefix is "api" (entries are parsed on every save).
+			$cut = null;
 			foreach ( $rest_prefixes as $rest_prefix ) {
 				$position = strpos( $path . '/', $rest_prefix );
 
-				if ( false !== $position ) {
-					$route = (string) substr( $path, $position + strlen( $rest_prefix ) );
-					break;
+				if ( false !== $position && ( null === $cut || $position < $cut['position'] ) ) {
+					$cut = [
+						'position' => $position,
+						'length'   => strlen( $rest_prefix ),
+					];
 				}
+			}
+
+			if ( null !== $cut ) {
+				$route = (string) substr( $path, $cut['position'] + $cut['length'] );
 			}
 
 			// Require at least one namespace character.

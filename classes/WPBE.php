@@ -9,6 +9,11 @@ use WPBE\Optimization\Section\AdminUserProfile;
 defined( 'ABSPATH' ) || die();
 
 class WPBE {
+	/**
+	 * Network option set when the plugin is network-activated (6.1.0+).
+	 */
+	public const NETWORK_ACTIVATED_OPTION = 'wpbe_network_activated';
+
 	private static ?WPBE $instance = null;
 
 	/**
@@ -41,7 +46,12 @@ class WPBE {
 	 * @return void
 	 */
 	public function classes(): void {
-		load_plugin_textdomain( 'wp-basic-elements', false, WPBE_RELATIVE_PATH . '/languages' );
+		// load_plugin_textdomain() only looks in the plugins folder.
+		if ( self::is_must_use_plugin() ) {
+			load_muplugin_textdomain( 'wp-basic-elements', WPBE_RELATIVE_PATH . '/languages' );
+		} else {
+			load_plugin_textdomain( 'wp-basic-elements', false, WPBE_RELATIVE_PATH . '/languages' );
+		}
 
 		$this->upgrade();
 
@@ -54,21 +64,31 @@ class WPBE {
 	 *
 	 * Activation runs for a new install (and when an existing install is reactivated), but not when
 	 * an active plugin is updated. That difference is what tells new installs and updated sites apart
-	 * in upgrade(). On a network activation every site is prepared.
+	 * in upgrade(). On a network activation every site of this network is prepared; a site that
+	 * already used the plugin on its own (activated per site before) is treated as updated. A large
+	 * network is not looped over in one request: a network flag lets upgrade() give each site the
+	 * same default on its first request.
 	 *
 	 * @param bool $network_wide Whether the plugin is being activated for the whole network.
 	 * @return void
 	 */
 	public static function activate( bool $network_wide = false ): void {
 		if ( $network_wide && is_multisite() ) {
+			update_site_option( self::NETWORK_ACTIVATED_OPTION, 1 );
+
+			if ( wp_is_large_network() ) {
+				return;
+			}
+
 			foreach ( get_sites(
 				[
-					'fields' => 'ids',
-					'number' => 0,
+					'fields'     => 'ids',
+					'number'     => 0,
+					'network_id' => get_current_network_id(),
 				]
 			) as $site_id ) {
 				switch_to_blog( (int) $site_id );
-				self::set_rest_api_default( false );
+				self::set_rest_api_default( self::is_active_on_site() );
 				restore_current_blog();
 			}
 
@@ -76,6 +96,15 @@ class WPBE {
 		}
 
 		self::set_rest_api_default( false );
+	}
+
+	/**
+	 * Whether the plugin is activated on the current site itself (not only network-wide).
+	 *
+	 * @return bool
+	 */
+	private static function is_active_on_site(): bool {
+		return in_array( WPBE_BASENAME, (array) get_option( 'active_plugins', [] ), true );
 	}
 
 	/**
@@ -110,8 +139,20 @@ class WPBE {
 	 * @return void
 	 */
 	private function upgrade(): void {
+		if ( null !== get_option( 'wpbe_rest_api', null ) ) {
+			return;
+		}
+
 		// Must-use plugins are never activated, so for them a missing option means a new install.
-		self::set_rest_api_default( ! self::is_must_use_plugin() );
+		$restrict = ! self::is_must_use_plugin();
+
+		// A site that activate() skipped on a large network: like a new install, unless the site
+		// already used the plugin on its own.
+		if ( $restrict && is_multisite() && get_site_option( self::NETWORK_ACTIVATED_OPTION ) && ! self::is_active_on_site() ) {
+			$restrict = false;
+		}
+
+		self::set_rest_api_default( $restrict );
 	}
 
 	/**

@@ -93,6 +93,7 @@ class Comments {
 			add_filter( 'woocommerce_product_get_rating_html', [ $this, 'hide_rating_html' ] );
 			add_filter( 'woocommerce_structured_data_product', [ $this, 'remove_structured_data_reviews' ] );
 			add_filter( 'woocommerce_catalog_orderby', [ $this, 'remove_rating_sorting' ] );
+			add_filter( 'woocommerce_catalog_orderedby', [ $this, 'remove_rating_sorting' ] );
 			add_filter( 'woocommerce_default_catalog_orderby', [ $this, 'replace_rating_default_sorting' ] );
 			add_filter( 'woocommerce_get_catalog_ordering_args', [ $this, 'replace_rating_sorting_args' ], 10, 2 );
 			add_action( 'woocommerce_admin_process_product_object', [ $this, 'keep_reviews_allowed' ] );
@@ -111,6 +112,13 @@ class Comments {
 			// REST API: only users who can edit posts (block editor previews) can read comments,
 			// including product reviews from the WooCommerce Store API.
 			add_filter( 'rest_pre_dispatch', [ $this, 'block_rest_comments' ], 10, 3 );
+
+			// Store API: ratings and review counts of products, used by blocks rendered in the
+			// browser (such as the All Products block). Responses only, nothing is saved.
+			add_filter( 'rest_post_dispatch', [ $this, 'hide_store_api_ratings' ], 10, 3 );
+
+			// Toolbar: the Comments item links to the comments screen, which is redirected.
+			add_action( 'admin_bar_menu', [ $this, 'remove_admin_bar_comments' ], 999 );
 
 			// Settings > Discussion also holds the avatar settings, so hiding it is a separate choice.
 			if ( ! empty( $options['hide_discussion_settings'] ) ) {
@@ -216,12 +224,16 @@ class Comments {
 	 * Comments" heading, and a Widget Group shows its title; once the comment block is hidden,
 	 * the heading would be left on its own.
 	 *
-	 * @param string $block_content The rendered block.
-	 * @param array  $block         The parsed block.
-	 * @return string
+	 * @param mixed $block_content The rendered block (other filters may pass other values).
+	 * @param mixed $block         The parsed block.
+	 * @return mixed
 	 */
-	public function hide_comment_block_groups( string $block_content, array $block ): string {
-		return 'comments' === self::classify_blocks( $block['innerBlocks'] ?? [] ) ? '' : $block_content;
+	public function hide_comment_block_groups( mixed $block_content, mixed $block ): mixed {
+		if ( ! is_string( $block_content ) || ! is_array( $block ) || ! is_array( $block['innerBlocks'] ?? null ) ) {
+			return $block_content;
+		}
+
+		return 'comments' === self::classify_blocks( $block['innerBlocks'] ) ? '' : $block_content;
 	}
 
 	/**
@@ -375,7 +387,8 @@ class Comments {
 	}
 
 	/**
-	 * Remove "Sort by average rating" from the shop's sorting dropdown on the front end.
+	 * Remove "Sort by average rating" from the shop's sorting dropdown, and "Sorted by average
+	 * rating" from the result count read by screen readers, on the front end.
 	 *
 	 * @param mixed $options Sorting options.
 	 * @return mixed
@@ -411,6 +424,12 @@ class Comments {
 	 */
 	public function replace_rating_sorting_args( mixed $args, mixed $orderby = '' ): mixed {
 		if ( 'rating' !== $orderby || ! self::is_front_end_request() || ! function_exists( 'WC' ) || ! WC()->query instanceof \WC_Query ) {
+			return $args;
+		}
+
+		// The WooCommerce REST API (store management, apps and integrations) keeps sorting by
+		// rating; only the Store API serves the shop's visitors.
+		if ( wp_is_serving_rest_request() && ! ( is_callable( [ WC(), 'is_store_api_request' ] ) && WC()->is_store_api_request() ) ) {
 			return $args;
 		}
 
@@ -484,6 +503,79 @@ class Comments {
 	}
 
 	/**
+	 * Report no ratings in WooCommerce Store API product responses.
+	 *
+	 * Covers /products, /products/{id} and /products/collection-data (rating counts), in the
+	 * wc/store, wc/store/v1 and wc/private namespaces.
+	 *
+	 * @param mixed $response Response.
+	 * @param mixed $server   Server instance.
+	 * @param mixed $request  Request.
+	 * @return mixed
+	 */
+	public function hide_store_api_ratings( mixed $response, mixed $server, mixed $request ): mixed {
+		if ( ! $response instanceof \WP_REST_Response || ! $request instanceof \WP_REST_Request ) {
+			return $response;
+		}
+
+		if ( ! preg_match( '#^/wc/(store(/v1)?|private)/products(/|$)#', strtolower( $request->get_route() ) ) ) {
+			return $response;
+		}
+
+		$data = $response->get_data();
+
+		if ( ! is_array( $data ) ) {
+			return $response;
+		}
+
+		if ( array_is_list( $data ) ) {
+			$data = array_map( [ self::class, 'remove_product_rating' ], $data );
+		} else {
+			$data = self::remove_product_rating( $data );
+		}
+
+		$response->set_data( $data );
+
+		return $response;
+	}
+
+	/**
+	 * Clear the rating fields of one Store API product (or of the collection data).
+	 *
+	 * @param mixed $item Product data.
+	 * @return mixed
+	 */
+	private static function remove_product_rating( mixed $item ): mixed {
+		if ( ! is_array( $item ) ) {
+			return $item;
+		}
+
+		if ( array_key_exists( 'average_rating', $item ) ) {
+			$item['average_rating'] = '0';
+		}
+
+		if ( array_key_exists( 'review_count', $item ) ) {
+			$item['review_count'] = 0;
+		}
+
+		if ( array_key_exists( 'rating_counts', $item ) ) {
+			$item['rating_counts'] = [];
+		}
+
+		return $item;
+	}
+
+	/**
+	 * Remove the Comments item from the toolbar.
+	 *
+	 * @param \WP_Admin_Bar $wp_admin_bar Toolbar.
+	 * @return void
+	 */
+	public function remove_admin_bar_comments( \WP_Admin_Bar $wp_admin_bar ): void {
+		$wp_admin_bar->remove_node( 'comments' );
+	}
+
+	/**
 	 * Redirect users in admin trying to access the comment screens.
 	 *
 	 * @return void
@@ -514,6 +606,9 @@ class Comments {
 			if ( post_type_supports( $post_type, 'comments' ) ) {
 				remove_post_type_support( $post_type, 'comments' );
 				DiscussionStatus::keep( $post_type, 'comment_status' );
+				// The Discussion box holds the pings checkbox too, also for types without
+				// trackback support (pages, media).
+				DiscussionStatus::keep( $post_type, 'ping_status' );
 			}
 
 			if ( post_type_supports( $post_type, 'trackbacks' ) ) {

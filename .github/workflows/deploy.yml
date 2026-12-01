@@ -22,6 +22,8 @@ concurrency:
 jobs:
   deploy:
     name: Build and deploy
+    # A pre-release (beta, RC) is never deployed: wordpress.org would serve it as the stable version.
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -42,16 +44,21 @@ jobs:
       - name: Build assets
         run: npm run build
 
-      - name: Check version matches readme.txt
+      - name: Check every version number matches the release tag
         run: |
           tag="${GITHUB_REF_NAME#v}"
           stable="$(grep -m1 '^Stable tag:' readme.txt | sed 's/^Stable tag:[[:space:]]*//' | tr -d '\r')"
           header="$(grep -m1 '^ \* Version:' wp-basic-elements.php | sed 's/^ \* Version:[[:space:]]*//' | tr -d '\r')"
-          echo "tag=$tag stable=$stable header=$header"
-          if [ "$tag" != "$stable" ] || [ "$tag" != "$header" ]; then
-            echo "::error::Release tag ($tag), readme Stable tag ($stable) and plugin Version ($header) must match."
-            exit 1
-          fi
+          constant="$(grep -m1 "define( 'WPBE_VERSION'" wp-basic-elements.php | sed "s/.*'WPBE_VERSION', '\([^']*\)'.*/\1/" | tr -d '\r')"
+          package="$(node -p "require('./package.json').version")"
+          pot="$(grep -m1 -o 'Project-Id-Version: [^\\"]*' languages/wp-basic-elements.pot | awk '{print $NF}')"
+          echo "tag=$tag stable=$stable header=$header constant=$constant package=$package pot=$pot"
+          for version in "$stable" "$header" "$constant" "$package" "$pot"; do
+            if [ "$version" != "$tag" ]; then
+              echo "::error::Release tag ($tag) must match readme Stable tag ($stable), plugin Version ($header), WPBE_VERSION ($constant), package.json ($package) and the POT ($pot)."
+              exit 1
+            fi
+          done
 
       # Pinned to the commit of release 2.3.0: this step receives the SVN password, so it must not
       # follow a branch that can change. To update, look up the new tag's commit and replace both.

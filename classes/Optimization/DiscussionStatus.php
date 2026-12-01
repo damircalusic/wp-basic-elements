@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || die();
  * Without support, the edit screen, Quick Edit and WooCommerce's "Enable reviews" don't show the
  * checkboxes, and WordPress saves a missing checkbox as "closed" (_wp_translate_postdata() and
  * wp_ajax_inline_save()). Every post edited while the option is on would then stay closed after
- * the option is turned off again. Only those two form saves are covered; REST, WP-CLI and other
+ * the option is turned off again. Only those form saves are covered; REST, WP-CLI and other
  * admin-ajax updates (such as WooCommerce's product importer) that set a status on purpose still
  * go through.
  *
@@ -22,9 +22,10 @@ defined( 'ABSPATH' ) || die();
 class DiscussionStatus {
 	/**
 	 * Form saves that drop the checkboxes: the edit screen (post.php, also the block editor's
-	 * meta box submit and Media > Edit) and Quick Edit (admin-ajax.php).
+	 * meta box submit and Media > Edit), Quick Edit (admin-ajax.php) and the classic editor's
+	 * autosave of drafts (heartbeat, through wp_autosave() and edit_post()).
 	 */
-	private const FORM_ACTIONS = [ 'editpost', 'inline-save' ];
+	private const FORM_ACTIONS = [ 'editpost', 'inline-save', 'heartbeat' ];
 
 	/**
 	 * Fields to keep, per post type.
@@ -77,6 +78,19 @@ class DiscussionStatus {
 		$action = isset( $_POST['action'] ) && is_string( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '';
 
 		if ( ! is_admin() || ! in_array( $action, self::FORM_ACTIONS, true ) || empty( $postarr['ID'] ) || empty( self::$kept[ $post_type ] ) ) {
+			return $data;
+		}
+
+		// A heartbeat request only saves a post through the autosave.
+		if ( 'heartbeat' === $action && ! ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
+			return $data;
+		}
+
+		// The classic Discussion box was on screen (it adds advanced_view), so its checkboxes were
+		// sent and their state is what the user chose. This happens when only trackback support
+		// is removed: the post type still supports comments, and the box shows both checkboxes.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( 'editpost' === $action && isset( $_POST['advanced_view'] ) ) {
 			return $data;
 		}
 

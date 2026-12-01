@@ -3,21 +3,10 @@ import domReady from '@wordpress/dom-ready';
 const storageKey = 'wpbe_active_tab';
 
 /**
- * Read the saved tab. Browser storage can be blocked (privacy modes, disabled site data),
- * so every access is wrapped and the page still works without it.
- *
- * @return {string|null} Saved tab id.
- */
-const getSavedTab = () => {
-	try {
-		return window.localStorage.getItem( storageKey );
-	} catch {
-		return null;
-	}
-};
-
-/**
- * Save the active tab.
+ * Save the active tab. Browser storage can be blocked (privacy modes, disabled site data),
+ * so every access is wrapped and the page still works without it. The saved tab is restored
+ * by an inline script right after the tabs (Settings::get_tab_restore_script()), before the
+ * page is painted.
  *
  * @param {string} tabId Tab id.
  */
@@ -104,16 +93,6 @@ domReady( function () {
 				}
 			} );
 		} );
-
-		// Restore saved tab (compared as data, never used in a selector).
-		const savedTab = getSavedTab();
-		const savedTabButton = tabs.find(
-			( tab ) => tab.dataset.tab === savedTab
-		);
-
-		if ( savedTabButton ) {
-			activate( savedTabButton );
-		}
 	}
 
 	// Toggle all checkboxes in a section

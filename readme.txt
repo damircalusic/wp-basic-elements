@@ -20,11 +20,11 @@ Every option is **off by default**. You choose exactly what to disable, nothing 
 
 * **Admin Bar** — Remove individual items like the WP logo, New Content, Customize, Updates, Comments, Search, and more
 * **Dashboard Widgets** — Hide Welcome Panel, At a Glance, Activity, Site Health, Quick Draft, WP Events & News, WooCommerce and Yoast widgets
-* **Admin Footer** — Replace or hide the left and right footer text
+* **Admin Footer** — Replace the left footer text, and replace or hide the right footer text
 * **User Profile** — Hide profile fields (Rich Editing, Color Scheme, Application Passwords, etc.), remove individual contact methods (Facebook, Instagram, LinkedIn, Twitter/X, and more), or turn off Application Passwords completely
 * **Comments** — Disable the entire comment system with a single toggle, and optionally hide Settings > Discussion
 * **Gutenberg Editor** — Turn off Welcome Guide, Fullscreen Mode, Focus Mode, Distraction Free Mode, and Top Toolbar
-* **Meta Tags & Head Cleanup** — Remove the generator tag, oEmbed links, shortlinks, REST API links, RSS feeds, emojis, and pingbacks/trackbacks
+* **Meta Tags & Head Cleanup** — Remove the generator tag, oEmbed links, shortlinks, REST API links, RSS feed links, emojis, and pingbacks/trackbacks
 * **REST API** — Optionally restrict access for non-logged-in users, with a configurable whitelist
 
 = Why WP Basic Elements? =
@@ -69,15 +69,13 @@ Yes. WooCommerce REST API endpoints and dashboard widgets are handled separately
 = How do I report a bug or request a feature? =
 Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/) on wordpress.org.
 
-== Screenshots ==
-1. Settings page — sidebar navigation with toggle switches
-2. Meta Tags & Head Cleanup — granular control over what loads in the head
-3. Admin Bar — choose which items to remove
-
 == Changelog ==
 = 6.1.0 =
 * Security: a trailing or double comma in the REST API whitelist created an empty entry that opened every REST route to logged-out visitors. Empty and too-broad entries are now removed when saving and ignored when checking
 * Security: whitelisted REST endpoints now have to match the start of the route (case-insensitive) instead of appearing anywhere in it
+* Security: with the REST API restriction on, logged-out visitors could still reach routes that are not whitelisted through embedded responses (?_embed, for example user details through the Media endpoint) and batch requests. Every route that is dispatched is now checked
+* Fixed REST API whitelist entries being changed or dropped on every save on sites with a custom REST prefix
+* The default whitelist entry for /wp-json/wp/v2/media is now described as public read access to the media library (it never allowed uploads)
 * REST API restriction is now an opt-in setting ("Restrict REST API to logged-in users"). Sites that already used WP Basic Elements keep it switched on after updating; new installs start with it off
 * REST API whitelist entries can be separated by commas or line breaks, and are normalized to /wp-json/... paths
 * Added the wpbe_rest_api_error filter; the old disable_wp_rest_api_error filter still works but is deprecated
@@ -88,6 +86,7 @@ Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/)
 * "Toggle All" never switches the two options above, because they can lock out apps or hide settings
 * Text domain changed from "wpbe" to "wp-basic-elements" so translations from translate.wordpress.org are loaded. Custom translation files named wpbe-{locale}.mo (for example made with Loco Translate) must be renamed to wp-basic-elements-{locale}.mo
 * Fixed Focus Mode, Distraction Free Mode and Top Toolbar options in Gutenberg having no effect since WordPress 6.5
+* The Gutenberg options no longer overwrite each user's own editor preferences: they apply while the option is on, without saving anything, so turning an option off brings back every user's own choice. They apply as the editor opens (no more flash of the Welcome Guide or fullscreen mode), and Welcome Guide and Top Toolbar now also cover the site editor, the widgets editor and the Customizer
 * Fixed the bundled translations not being loaded
 * Fixed emoji removal in the admin, and removed emojis from oEmbed embeds as well
 * Fixed trackback support removal missing post types registered late on init
@@ -99,7 +98,16 @@ Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/)
 * Fixed REST API whitelist entries matching longer routes: entries now match whole path segments ("/wp-json/wp/v2/media" no longer matches "/wp-json/wp/v2/mediafoo"), and pasted URLs from sites in a subdirectory or with a custom REST prefix are converted correctly
 * Fixed "Disable Comments Entirely" still showing existing comments in block themes (also on pages loaded through admin-ajax), the Latest Comments block (including the "Recent Comments" heading of WordPress's default sidebar), the Recent Comments widget (hidden, but kept in its sidebar), comment feeds, the REST API, and WooCommerce product reviews (the All Reviews, Reviews by Product and Reviews by Category blocks, the Store API, review ratings in shop pages and rating blocks, the Recent Product Reviews and Filter Products by Rating widgets and blocks, "Sort by average rating" (shops that sort by rating by default use the default sorting instead), and the reviews in product structured data for search engines). Widget areas no longer keep an empty "Recent Comments" title or widget box behind. Only users who can edit posts can still read comments through the REST API. Comment counts in admin screens such as WooCommerce > Reviews are unaffected
 * Fixed "Disable Comments Entirely" and "Pingbacks & Trackbacks" closing comments, pingbacks and WooCommerce product reviews on every post, media item or product saved on its edit screen or with Quick Edit while they were on. Each post now keeps its own setting, so turning the option off again restores it
-* Fixed hidden User Profile fields being reset on every profile save (front-end toolbar, color scheme, rich editing, syntax highlighting, comment shortcuts, and Yoast SEO's author settings). The fields are now hidden instead of removed from the form
+* Fixed hidden User Profile fields being reset on every profile save (front-end toolbar, color scheme, rich editing, syntax highlighting, comment shortcuts, and Yoast SEO's author settings). The fields are now hidden with CSS instead of removed from the form, so they no longer flash on screen either
+* "Yoast SEO Settings" in User Profile no longer also hides Yoast's admin notices on the profile screen
+* Removed contact methods are now also left out of Yoast SEO's author schema (sameAs). The stored values are kept
+* Removed the AIM, Yahoo IM and Jabber contact method options; WordPress no longer has these fields since 3.6
+* Fixed a possible fatal error on user saves when another plugin passes an unexpected value to the contact methods filter
+* "Disable Comments Entirely" now also keeps each post's settings when a draft is autosaved in the classic editor, keeps the pingback setting of pages and media, hides ratings in WooCommerce blocks that load products in the browser (such as All Products), no longer says "Sorted by average rating" to screen readers, removes the Comments item from the toolbar, and leaves rating sorting in the WooCommerce REST API alone
+* "Pingbacks & Trackbacks" now also stops outgoing trackbacks, and the classic editor's "Allow trackbacks and pingbacks" checkbox is saved again when only this option is on
+* Fixed the network activation on multisite: it now only prepares the sites of its own network, keeps the REST API restriction on sites that already used the plugin, and no longer loops over every site at once on large networks
+* Fixed the bundled translations not loading when the plugin is installed as a must-use plugin
+* Uninstalling now also removes the settings of 5.x versions (wpbe_settings)
 * "Hide Right Footer Text Entirely" now also hides a custom right footer text
 * Fixed the "Pingbacks & Trackbacks" option still accepting incoming trackbacks and sending outgoing pingbacks
 * Fixed "Disable Application Passwords" not covering code that logs users in before WordPress finishes loading
@@ -108,6 +116,7 @@ Use the [support forum](https://wordpress.org/support/plugin/wp-basic-elements/)
 * Removed the redundant /wp-json/wc/store/ and /wp-json/wc/v3/ default whitelist entries; /wp-json/wc/ already covers them
 * Uninstalling on a multisite network now removes the settings from every site
 * Settings page: unique ids for the Save buttons, labels and legends for screen readers, warnings linked to their toggle, a clearer active tab, and better Windows High Contrast support
+* Settings page: option groups are announced by screen readers, toggle switches and text fields meet WCAG contrast, every section can be reached without JavaScript, the remembered tab no longer flashes in after loading, animations follow the "reduce motion" setting, fields don't make iOS zoom in, and the page has the standard admin margins and notice placement
 * Settings page: arrow keys follow the reading direction in right-to-left languages, and browser shortcuts such as Alt+Left are no longer captured
 * Release builds use locked dependency versions
 * Code quality: stricter input handling in settings sanitizers, wp_parse_url(), type declarations, hooks only added when an option is enabled, and the plugin now loads on init
@@ -429,7 +438,7 @@ FIX: Plugin URI was wrong
 
 == Upgrade Notice ==
 = 6.1.0 =
-Security fix for the REST API whitelist. The REST API restriction is now an opt-in setting; existing sites keep it switched on. Options that no longer did anything were removed (Windows Live Writer Manifest, Adjacent Posts, WooCommerce Sales and Recent Orders widgets). The text domain is now "wp-basic-elements": rename any custom wpbe-{locale}.mo translation files.
+Security fixes for the REST API restriction. The restriction is now a setting; existing sites keep it on. Options that no longer did anything were removed. Text domain is now "wp-basic-elements": rename custom wpbe-{locale}.mo files.
 
 = 6.0.0 =
 Complete rewrite. All settings have been reset — please visit Settings > WPBE Elements to re-configure your preferences after updating.

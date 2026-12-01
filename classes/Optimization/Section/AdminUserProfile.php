@@ -24,8 +24,7 @@ class AdminUserProfile {
 		}
 
 		if ( $has_profile_fields ) {
-			add_action( 'admin_head-profile.php', [ $this, 'remove_profile_fields' ] );
-			add_action( 'admin_head-user-edit.php', [ $this, 'remove_profile_fields' ] );
+			add_action( 'admin_enqueue_scripts', [ $this, 'hide_profile_fields' ] );
 		}
 
 		$has_contact_methods = false;
@@ -38,6 +37,9 @@ class AdminUserProfile {
 
 		if ( $has_contact_methods ) {
 			add_filter( 'user_contactmethods', [ $this, 'modify_user_contactmethods' ], 100, 1 );
+			// Yoast SEO prints the stored profiles in its Person schema from its own list; the
+			// stored values are kept (WordPress doesn't delete them), so leave them out there too.
+			add_filter( 'wpseo_schema_person_social_profiles', [ $this, 'modify_user_contactmethods_schema' ], 100, 1 );
 		}
 	}
 
@@ -106,7 +108,8 @@ class AdminUserProfile {
 			],
 			'yoast_settings'        => [
 				'label'    => esc_html__( 'Yoast SEO Settings', 'wp-basic-elements' ),
-				'selector' => '.yoast',
+				// Not ".yoast": Yoast's admin notices carry that class too.
+				'selector' => '.yoast-settings',
 			],
 		];
 	}
@@ -128,18 +131,23 @@ class AdminUserProfile {
 			'twitter'    => esc_html__( 'Twitter / X', 'wp-basic-elements' ),
 			'youtube'    => esc_html__( 'YouTube', 'wp-basic-elements' ),
 			'wikipedia'  => esc_html__( 'Wikipedia', 'wp-basic-elements' ),
-			'aim'        => esc_html__( 'AIM', 'wp-basic-elements' ),
-			'yim'        => esc_html__( 'Yahoo IM', 'wp-basic-elements' ),
-			'jabber'     => esc_html__( 'Jabber / Google Talk', 'wp-basic-elements' ),
 		];
 	}
 
 	/**
-	 * Hide selected profile fields via JavaScript.
+	 * Hide selected profile fields with CSS on the profile and user edit screens.
 	 *
+	 * Hidden, never removed: the fields must still be submitted, or WordPress (and Yoast) would
+	 * save every missing field as its default value. CSS applies before the page is painted.
+	 *
+	 * @param mixed $hook_suffix The current admin page.
 	 * @return void
 	 */
-	public function remove_profile_fields(): void {
+	public function hide_profile_fields( mixed $hook_suffix ): void {
+		if ( ! in_array( $hook_suffix, [ 'profile.php', 'user-edit.php' ], true ) ) {
+			return;
+		}
+
 		$options   = (array) get_option( 'wpbe_admin_user_profile', [] );
 		$selectors = [];
 
@@ -152,38 +160,56 @@ class AdminUserProfile {
 		if ( empty( $selectors ) ) {
 			return;
 		}
-		?>
-		<script>
-			document.addEventListener('DOMContentLoaded', function() {
-				const selectors = <?php echo wp_json_encode( $selectors, JSON_HEX_TAG | JSON_HEX_AMP ); ?>;
 
-				// Hide, never remove: the fields must still be submitted, or WordPress (and Yoast)
-				// would save every missing field as its default value.
-				selectors.forEach(function(selector) {
-					document.querySelectorAll(selector).forEach(function(element) {
-						(element.closest('tr') || element).style.display = 'none';
-					});
-				});
-			});
-		</script>
-		<?php
+		// The selectors are fixed strings from get_removable_profile_fields(), never user input.
+		wp_register_style( 'wpbe-user-profile', false, [], WPBE_VERSION );
+		wp_enqueue_style( 'wpbe-user-profile' );
+		wp_add_inline_style( 'wpbe-user-profile', implode( ', ', $selectors ) . ' { display: none !important; }' );
 	}
 
 	/**
 	 * Remove extra contact methods.
 	 *
-	 * @param array $contactmethods Array of contact methods.
-	 * @return array Modified array of contact methods.
+	 * @param mixed $contactmethods Array of contact methods (other filters may pass other values).
+	 * @return mixed Modified array of contact methods.
 	 */
-	public function modify_user_contactmethods( array $contactmethods ): array {
+	public function modify_user_contactmethods( mixed $contactmethods ): mixed {
+		if ( ! is_array( $contactmethods ) ) {
+			return $contactmethods;
+		}
+
+		return array_diff_key( $contactmethods, array_flip( self::get_removed_contact_methods() ) );
+	}
+
+	/**
+	 * Leave removed contact methods out of Yoast SEO's Person schema (sameAs).
+	 *
+	 * @param mixed $profiles Contact method keys Yoast reads (other filters may pass other values).
+	 * @return mixed
+	 */
+	public function modify_user_contactmethods_schema( mixed $profiles ): mixed {
+		if ( ! is_array( $profiles ) ) {
+			return $profiles;
+		}
+
+		return array_values( array_diff( $profiles, self::get_removed_contact_methods() ) );
+	}
+
+	/**
+	 * Keys of the contact methods switched off in the settings.
+	 *
+	 * @return array<string>
+	 */
+	private static function get_removed_contact_methods(): array {
 		$options = (array) get_option( 'wpbe_admin_user_profile', [] );
+		$removed = [];
 
 		foreach ( self::get_removable_contact_methods() as $key => $label ) {
 			if ( ! empty( $options[ 'contact_' . $key ] ) ) {
-				unset( $contactmethods[ $key ] );
+				$removed[] = $key;
 			}
 		}
 
-		return $contactmethods;
+		return $removed;
 	}
 }
