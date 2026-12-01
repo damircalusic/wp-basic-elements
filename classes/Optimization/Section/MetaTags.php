@@ -2,6 +2,8 @@
 
 namespace WPBE\Optimization\Section;
 
+use WPBE\Optimization\DiscussionStatus;
+
 defined( 'ABSPATH' ) || die();
 
 /**
@@ -184,6 +186,8 @@ class MetaTags {
 		foreach ( get_post_types() as $post_type ) {
 			if ( post_type_supports( $post_type, 'trackbacks' ) ) {
 				remove_post_type_support( $post_type, 'trackbacks' );
+				// Quick Edit no longer shows the pings checkbox; don't let a save close pings for good.
+				DiscussionStatus::keep( $post_type, 'ping_status' );
 			}
 		}
 	}

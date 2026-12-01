@@ -135,7 +135,7 @@ class AdminUserProfile {
 	}
 
 	/**
-	 * Remove selected profile fields via JavaScript.
+	 * Hide selected profile fields via JavaScript.
 	 *
 	 * @return void
 	 */
@@ -157,15 +157,11 @@ class AdminUserProfile {
 			document.addEventListener('DOMContentLoaded', function() {
 				const selectors = <?php echo wp_json_encode( $selectors, JSON_HEX_TAG | JSON_HEX_AMP ); ?>;
 
+				// Hide, never remove: the fields must still be submitted, or WordPress (and Yoast)
+				// would save every missing field as its default value.
 				selectors.forEach(function(selector) {
 					document.querySelectorAll(selector).forEach(function(element) {
-						const row = element.closest('tr');
-
-						if (row) {
-							row.remove();
-						} else {
-							element.remove();
-						}
+						(element.closest('tr') || element).style.display = 'none';
 					});
 				});
 			});

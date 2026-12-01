@@ -2,6 +2,8 @@
 
 namespace WPBE\Optimization\Section;
 
+use WPBE\Optimization\DiscussionStatus;
+
 defined( 'ABSPATH' ) || die();
 
 /**
@@ -25,6 +27,19 @@ class Comments {
 		'woocommerce/product-rating-stars',
 		'woocommerce/product-rating-counter',
 		'woocommerce/product-average-rating',
+		// Rating filters show stars and review counts per rating.
+		'woocommerce/rating-filter',
+		'woocommerce/product-filter-rating',
+	];
+
+	/**
+	 * Classic widgets (id bases) that show comments or reviews: core's Recent Comments, and
+	 * WooCommerce's Recent Product Reviews and Filter Products by Rating.
+	 */
+	private const COMMENT_WIDGETS = [
+		'recent-comments',
+		'woocommerce_recent_reviews',
+		'woocommerce_rating_filter',
 	];
 
 	/**
@@ -77,10 +92,13 @@ class Comments {
 			// widgets while it is on, and widget saves drop unregistered widgets for good.
 			add_filter( 'woocommerce_product_get_rating_html', [ $this, 'hide_rating_html' ] );
 			add_filter( 'woocommerce_structured_data_product', [ $this, 'remove_structured_data_reviews' ] );
+			add_filter( 'woocommerce_catalog_orderby', [ $this, 'remove_rating_sorting' ] );
+			add_action( 'woocommerce_admin_process_product_object', [ $this, 'keep_reviews_allowed' ] );
 
-			// Classic Recent Comments widget: hide its output. Unregistering it would make core drop
-			// it from the saved sidebars for good.
-			add_filter( 'widget_display_callback', [ $this, 'hide_recent_comments_widget' ], 10, 2 );
+			// Classic Recent Comments widget and WooCommerce's Recent Product Reviews and Filter
+			// Products by Rating widgets: hide their output. Unregistering them would make core
+			// drop them from the saved sidebars for good.
+			add_filter( 'widget_display_callback', [ $this, 'hide_comment_widget_output' ], 10, 2 );
 
 			// Comment feeds: no links in the head, and no feed output. "wp" also runs on sites
 			// that don't use themes, where template_redirect is skipped but feeds are still served.
@@ -253,7 +271,7 @@ class Comments {
 	/**
 	 * Drop comment widgets from widget areas on the front end.
 	 *
-	 * Removes the classic Recent Comments widget, block widgets that only hold comment blocks,
+	 * Removes the classic comment and review widgets, block widgets that only hold comment blocks,
 	 * and a heading-only block widget directly before one of those (a converted legacy widget
 	 * keeps its title as a separate heading widget). Removing them here also removes their
 	 * empty widget wrappers.
@@ -316,7 +334,8 @@ class Comments {
 	 * @return string
 	 */
 	private static function classify_widget( string $widget_id, array $block_widgets ): string {
-		if ( str_starts_with( $widget_id, 'recent-comments-' ) ) {
+		// Classic widget ids are "{id_base}-{number}".
+		if ( in_array( (string) preg_replace( '/-\d+$/', '', $widget_id ), self::COMMENT_WIDGETS, true ) ) {
 			return 'comments';
 		}
 
@@ -354,14 +373,28 @@ class Comments {
 	}
 
 	/**
-	 * Hide the classic Recent Comments widget while keeping it in its sidebar.
+	 * Remove "Sort by average rating" from the shop's sorting dropdown on the front end.
+	 *
+	 * @param mixed $options Sorting options.
+	 * @return mixed
+	 */
+	public function remove_rating_sorting( mixed $options ): mixed {
+		if ( is_array( $options ) && self::is_front_end_request() ) {
+			unset( $options['rating'] );
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Hide widgets that show comments or reviews while keeping them in their sidebar.
 	 *
 	 * @param mixed      $instance The widget instance settings (other filters may return false).
 	 * @param \WP_Widget $widget   The widget being displayed.
 	 * @return mixed The instance, or false to skip display.
 	 */
-	public function hide_recent_comments_widget( mixed $instance, \WP_Widget $widget ): mixed {
-		return $widget instanceof \WP_Widget_Recent_Comments ? false : $instance;
+	public function hide_comment_widget_output( mixed $instance, \WP_Widget $widget ): mixed {
+		return in_array( $widget->id_base, self::COMMENT_WIDGETS, true ) ? false : $instance;
 	}
 
 	/**
@@ -440,11 +473,31 @@ class Comments {
 		foreach ( get_post_types() as $post_type ) {
 			if ( post_type_supports( $post_type, 'comments' ) ) {
 				remove_post_type_support( $post_type, 'comments' );
+				DiscussionStatus::keep( $post_type, 'comment_status' );
 			}
 
 			if ( post_type_supports( $post_type, 'trackbacks' ) ) {
 				remove_post_type_support( $post_type, 'trackbacks' );
+				DiscussionStatus::keep( $post_type, 'ping_status' );
 			}
 		}
+	}
+
+	/**
+	 * Keep a product's "Enable reviews" setting when it is saved in the admin.
+	 *
+	 * The checkbox is gone without comment support, so WooCommerce would save reviews as
+	 * disabled. It writes the product directly to the database, past wp_insert_post_data, so the
+	 * stored value is put back on the product object before it is saved.
+	 *
+	 * @param mixed $product The product being saved.
+	 * @return void
+	 */
+	public function keep_reviews_allowed( mixed $product ): void {
+		if ( ! $product instanceof \WC_Product || ! $product->get_id() || ! DiscussionStatus::is_kept( 'product', 'comment_status' ) ) {
+			return;
+		}
+
+		$product->set_reviews_allowed( 'open' === get_post_field( 'comment_status', $product->get_id(), 'raw' ) );
 	}
 }
