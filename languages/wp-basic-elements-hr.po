@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:108
+#: classes/Optimization/Section/Comments.php:110
 msgid "Disable Comments Entirely"
 msgstr "Potpuno onemogući komentare"
 
@@ -518,7 +518,7 @@ msgstr "Onemogući lozinke aplikacija"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Potpuno isključuje lozinke aplikacija. Aplikacije i usluge koje se prijavljuju lozinkom aplikacije (mobilne aplikacije, integracije, REST API klijenti) prestat će raditi."
 
-#: classes/Optimization/Section/Comments.php:112
+#: classes/Optimization/Section/Comments.php:114
 msgid "Also hide Settings > Discussion"
 msgstr "Sakrij i Postavke > Rasprava"
 
@@ -526,16 +526,16 @@ msgstr "Sakrij i Postavke > Rasprava"
 msgid "Disable Features"
 msgstr "Onemogući značajke"
 
-#: classes/Optimization/Section/Comments.php:113
+#: classes/Optimization/Section/Comments.php:115
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "Primjenjuje se samo kada su komentari onemogućeni. Uklanja Postavke > Rasprava i preusmjerava stranicu. Postavke avatara na toj stranici tada se više ne mogu mijenjati."
 
-#: classes/Optimization/Section/Comments.php:109
+#: classes/Optimization/Section/Comments.php:111
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Uklanja izbornik komentara, zatvara komentare na svim objavama, skriva postojeće komentare (i u blok temama, feedovima komentara i REST API-ju) i uklanja podršku za komentare iz svih tipova objava."
 
-#: classes/Optimization/Section/Comments.php:362
-#: classes/Optimization/Section/Comments.php:392
+#: classes/Optimization/Section/Comments.php:375
+#: classes/Optimization/Section/Comments.php:405
 msgid "Comments are disabled on this site."
 msgstr "Komentari su onemogućeni na ovoj web-stranici."
 

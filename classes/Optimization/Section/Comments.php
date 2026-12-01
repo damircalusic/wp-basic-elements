@@ -20,7 +20,8 @@ class Comments {
 		'woocommerce/all-reviews',
 		'woocommerce/reviews-by-product',
 		'woocommerce/reviews-by-category',
-		// Rating blocks that don't check WooCommerce's review setting themselves.
+		// Product rating blocks: their stars and review counts come from the hidden reviews.
+		'woocommerce/product-rating',
 		'woocommerce/product-rating-stars',
 		'woocommerce/product-rating-counter',
 		'woocommerce/product-average-rating',
@@ -70,10 +71,11 @@ class Comments {
 			// before them, and their empty widget wrappers (front end only, never saved).
 			add_filter( 'sidebars_widgets', [ $this, 'hide_comment_widgets' ] );
 
-			// WooCommerce: turn product reviews off on the front end. This hides review ratings in
-			// shop loops, the Product Rating block and the reviews in the product structured data
-			// (search snippets). The WooCommerce settings screen keeps the stored value.
-			add_filter( 'option_woocommerce_enable_reviews', [ $this, 'disable_woocommerce_reviews' ] );
+			// WooCommerce: hide review ratings (stars in shop loops and on products) and remove the
+			// reviews from product structured data (search snippets). WooCommerce's own "enable
+			// reviews" setting is deliberately left alone: WooCommerce only registers its rating
+			// widgets while it is on, and widget saves drop unregistered widgets for good.
+			add_filter( 'woocommerce_product_get_rating_html', [ $this, 'hide_rating_html' ] );
 			add_filter( 'woocommerce_structured_data_product', [ $this, 'remove_structured_data_reviews' ] );
 
 			// Classic Recent Comments widget: hide its output. Unregistering it would make core drop
@@ -254,14 +256,25 @@ class Comments {
 	 * Removes the classic Recent Comments widget, block widgets that only hold comment blocks,
 	 * and a heading-only block widget directly before one of those (a converted legacy widget
 	 * keeps its title as a separate heading widget). Removing them here also removes their
-	 * empty widget wrappers. Only applied when rendering the public site, never in the admin,
-	 * the Customizer save or the REST API, so the saved widget areas are not changed.
+	 * empty widget wrappers.
+	 *
+	 * The filtered list must never be saved: core writes the widget list back in REST and AJAX
+	 * widget saves and, after a theme switch, during init. So this only applies while a public
+	 * page is being rendered (after template_redirect, outside admin, AJAX, REST, cron and
+	 * WP-CLI), when nothing saves widgets any more.
 	 *
 	 * @param mixed $sidebars_widgets Widget ids per widget area.
 	 * @return mixed
 	 */
 	public function hide_comment_widgets( mixed $sidebars_widgets ): mixed {
-		if ( ! is_array( $sidebars_widgets ) || ! self::is_front_end_request() || wp_is_serving_rest_request() ) {
+		$is_page_render = did_action( 'template_redirect' )
+			&& ! is_admin()
+			&& ! wp_doing_ajax()
+			&& ! wp_doing_cron()
+			&& ! wp_is_serving_rest_request()
+			&& ! ( defined( 'WP_CLI' ) && WP_CLI );
+
+		if ( ! is_array( $sidebars_widgets ) || ! $is_page_render ) {
 			return $sidebars_widgets;
 		}
 
@@ -317,13 +330,13 @@ class Comments {
 	}
 
 	/**
-	 * Turn WooCommerce product reviews off on the front end.
+	 * Hide WooCommerce rating stars on the front end (shop loops, single products, widgets).
 	 *
-	 * @param mixed $value Stored value of woocommerce_enable_reviews ("yes" or "no").
+	 * @param mixed $html Rating HTML.
 	 * @return mixed
 	 */
-	public function disable_woocommerce_reviews( mixed $value ): mixed {
-		return self::is_front_end_request() ? 'no' : $value;
+	public function hide_rating_html( mixed $html ): mixed {
+		return self::is_front_end_request() ? '' : $html;
 	}
 
 	/**

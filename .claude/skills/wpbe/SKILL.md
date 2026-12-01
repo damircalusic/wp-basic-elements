@@ -87,6 +87,8 @@ Webpack extends `@wordpress/scripts` (`webpack.config.js`):
 
 Text domain `wp-basic-elements` (must equal the wordpress.org slug, or translate.wordpress.org language packs don't load; it was `wpbe` before 6.1.0). Files in `languages/`: `wp-basic-elements.pot` plus `wp-basic-elements-{locale}.po/.mo/.l10n.php` for da_DK, de_DE, es_ES, fr_FR, hr, it_IT, nb_NO, pl_PL, sr_RS, sv_SE. WordPress checks `wp-content/languages/plugins/` first and falls back to the bundled files via `load_plugin_textdomain()`.
 
+Display-only filters must never end up saved. Two traps found in 6.1.0 audits: (1) never filter another plugin's settings (e.g. `option_woocommerce_enable_reviews`) to hide output — WooCommerce registers widgets based on it, and REST/AJAX widget saves drop unregistered widgets permanently; hide the output itself instead (rating HTML, blocks, structured data). (2) The `sidebars_widgets` filter in Comments only applies while a public page renders (after `template_redirect`, not admin/AJAX/REST/cron/CLI), because core writes the widget list back during widget saves and after theme switches.
+
 The `wpbe_` prefix stays for options, hooks, CSS classes and handles; only the text domain changed.
 
 - `npm run i18n` — regenerates the POT, updates every `.po`, then compiles `.mo`, `.l10n.php` and `.json`

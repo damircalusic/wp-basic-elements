@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:108
+#: classes/Optimization/Section/Comments.php:110
 msgid "Disable Comments Entirely"
 msgstr "Całkowicie wyłącz komentarze"
 
@@ -518,7 +518,7 @@ msgstr "Wyłącz hasła aplikacji"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Całkowicie wyłącza hasła aplikacji. Aplikacje i usługi logujące się hasłem aplikacji (aplikacje mobilne, integracje, klienci REST API) przestaną działać."
 
-#: classes/Optimization/Section/Comments.php:112
+#: classes/Optimization/Section/Comments.php:114
 msgid "Also hide Settings > Discussion"
 msgstr "Ukryj także Ustawienia > Dyskusja"
 
@@ -526,16 +526,16 @@ msgstr "Ukryj także Ustawienia > Dyskusja"
 msgid "Disable Features"
 msgstr "Wyłącz funkcje"
 
-#: classes/Optimization/Section/Comments.php:113
+#: classes/Optimization/Section/Comments.php:115
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "Działa tylko, gdy komentarze są wyłączone. Usuwa Ustawienia > Dyskusja i przekierowuje stronę. Ustawień awatarów na tej stronie nie będzie można wtedy zmienić."
 
-#: classes/Optimization/Section/Comments.php:109
+#: classes/Optimization/Section/Comments.php:111
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Usuwa menu komentarzy, zamyka komentarze we wszystkich wpisach, ukrywa istniejące komentarze (także w motywach blokowych, kanałach komentarzy i REST API) i usuwa obsługę komentarzy ze wszystkich typów wpisów."
 
-#: classes/Optimization/Section/Comments.php:362
-#: classes/Optimization/Section/Comments.php:392
+#: classes/Optimization/Section/Comments.php:375
+#: classes/Optimization/Section/Comments.php:405
 msgid "Comments are disabled on this site."
 msgstr "Komentarze są wyłączone na tej witrynie."
 

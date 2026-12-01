@@ -201,7 +201,7 @@ msgstr "Yahoo IM"
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: classes/Optimization/Section/Comments.php:108
+#: classes/Optimization/Section/Comments.php:110
 msgid "Disable Comments Entirely"
 msgstr "Disattiva completamente i commenti"
 
@@ -518,7 +518,7 @@ msgstr "Disattiva le password per le applicazioni"
 msgid "Turns off Application Passwords completely. Apps and services that log in with an application password (mobile apps, integrations, REST API clients) will stop working."
 msgstr "Disattiva completamente le password per le applicazioni. App e servizi che accedono con una password per le applicazioni (app mobili, integrazioni, client REST API) smetteranno di funzionare."
 
-#: classes/Optimization/Section/Comments.php:112
+#: classes/Optimization/Section/Comments.php:114
 msgid "Also hide Settings > Discussion"
 msgstr "Nascondi anche Impostazioni > Discussione"
 
@@ -526,16 +526,16 @@ msgstr "Nascondi anche Impostazioni > Discussione"
 msgid "Disable Features"
 msgstr "Disattiva funzionalità"
 
-#: classes/Optimization/Section/Comments.php:113
+#: classes/Optimization/Section/Comments.php:115
 msgid "Only applies when comments are disabled. Removes Settings > Discussion and redirects the page. The avatar settings on that page can then no longer be changed."
 msgstr "Si applica solo quando i commenti sono disattivati. Rimuove Impostazioni > Discussione e reindirizza la pagina. Le impostazioni degli avatar di quella pagina non potranno più essere modificate."
 
-#: classes/Optimization/Section/Comments.php:109
+#: classes/Optimization/Section/Comments.php:111
 msgid "Removes the comments menu, closes comments on all posts, hides existing comments (also in block themes, comment feeds and the REST API), and removes comment support from all post types."
 msgstr "Rimuove il menu commenti, chiude i commenti su tutti gli articoli, nasconde i commenti esistenti (anche nei temi a blocchi, nei feed dei commenti e nella REST API) e rimuove il supporto ai commenti da tutti i tipi di contenuto."
 
-#: classes/Optimization/Section/Comments.php:362
-#: classes/Optimization/Section/Comments.php:392
+#: classes/Optimization/Section/Comments.php:375
+#: classes/Optimization/Section/Comments.php:405
 msgid "Comments are disabled on this site."
 msgstr "I commenti sono disattivati su questo sito."
 
