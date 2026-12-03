@@ -68,3 +68,25 @@ jobs:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: wp-basic-elements
+
+      # The deploy above updates trunk and creates tags/X.Y.Z. This keeps one branch per minor
+      # version (branches/6.0, branches/7.0, ...): the first release of X.Y copies its tag to
+      # branches/X.Y. Later X.Y.Z releases leave the existing branch alone, as before.
+      - name: Create the wordpress.org branch for a new minor version
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          branch="$(echo "$version" | cut -d. -f1-2)"
+          repo="https://plugins.svn.wordpress.org/wp-basic-elements"
+          command -v svn >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq subversion; }
+          if svn ls "$repo/branches/$branch/" --non-interactive >/dev/null 2>&1; then
+            echo "branches/$branch already exists; nothing to do."
+            exit 0
+          fi
+          svn copy "$repo/tags/$version" "$repo/branches/$branch" \
+            -m "Branch $branch from tag $version" \
+            --non-interactive --no-auth-cache \
+            --username "$SVN_USERNAME" --password "$SVN_PASSWORD"
+          echo "Created branches/$branch from tags/$version."
