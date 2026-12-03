@@ -20,7 +20,7 @@ On wordpress.org SVN the deploy updates `trunk/` and creates `tags/X.Y.Z`. Since
 copies the tag to `branches/X.Y` when that branch does not exist yet (owner: "when we create
 version 7.0 … it creates a new branch on WordPress"). This matches the hand-made branches 1.0–6.0:
 one per minor version, copied from its first release and not updated afterwards. `branches/6.1` was
-missing after the 6.1.0 deploy and is created by hand, once.
+missing after the 6.1.0 deploy; the owner created it by hand on 2026-12-03 (SVN r3843529).
 
 **Why:** on 2026-12-01 the owner asked to "tag it as a new release 6.1.0 … push out a 6.1.0 branch",
 then for the GitHub Action, with "DO NOT RUN any DEPLOY TO WORDPRESS YET". The `release/` and `v`
