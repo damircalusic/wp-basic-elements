@@ -22,4 +22,5 @@ written; verify names before relying on them. Open work is never here: it is in 
 ## Repository, build and Git — `repository/`
 
 - [Releases and deploy](repository/project_release_branches.md) — release/x.y.z + vX.Y.Z tag; wp.org deploy only when owner publishes a GitHub Release
+- [Release contents](repository/project_release_contents.md) — only 8 plugin paths ship to wp.org and GitHub zips; .distignore + .gitattributes
 - [docs/ layout, tracked](repository/project_docs_tracked.md) — memory, specs, plans: tracked since 2026-12-01, never in the release
